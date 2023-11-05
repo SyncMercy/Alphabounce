@@ -1,0 +1,13 @@
+{
+  "folders": [
+    {
+      "path": "v2"
+    },
+    {
+      "path": "../common"
+    }
+  ],
+  "settings": {
+    "haxe.configurations": []
+  }
+}

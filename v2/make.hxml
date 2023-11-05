@@ -1,0 +1,10 @@
+-js bin/out.js
+-main Manager
+-lib pixijs
+-D prod
+-cp com/
+-cp ../../common
+-cp ../../libs-haxe
+-cp src/
+-cp haxe/api/
+-debug

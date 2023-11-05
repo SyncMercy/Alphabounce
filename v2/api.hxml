@@ -1,0 +1,10 @@
+-lib hxnodejs
+-lib jsasync
+-main Api
+-cp api
+-cp api/externs
+-cp com
+-cp ../../common
+-cp ../../libs-haxe
+-debug
+-js api-bin/api.js

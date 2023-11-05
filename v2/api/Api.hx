@@ -1,0 +1,235 @@
+import haxe.crypto.Md5;
+import js.node.Fs;
+import haxe.ds.StringMap;
+import js.lib.Promise;
+import jsasync.IJSAsync;
+import Protocol._ServerRequest;
+import Protocol._ServerResponse;
+import haxe.Serializer;
+import haxe.Unserializer;
+import Express;
+
+using StringTools;
+using Std;
+using jsasync.JSAsyncTools;
+
+class Api implements IJSAsync {
+	static inline private var MAX_PLAYER_UID = 0x7FFFFFFF;
+
+	@:jsasync static function hasFinished(uid:Int, x:Int, y:Int):Promise<Bool> {
+		var levelInfos:StringMap<Int> = getLevelMap(uid).jsawait();
+
+		return levelInfos.get('$x,$y') == 1;
+	}
+
+	@:jsasync static function getLevelMap(uid:Int):Promise<StringMap<Int>> {
+		var key = 'alphabounce:level:user:$uid';
+		var levelInfosR:String = RedisClient.get(key).jsawait();
+
+		return if (levelInfosR == null) new StringMap() else Unserializer.run(levelInfosR);
+	}
+
+	@:jsasync static function generateFog(uid:Int, x:Int, y:Int):Promise<Array<Int>> {
+		var levelInfos:StringMap<Int> = getLevelMap(uid).jsawait();
+
+		var fog = [];
+		for (realX in x - 10...x + 10) {
+			for (realY in y - 10...y + 10) {
+				var result = levelInfos.get('$realX,$realY');
+				fog.push(result);
+			}
+		}
+
+		return fog;
+	}
+
+	@:jsasync static function setVictory(uid:Int, x:Int, y:Int, victory:Bool):Promise<Dynamic> {
+		var levelInfos:StringMap<Int> = getLevelMap(uid).jsawait();
+
+		levelInfos.set('$x,$y', if (victory) 1 else 0);
+
+		var key = 'alphabounce:level:user:$uid';
+		return RedisClient.set(key, Serializer.run(levelInfos)).jsawait();
+
+		return null;
+	}
+
+	@:jsasync static function getUserInfos(uid:Int):Promise<PlayerInfo> {
+		var key = 'alphabounce:user:$uid';
+		var playerInfosR = RedisClient.get(key).jsawait();
+		if (playerInfosR == null)
+			return null;
+
+		var pi = new PlayerInfo();
+		pi.pid = uid;
+		pi.parseInfo(playerInfosR);
+		return pi;
+	}
+
+	@:jsasync static function setPlayerPosition(user:PlayerInfo, x:Int, y:Int):Promise<Dynamic> {
+		user.ox = user.x;
+		user.oy = user.y;
+		user.x = x;
+		user.y = y;
+		writeUserInfos(user).jsawait();
+		return null;
+	}
+
+	@:jsasync static function writeUserInfos(userInfos:PlayerInfo):Promise<Bool> {
+		var key = 'alphabounce:user:${userInfos.pid}';
+		return RedisClient.set(key, userInfos.exportInfos()).jsawait();
+	}
+
+	@:jsasync static function getEncodedUserInfos(playerInfos:PlayerInfo, ?uid:Int):Promise<String> {
+		if (playerInfos == null) {
+			var pi = new PlayerInfo();
+			pi.setToDefault();
+			pi.pid = uid;
+			writeUserInfos(pi).jsawait();
+			return getEncodedUserInfos(getUserInfos(uid).jsawait()).jsawait();
+		} else {
+			trace('${playerInfos.pid} -> ${playerInfos.x},${playerInfos.y}');
+
+			if (playerInfos.pid == 112) {
+				playerInfos.flAdmin = true;
+			}
+
+			playerInfos.fog = generateFog(playerInfos.pid, playerInfos.x, playerInfos.y).jsawait();
+
+			return playerInfos.exportInfos();
+		}
+	}
+
+	@:jsasync static function loadPlayer(req:ExpressRequest, res:ExpressResponse, next:?Dynamic->Void) {
+		if (req.cookies.abuid == null) {
+			req.locals = {};
+			next();
+			return;
+		}
+		var uid = req.cookies.abuid.parseInt();
+		if (uid > MAX_PLAYER_UID) {
+			req.locals = {};
+			next();
+			return;
+		}
+
+		req.locals = {};
+		req.locals.uid = uid;
+		req.locals.player = getUserInfos(uid).jsawait();
+		next();
+	}
+
+	@:jsasync static function intercom(req:ExpressRequest, res:ExpressResponse, next:?Dynamic->Void) {
+		var uid = req.locals.uid;
+		var player = req.locals.player;
+
+		var body = req.body;
+		var cmd:_ServerRequest = Unserializer.run(body.cmd);
+		var response:Dynamic = switch (cmd) {
+			case _AskInfos:
+				_ServerResponse._SetInfos(getEncodedUserInfos(player, uid).jsawait(), null, 0);
+			case _Play(x, y):
+				trace('Start play: $x $y');
+				var hasMineral = !hasFinished(uid, x, y).jsawait();
+				_ServerResponse._ConfirmMove(x, y, hasMineral, null);
+			case _BuyItem(id):
+				var item = ShopInfo.ITEMS[id];
+				if (item == null)
+					return;
+				if (player.minerai < item.price)
+					return;
+
+				player.buyShopItem(id);
+				player.checkMission();
+				writeUserInfos(player).jsawait();
+				_Confirm;
+			case _EndGame(x, y, victory, mineral, missiles, itemId, shopItems):
+				trace('End game $x $y: victory=$victory minerals=$mineral');
+				setVictory(uid, x, y, victory).jsawait();
+				var changed = false;
+				if (victory) {
+					setPlayerPosition(player, x, y).jsawait();
+					changed = player.onFinishLevel(x, y);
+				}
+				if (mineral > 0) {
+					player.minerai += mineral;
+					changed = true;
+				}
+				changed = player.checkMission() || changed;
+				if (changed) {
+					// Persist & reload
+					writeUserInfos(player).jsawait();
+					player = getUserInfos(uid).jsawait();
+				}
+
+				_ServerResponse._SetInfos(getEncodedUserInfos(player).jsawait(), null, 0);
+			default:
+				"?";
+		}
+		res.end('<r>${Serializer.run(response)}</r>');
+	}
+
+	static var index_tpl:Null<String> = null;
+
+	@:jsasync static function logout(req:ExpressRequest, res:ExpressResponse, next:?Dynamic->Void) {
+		res.set({'set-cookie': 'abuid=; expires=Thu, 01 Jan 1970 00:00:00 GMT'});
+		res.redirect("/");
+	}
+
+	@:jsasync static function registerPlayer(req:ExpressRequest, res:ExpressResponse, next:?Dynamic->Void) {
+		var body = req.body;
+		var uid = ("0x" + Md5.encode(body.nick).substr(0, 8)).parseInt();
+		if (uid > MAX_PLAYER_UID) { // Prevent overflow on mt.persistcodec
+			uid = ("0x" + Md5.encode(body.nick).substr(0, 7)).parseInt();
+		}
+
+		if (getUserInfos(uid).jsawait() == null) {
+			var pi = new PlayerInfo();
+			pi.setToDefault();
+			pi.pid = uid;
+			writeUserInfos(pi).jsawait();
+		}
+
+		var cookie_age = 3600 * 24 * 365 * 5; // 5 years
+		res.set({'set-cookie': 'abuid=$uid; Max-Age=$cookie_age'});
+		res.set({'content-type': 'text/html'});
+		res.redirect("/");
+	}
+
+	static function main() {
+		var port = 8001;
+		var app = new Express();
+
+		app.disable("x-powered-by");
+
+		app.use(new ExpressCookieParser());
+		app.use(Express.urlencoded({extended: false}));
+		app.get("/logout", logout);
+		app.post("/register", registerPlayer);
+		app.use("/play/", loadPlayer);
+		app.get("/", loadPlayer, (req:ExpressRequest, res:ExpressResponse, next:?Dynamic->Void) -> {
+			if (req.locals.uid == null) {
+				res.end(Fs.readFileSync('bin/register.html'));
+				return;
+			}
+
+			if (index_tpl == null || true) {
+				index_tpl = Fs.readFileSync('bin/index.html').toString();
+			}
+
+			var player:PlayerInfo = req.locals.player;
+
+			var missions = Web.generateMission(player.missions);
+			var tpl = index_tpl.replace("{{minerals}}", Std.string(player.minerai))
+				.replace("{{missions}}", missions)
+				.replace("{{playerId}}", player.pid.string());
+			res.end(tpl);
+		});
+		app.use(Express.staticServe('./bin/'));
+		app.post('/play/intercom', intercom);
+
+		app.listen(port, function() {
+			trace('Listening on port $port');
+		});
+	}
+}
