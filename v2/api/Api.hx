@@ -213,7 +213,7 @@ class Api implements IJSAsync {
 				return;
 			}
 
-			if (index_tpl == null || true) {
+			if (index_tpl == null) {
 				index_tpl = Fs.readFileSync('bin/index.html').toString();
 			}
 

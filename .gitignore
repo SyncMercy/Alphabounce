@@ -1,3 +1,4 @@
 release/
 *.js
 *.js.map
+make-release.sh
