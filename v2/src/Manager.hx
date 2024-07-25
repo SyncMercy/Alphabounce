@@ -73,6 +73,7 @@ class Manager { // }
 			'mcBrush',
 			"mcLuz",
 			"mcStar",
+			"groundText",
 			"mcDifStar",
 			"mcMapAsteroide",
 			"mcSkull",

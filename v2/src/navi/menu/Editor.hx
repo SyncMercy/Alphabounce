@@ -135,7 +135,7 @@ class Editor extends navi.Menu { // }
 
 		if (bl.type != brush.bl.type) {
 			if (bl == null) {
-				bl = new Block(mx, my, brush.bl.type, dm.attach("mcBlock", 2), true);
+				bl = new Block(mx, my, brush.bl.type, cast dm.attach("mcBlock", 2), true);
 				grid.set('${mx},${my}', bl);
 			} else {
 				incBrush(brushes[bl.type], 1);
@@ -183,7 +183,7 @@ class Editor extends navi.Menu { // }
 		 */
 
 		var brush:Brush = cast dm.attach("mcEditorBrush", 2);
-		brush.bl = new Block(null, null, id, brush.smc, true);
+		brush.bl = new Block(null, null, id, cast brush.smc, true);
 
 		if (id == 0)
 			brush.bl.setColor([DEFAULT_COLOR]);
@@ -338,7 +338,7 @@ class Editor extends navi.Menu { // }
 				for (y in 0...Cs.YMAX) {
 					var n = tab.get('${x},${y}');
 					if (n != null) {
-						var bl = new Block(x, y, n, dm.attach("mcBlock", 2), true);
+						var bl = new Block(x, y, n, cast dm.attach("mcBlock", 2), true);
 						if (bl.type == 0)
 							bl.setColor([DEFAULT_COLOR]);
 						grid.set('${x},${y}', bl);
@@ -356,7 +356,7 @@ class Editor extends navi.Menu { // }
 			if (n >= 0) {
 				var x = Std.int(i / Cs.YMAX);
 				var y = i % Cs.YMAX;
-				var bl = new Block(x, y, n, dm.attach("mcBlock", 2), true);
+				var bl = new Block(x, y, n, cast dm.attach("mcBlock", 2), true);
 				if (bl.type == 0)
 					bl.setColor([DEFAULT_COLOR]);
 				grid.set('${x},${y}', bl);

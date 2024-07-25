@@ -683,8 +683,12 @@ class Map { // }
 			bmpFog.destroy();
 			bmpFog = null;
 		}
-		mcScreenshot.removeMovieClip();
-		mcScreenshot.bmp.destroy();
+
+		if (mcScreenshot != null) {
+			mcScreenshot.removeMovieClip();
+			mcScreenshot.bmp.destroy();
+		}
+
 		map.removeMovieClip();
 		while (menus.length > 0)
 			menus.pop().removeMovieClip();

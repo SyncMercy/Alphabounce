@@ -17,7 +17,7 @@ class Mineral { // }
 		lander.Game.me.minerals.push(this);
 		root = lander.Game.me.gdm.attach("mcCrystal", lander.Game.DP_MINERALS);
 		life = 100;
-		root.smc._rotation = seed.rand() * 360;
+		root._rotation = seed.rand() * 360;
 	}
 
 	public function setValue(n) {
@@ -29,9 +29,9 @@ class Mineral { // }
 
 		val = n;
 		life = 30 + n * 10;
-		root.smc._xscale = root.smc._yscale = 60 + n * (5 / (skinId * 7 + 1));
+		root._xscale = root._yscale = 60 + n * (5 / (skinId * 7 + 1));
 
-		root.smc.gotoAndStop(skinId + 1);
+		root.gotoAndStop(skinId + 1);
 	}
 
 	public function dropToSurface() {
@@ -92,7 +92,7 @@ class Mineral { // }
 			var px = x + root._x + mc._x;
 			var py = y + root._y + mc._y;
 
-			if (root.smc.hitTest(px, py, true)) {
+			if (root.hitTest(px, py, true)) {
 				return {x: x, y: y};
 			}
 

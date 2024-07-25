@@ -58,7 +58,7 @@ class Quasar extends Event { // }
 
 						var p = newPart(mc, blx, bly);
 						p.flBlock = true;
-						bl.setSkin(mc2);
+						bl.setSkin(cast mc2);
 						bl.kill();
 					}
 				}

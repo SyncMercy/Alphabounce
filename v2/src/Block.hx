@@ -3,6 +3,12 @@ import mt.bumdum.Phys;
 import mt.bumdum.Sprite;
 import mt.bumdum.Lib;
 
+class BlockASprite extends ASprite {
+	var _mc0:ASprite;
+	var _mc1:ASprite;
+	var _mc2:ASprite;
+}
+
 class Block { // }
 	public static inline var MIN_GREEN = 1;
 	public static inline var MIN_BLUE = 5;
@@ -47,7 +53,7 @@ class Block { // }
 
 	public var flIce:Bool;
 	public var flDeath:Bool;
-	public var root:display.ASprite;
+	public var root:BlockASprite;
 	public var x:Int;
 	public var y:Int;
 	public var molType:Int;
@@ -80,7 +86,7 @@ class Block { // }
 		//
 		root = mc;
 		if (root == null) {
-			root = Game.me.bdm.attach("mcBlock", 0);
+			root = cast Game.me.bdm.attach("mcBlock", 0);
 			root.smc = root.attachMovie('mcBlockSmc', "smc", 0);
 		}
 		if (px != null)
@@ -98,11 +104,8 @@ class Block { // }
 	}
 
 	public function setType(t) {
-		// if(t!=0 && t!=1 && t!=2 && t!=3 && t!=4 && t!=10 && t!=STEEL)trace("!"+t +">BOOM =("+BOOM+")  >BALL= ("+BALL+")");
-
 		type = t;
 
-		// if(t==5)root._alpha = 20;
 		if (event != null)
 			event.kill();
 		molType = null;
@@ -253,7 +256,7 @@ class Block { // }
 			setColor(color);
 	}
 
-	public function setSkin(mc) {
+	public function setSkin(mc:BlockASprite) {
 		if (type <= 5) {
 			mc.gotoAndStop(1);
 		} else if (type <= 12) {
@@ -273,9 +276,19 @@ class Block { // }
 		if (molType != null) {
 			var o = el.Molecule.INFOS[molType];
 			var id = 0;
+
+			var coords = [{x: 212, y: 157}, {x: 278, y: 101}, {x: 325, y: 157}];
+
 			for (n in o.mols) {
-				var mc = Reflect.field(root, "_mc" + id);
-				mc.gotoAndStop(n + 1);
+				var name = "_mc" + id;
+				var submc = Reflect.field(root, name);
+				if (submc == null) {
+					submc = root.attachMovie('mcSpeederBall', name, 3 - id);
+					submc.anchor.set(0.5, 0.5);
+					submc.position.set(coords[id].x / 20, coords[id].y / 20);
+					Reflect.setField(root, name, submc);
+				}
+				submc.gotoAndStop(n + 1);
 				id++;
 			}
 		}

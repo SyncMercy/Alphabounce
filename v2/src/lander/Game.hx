@@ -1,6 +1,11 @@
 package lander;
 
-import haxe.io.UInt8Array;
+import mt.bumdum.Sprite;
+import js.lib.Uint8Array;
+import pixi.core.math.shapes.Rectangle;
+import pixi.filters.extras.GlowFilter;
+import pixi.core.math.Matrix;
+import pixi.core.graphics.Graphics;
 import pixi.core.Pixi.BlendModes;
 import pixi.core.textures.RenderTexture;
 import mt.bumdum.Lib;
@@ -110,9 +115,14 @@ class Game extends Module { // }
 	public var base:display.ASprite;
 	public var mcGround:display.ASprite;
 	public var mcForeground:display.ASprite;
-	public var bmpGround:PixelHelper;
-	public var bmpForeground:PixelHelper;
-	public var bmpDecor:PixelHelper;
+	public var bmpGround:RenderTexture;
+	public var bmpGroundPx:PixelHelper;
+
+	public var bmpForeground:RenderTexture;
+
+	public var bmpDecor:RenderTexture;
+	public var bmpDecorPx:PixelHelper;
+
 	public var bmpCol:PixelHelper;
 
 	public var bdm:mt.DepthManager;
@@ -154,20 +164,19 @@ class Game extends Module { // }
 
 		if (pl.gMax > 0) {
 			// GROUND
-			var mcGround = bdm.empty(DP_GROUND);
+			mcGround = bdm.empty(DP_GROUND);
 			Filt.glow(mcGround, 2, 2, 0);
 			gdm = new mt.DepthManager(mcGround);
 
 			// BMP GROUND
-			var _bmpGround = RenderTexture.create(WIDTH, pl.gMax);
-			var _bmpForeground = RenderTexture.create(WIDTH, pl.dMax);
+			bmpForeground = RenderTexture.create(WIDTH, pl.dMax);
 			drawGround();
 
 			// BMP DECOR
 			var mc = gdm.empty(DP_DECOR);
 			mc._y = HEIGHT - pl.dMax;
-			var _bmpDecor = RenderTexture.create(WIDTH, pl.dMax);
-			mc.attachBitmap(_bmpDecor, 0);
+			bmpDecor = RenderTexture.create(WIDTH, pl.dMax);
+			mc.attachBitmap(bmpDecor, 0);
 			drawDecor();
 
 			// HOUSES
@@ -184,13 +193,12 @@ class Game extends Module { // }
 			mcForeground = bdm.empty(DP_FOREGROUND);
 			mcForeground.blendMode = BlendModes.NORMAL;
 			fdm = new mt.DepthManager(mcForeground);
-			/*var m = new Matrix();
-				m.translate(0, pl.dMax - pl.gMax);
-				bmpForeground.draw(bmpGround, m); */
-			trace("FIXME");
+			var m = new Matrix();
+			m.translate(0, pl.dMax - pl.gMax);
+			bmpForeground.draw(new pixi.core.sprites.Sprite(bmpGround), m);
 
 			var mc = fdm.empty(0);
-			mc.attachBitmap(_bmpForeground, 0);
+			mc.attachBitmap(bmpForeground, 0);
 			mc._y = HEIGHT - pl.dMax;
 			Filt.glow(mc, 1, 1, 0);
 
@@ -255,7 +263,9 @@ class Game extends Module { // }
 		switch (step) {
 			case Play:
 				updatePlans();
-				hero.update();
+
+				if (hero != null)
+					hero.update();
 
 				if (pad.y < -(pad.ray + 10) && pad.vy < 0)
 					initEnding(true);
@@ -287,10 +297,13 @@ class Game extends Module { // }
 
 		// PLANS
 
-		var mc = cast dm.attach("landerPlan", DP_PLAN);
-		mc.gotoAndStop(level.zid + 1);
-		var max = mc.smc._totalframes;
-		mc.removeMovieClip();
+		var numFrames = [
+			76, 132, 81, 53, 63, 63, 46, 32, 52, 60, 45, 78, 70, 69, 56, 41, 76, 45, 131, 48, 52, 41
+		];
+
+		// var mc = cast dm.attach("landerPlan" + level.zid + 1, DP_PLAN);
+		var max = numFrames[level.zid]; // Not +1 because we start at 0 here
+		// mc.removeMovieClip();
 
 		var obx:Float;
 		for (i in 0...max) {
@@ -305,7 +318,7 @@ class Game extends Module { // }
 				bdm = new mt.DepthManager(mc);
 				base = mc;
 			} else {
-				mc = cast dm.attach("landerPlan", DP_PLAN);
+				mc = cast dm.attachMovieImage("landerPlan" + (level.zid + 1), Std.string(i + 1), DP_PLAN);
 
 				var xmax = WIDTH * c + Cs.mcw * (1 - c);
 				var ymax = -GMIN * c + pl.hor * (1 - c);
@@ -326,19 +339,25 @@ class Game extends Module { // }
 				// mc.dy = Cs.mch-pl.hor;
 				// mc.by = (HEIGHT-(mc.dy+pl.gMin));
 
-				mc.gotoAndStop(level.zid + 1);
-				mc.smc.gotoAndStop(i + 1);
+				// mc.smc.gotoAndStop(i + 1);
 
-				if (mc.smc.smc != null)
-					mc.smc.smc.gotoAndStop(seed.random(mc.smc.smc._totalframes) + 1);
-				if (mc.smc.smc.smc != null)
-					mc.smc.smc.smc.gotoAndStop(seed.random(mc.smc.smc.smc._totalframes) + 1);
+				/*if (mc.smc.smc != null)
+						mc.smc.smc.gotoAndStop(seed.random(mc.smc.smc._totalframes) + 1);
+					if (mc.smc.smc.smc != null)
+						mc.smc.smc.smc.gotoAndStop(seed.random(mc.smc.smc.smc._totalframes) + 1); */
 				mc._xscale = mc._yscale = c * 100;
 			}
 
 			mc.c = c;
 			plans.push(mc);
 		}
+
+		focus = {
+			x: 0,
+			y: 0,
+			vx: 0,
+			vy: 0,
+		};
 
 		updatePlans();
 
@@ -381,73 +400,80 @@ class Game extends Module { // }
 
 		var dx = obx - base._x;
 		var dy = oby - base._y;
-		mcAir._alpha = (Math.abs(dx) + Math.abs(dy)) * 10;
 
-		for (mc in mcAir.list) {
-			mc._x -= dx * mc.c;
-			mc._y -= dy * mc.c;
-			mc._x = Num.sMod(mc._x, Cs.mcw);
-			mc._y = Num.sMod(mc._y, Cs.mch);
+		if (mcAir != null) {
+			mcAir._alpha = (Math.abs(dx) + Math.abs(dy)) * 10;
+
+			for (mc in mcAir.list) {
+				mc._x -= dx * mc.c;
+				mc._y -= dy * mc.c;
+				mc._x = Num.sMod(mc._x, Cs.mcw);
+				mc._y = Num.sMod(mc._y, Cs.mch);
+			}
 		}
 	}
 
 	// DECOR
 	public function drawGround() {
 		// SHAPE
-		/*var shape = RenderTexture.create(WIDTH, pl.gMax);
-			var mcShape = dm.empty(0);
-			mcShape.beginFill(0xFF0000, 100);
-			var gy = pl.gMax - GMIN;
-			var x = 0.0;
-			var y = gy * 0.5;
+		var shape = RenderTexture.create(WIDTH, pl.gMax);
+		var mcShape = new Graphics();
+		mcShape.beginFill(0xFF0000, 100);
+		var gy = pl.gMax - GMIN;
+		var x = 0.0;
+		var y = gy * 0.5;
 
-			mcShape.moveTo(0, y);
-			while (true) {
-				x = Math.min(x + 50 + seed.rand() * 200, WIDTH);
-				y = Num.mm(25, y + (seed.rand() * 2 - 1) * 40, gy);
-				mcShape.lineTo(x, y);
-				if (x == WIDTH)
-					break;
+		mcShape.moveTo(0, y);
+		while (true) {
+			x = Math.min(x + 50 + seed.rand() * 200, WIDTH);
+			y = Num.mm(25, y + (seed.rand() * 2 - 1) * 40, gy);
+			mcShape.lineTo(x, y);
+			if (x == WIDTH)
+				break;
+		}
+		mcShape.lineTo(WIDTH, pl.gMax);
+		mcShape.lineTo(0, pl.gMax);
+		mcShape.lineTo(0, 0);
+		mcShape.endFill();
+		shape.draw(mcShape, new Matrix());
+		mcShape.destroy();
+
+		// GROUND TEXTURE
+		var side = 100;
+		var text = RenderTexture.create(side, side);
+		var mcText = BmpTextureHelper.getASprite("groundText");
+		mcText.anchor.set(0, 0);
+		mcText.x = -338;
+		mcText.gotoAndStop(level.zid + 1);
+		text.draw(mcText, new Matrix());
+		mcText.destroy();
+
+		var textPx = text.extract();
+		var shapePx = shape.extract();
+
+		bmpGroundPx = RenderTexture.create(WIDTH, pl.gMax).extract();
+
+		// APPLY
+		var xmax = Std.int(WIDTH / side) + 1;
+		var ymax = Std.int(pl.gMax / side) + 1;
+		for (x in 0...xmax) {
+			for (y in 0...ymax) {
+				var p = new pixi.core.math.Point(x * side, y * side);
+				bmpGroundPx.copyPixels(textPx, new Rectangle(0, 0, side, side), p, shapePx, p, true);
 			}
-			mcShape.lineTo(WIDTH, pl.gMax);
-			mcShape.lineTo(0, pl.gMax);
-			mcShape.lineTo(0, 0);
-			mcShape.endFill();
-			shape.draw(mcShape, new Matrix());
-			mcShape.removeMovieClip();
+		}
+		text.destroy();
+		shape.destroy();
 
-			// TEXT
-			var side = 100;
-			var text = RenderTexture.create(side, side);
-			var mcText = dm.attach("groundText", 0);
-			mcText.gotoAndStop(level.zid + 1);
-			text.draw(mcText, new Matrix());
-			mcText.removeMovieClip();
+		// SOL
+		var list = pl.gri;
+		for (a in list) {
+			var fl = new GlowFilter(a[0], a[1], 0, a[2], 1);
+			// bmpGround.applyFilter(bmpGround, bmpGround.rectangle, new pixi.core.math.Point(0, 0), fl);
+			trace("FIXME: Filter");
+		}
 
-			// APPLY
-			var xmax = Std.int(WIDTH / side) + 1;
-			var ymax = Std.int(pl.gMax / side) + 1;
-			for (x in 0...xmax) {
-				for (y in 0...ymax) {
-					var p = new flash.geom.Point(x * side, y * side);
-					bmpGround.copyPixels(text, text.rectangle, p, shape, p, true);
-				}
-			}
-			text.destroy();
-			shape.destroy();
-
-			// SOL
-			var list = pl.gri;
-			for (a in list) {
-				var fl = new flash.filters.GlowFilter();
-				fl.blurX = a[0];
-				fl.blurY = a[0];
-				fl.strength = a[1];
-				fl.color = a[2];
-				bmpGround.applyFilter(bmpGround, bmpGround.rectangle, new flash.geom.Point(0, 0), fl);
-		}*/
-
-		trace("FIXME");
+		bmpGround = untyped (Texture.fromBuffer)(bmpGroundPx.getPixels(), WIDTH, pl.gMax);
 	}
 
 	public function drawDecor() {
@@ -481,7 +507,7 @@ class Game extends Module { // }
 			bmpDecor.draw(bmpGround, m); */
 
 		trace("FIXME");
-		bmpDecor = new PixelHelper(new UInt8Array(0), 0, 0);
+		bmpDecorPx = new PixelHelper(new Uint8Array(0), 0, 0);
 	}
 
 	public function genColBmp() {
@@ -502,7 +528,7 @@ class Game extends Module { // }
 			bmpCol.applyFilter(bmpCol, bmpCol.rectangle, new flash.geom.Point(0, 0), fl); */
 
 		trace("FIXME");
-		bmpCol = new PixelHelper(new UInt8Array(0), 0, 0);
+		bmpCol = new PixelHelper(new Uint8Array(0), 0, 0);
 	}
 
 	// PAD
@@ -523,7 +549,11 @@ class Game extends Module { // }
 	// TOOLS
 	public function isFree(x, y, ?bmp:PixelHelper, ?col:Int) {
 		if (bmp == null)
-			bmp = bmpGround;
+			bmp = bmpGroundPx;
+
+		if (bmp == null)
+			return true;
+
 		var lim = HEIGHT - bmp.height;
 
 		if (y < lim)
@@ -539,7 +569,7 @@ class Game extends Module { // }
 	}
 
 	public function isLandingFree(x, y, ?col:Int) {
-		return isFree(x, y) && isFree(x, y, bmpDecor, col);
+		return isFree(x, y) && isFree(x, y, bmpDecorPx, col);
 	}
 
 	public function getGround(x) {

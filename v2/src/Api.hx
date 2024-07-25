@@ -116,10 +116,12 @@ class Api { // }
 		#if prod
 		serverRequest(_PlayLander(x, y), 1);
 		#else
+		#end
+
+		trace('FIXME: fake lander');
 		haxe.Timer.delay(function() {
 			Api.confirmLander(true, 0, false);
 		}, Std.random(LATENCE));
-		#end
 	}
 
 	//
@@ -143,6 +145,11 @@ class Api { // }
 		}
 		Cs.pi.saveCache();
 		#end
+
+		trace('FIXME: fake end lander');
+		haxe.Timer.delay(function() {
+			Api.setInfos();
+		}, Std.random(LATENCE));
 	}
 
 	// Appelé lorsque le joueur achète un objet en boutique.

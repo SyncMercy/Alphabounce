@@ -73,7 +73,8 @@ class PadSkin extends Phys { // }
 		if (fl) {
 			mcReactor = dm.attach("mcReactor", 0);
 			// mcReactor.smc._xscale = mcReactor.smc._yscale = 0;
-			mcReactor.smc._visible = true;
+			// mcReactor.smc._visible = true;
+			trace('FIXME: mcReactor SMC');
 			mcReactor._y = 10.5;
 		} else {
 			mcReactor.removeMovieClip();

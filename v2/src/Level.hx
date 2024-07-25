@@ -1048,7 +1048,7 @@ class Level { // }
 			for (y in 0...Cs.YMAX) {
 				var type = model.get('${x},${y}');
 				if (type != null) {
-					var bl = new Block(0, 0, type, mc, true);
+					var bl = new Block(0, 0, type, cast mc, true);
 					bl.dm.clear(0);
 					if (bl.type == 0 && defaultColor != null)
 						bl.setColor([defaultColor]);

@@ -87,7 +87,9 @@ class Pad extends PadSkin { // }
 		step = Fly;
 
 		setReactor(true);
-		mcReactor.smc._visible = false;
+
+		trace('FIXME: reactor invisible');
+		// mcReactor.smc._visible = false;
 	}
 
 	override public function update() {
@@ -168,7 +170,9 @@ class Pad extends PadSkin { // }
 		var flThrust = lander.Game.me.flPress && fuel > 0;
 		if (flThrust)
 			thrust();
-		mcReactor.smc._visible = flThrust;
+
+		trace('FIXME reactor visible = $flThrust');
+		// mcReactor.smc._visible = flThrust;
 
 		//
 		// if( lander.Game.me )
@@ -192,7 +196,10 @@ class Pad extends PadSkin { // }
 		p.y = (y - sa * ec) - Math.sin(a) * d;
 		p.vx = vx - ca * sp;
 		p.vy = vy - sa * sp;
-		p.root.smc._x = d;
+
+		if (p.root.smc != null)
+			p.root.smc._x = d;
+
 		p.root._rotation = a / 0.0174;
 		p.vr = (Math.random() * 2 - 1) * 20;
 		p.fr = 0.95;
@@ -206,7 +213,10 @@ class Pad extends PadSkin { // }
 
 	function incFuel(inc) {
 		fuel = Num.mm(0, fuel + inc, 100);
-		lander.Game.me.mcInter.fuel.smc._yscale = fuel;
+
+		if (lander.Game.me.mcInter.fuel.smc != null) {
+			lander.Game.me.mcInter.fuel.smc._yscale = fuel;
+		}
 	}
 
 	// LANDING
@@ -355,7 +365,7 @@ class Pad extends PadSkin { // }
 	}
 
 	function removePods() {
-		while (pods.length > 0)
+		while (pods != null && pods.length > 0)
 			pods.pop().removeMovieClip();
 	}
 
@@ -470,8 +480,8 @@ class Pad extends PadSkin { // }
 
 	// TOOLS
 	function getMouseAngle() {
-		var dx = lander.Game.me.base._xmouse - x;
-		var dy = lander.Game.me.base._ymouse - y;
+		var dx = lander.Game.me.base._xmouse - Cs.mcw / 2;
+		var dy = lander.Game.me.base._ymouse - Cs.mch / 2;
 		return Math.atan2(dy, dx);
 	}
 

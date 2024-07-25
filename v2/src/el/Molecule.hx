@@ -232,6 +232,8 @@ class Molecule extends Element { // }
 			for (dy in 0...3) {
 				var nx = x + dx - 1;
 				var ny = y + dy - 1;
+				if (Game.me.monsterGrid.get('${nx},${ny}') == null)
+					Game.me.monsterGrid.set('${nx},${ny}', []);
 				Game.me.monsterGrid.get('${nx},${ny}').push(this);
 			}
 		}
@@ -242,6 +244,9 @@ class Molecule extends Element { // }
 			for (dy in 0...3) {
 				var nx = x + dx - 1;
 				var ny = y + dy - 1;
+				if (Game.me.monsterGrid.get('${nx},${ny}') == null)
+					Game.me.monsterGrid.set('${nx},${ny}', []);
+
 				Game.me.monsterGrid.get('${nx},${ny}').remove(this);
 			}
 		}
