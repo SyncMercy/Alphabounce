@@ -67,7 +67,7 @@ class Manager { // }
 
 	// PLANET
 	public static function loadPlanet() {
-		BmpTextureHelper.preload([
+		var toPreload = [
 			'mcZone',
 			'mcShape',
 			'mcBrush',
@@ -77,7 +77,13 @@ class Manager { // }
 			"mcDifStar",
 			"mcMapAsteroide",
 			"mcSkull",
-		]).then(onTextureLoaded);
+		];
+
+		for (i in 1...24) {
+			toPreload.push('landerDecor/${i}');
+		}
+
+		BmpTextureHelper.preload(toPreload).then(onTextureLoaded);
 	}
 
 	public static function onTextureLoaded(_) {

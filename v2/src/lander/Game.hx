@@ -176,8 +176,8 @@ class Game extends Module { // }
 			var mc = gdm.empty(DP_DECOR);
 			mc._y = HEIGHT - pl.dMax;
 			bmpDecor = RenderTexture.create(WIDTH, pl.dMax);
+			drawDecor(mc);
 			mc.attachBitmap(bmpDecor, 0);
-			drawDecor();
 
 			// HOUSES
 			if (houses == null)
@@ -476,38 +476,34 @@ class Game extends Module { // }
 		bmpGround = untyped (Texture.fromBuffer)(bmpGroundPx.getPixels(), WIDTH, pl.gMax);
 	}
 
-	public function drawDecor() {
+	public function drawDecor(root:ASprite) {
 		// ELEMENTS
-		/*var mc = dm.attach("landerDecor", 0);
-			mc.gotoAndStop(level.zid + 1);
-			var max = 20;
-			for (i in 0...max) {
-				var x = seed.random(WIDTH);
-				var y = getGround(x);
+		var max = 20;
+		for (i in 0...max) {
+			var mc = BmpTextureHelper.getASprite('landerDecor/${level.zid + 1}');
+			var x = seed.random(WIDTH);
+			var y = getGround(x);
 
-				var p = new lander.Pix(x, y, 1);
-				var a = p.getNormal(10);
+			var p = new lander.Pix(x, y, 1);
+			var a = p.getNormal(10);
 
-				y -= HEIGHT - pl.dMax;
+			y -= HEIGHT - pl.dMax;
 
-				var m = new Matrix();
-				m.rotate(a + 1.57);
-				m.translate(x, y);
-				if (mc.smc != null)
-					mc.smc.gotoAndStop(seed.random(mc.smc._totalframes) + 1);
-				if (mc.smc.smc != null)
-					mc.smc.smc.gotoAndStop(seed.random(mc.smc.smc._totalframes) + 1);
-				bmpDecor.draw(mc, m);
-			}
-			mc.removeMovieClip();
-
-			// GROUND
 			var m = new Matrix();
-			m.translate(0, pl.dMax - pl.gMax);
-			bmpDecor.draw(bmpGround, m); */
+			m.rotate(a + 1.57);
+			m.translate(x, y);
+			mc.gotoAndStop(seed.random(mc._totalframes) + 1);
+			/*if (mc.smc.smc != null)
+				mc.smc.smc.gotoAndStop(seed.random(mc.smc.smc._totalframes) + 1); */
+			bmpDecor.draw(mc, m);
+		}
 
-		trace("FIXME");
-		bmpDecorPx = new PixelHelper(new Uint8Array(0), 0, 0);
+		// GROUND
+		/*var m = new Matrix();
+			m.translate(0, pl.dMax - pl.gMax);
+			bmpDecor.draw(new pixi.core.sprites.Sprite(bmpGround), m); */
+
+		bmpDecorPx = bmpDecor.extract();
 	}
 
 	public function genColBmp() {
@@ -561,11 +557,10 @@ class Game extends Module { // }
 
 		var px = Std.int(x);
 		var py = Std.int(y - lim);
-		var pcol = bmp.getPixel(px, py);
 		if (col != null)
-			return col != pcol;
-		var o = Col.colToObj32(pcol);
-		return o.a < 100;
+			return col != bmp.getPixel(px, py);
+
+		return bmp.getPixelAlpha(px, py) < 100;
 	}
 
 	public function isLandingFree(x, y, ?col:Int) {
