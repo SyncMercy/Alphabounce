@@ -1043,12 +1043,15 @@ class Game extends Module { // }
 		if (mcTitle != null) {
 			mcTitle.timer = 0;
 		}
-		pad.action();
+
+		if (pad != null)
+			pad.action();
 	}
 
 	override public function mouseUp() {
 		super.mouseUp();
-		pad.release();
+		if (pad != null)
+			pad.release();
 	}
 
 	override function mouseMove() {

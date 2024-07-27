@@ -205,7 +205,7 @@ class Molecule extends Element { // }
 				}
 			case ARMORER:
 				var bl = Game.me.grid.get('${px},${py}');
-				if (bl.life < 5 && bl.type < 5) {
+				if (bl != null && bl.life < 5 && bl.type < 5) {
 					bl.setLife(bl.life + 1);
 					bl.fxBlink();
 				}
