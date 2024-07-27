@@ -123,6 +123,28 @@ class Api implements IJSAsync {
 		next();
 	}
 
+	@:jsasync static function checkPlanetCompleted(player:PlayerInfo, x:Int, y:Int) {
+		var planet = ZoneInfo.getPlanet(x, y);
+		if (planet == null)
+			return false;
+
+		// We just cleared a planet case, let's see if we got all
+		var finishedCases = getLevelMap(player.pid).jsawait();
+		for (k in ZoneInfo.getSquares(planet)) {
+			var x = k[0];
+			var y = k[1];
+			if (finishedCases.get('$x,$y') != 1) {
+				trace('I haven\'t finished $x,$y.');
+				return false;
+			}
+		}
+
+		// We have everything, mark planet as completed!
+		trace('Planet completed!');
+		player.comp[planet] = 100;
+		return true;
+	}
+
 	@:jsasync static function intercom(req:ExpressRequest, res:ExpressResponse, next:?Dynamic->Void) {
 		var uid = req.locals.uid;
 		var player = req.locals.player;
@@ -158,6 +180,7 @@ class Api implements IJSAsync {
 				if (victory) {
 					setPlayerPosition(player, x, y).jsawait();
 					changed = player.onFinishLevel(x, y);
+					changed = checkPlanetCompleted(player, x, y).jsawait() || changed;
 				}
 				if (mineral > 0) {
 					player.minerai += mineral;

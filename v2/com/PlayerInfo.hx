@@ -367,7 +367,7 @@ class PlayerInfo { // }
 		for (i in 0...MissionInfo.ITEMS.length) {
 			var item = MissionInfo.ITEMS[i];
 			if (item.x == x && item.y == y) {
-				trace('Finish level $x $y, add item $i');
+				trace('Finished level $x $y, add item $i');
 				addItem(i);
 				changed = true;
 			}
@@ -406,8 +406,6 @@ class PlayerInfo { // }
 
 	// Achete un shopItem.
 	public function buyShopItem(id) {
-		var info = ShopInfo.ITEMS[id];
-
 		// ADD ITEM
 		switch (id) {
 			case ShopInfo.CHS:
