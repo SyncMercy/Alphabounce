@@ -3,8 +3,6 @@ package lander.pix;
 import mt.bumdum.Lib;
 
 class Phys extends lander.Pix { // }
-	public var flAngleBounce:Bool;
-
 	var ox:Float;
 	var oy:Float;
 
@@ -48,7 +46,6 @@ class Phys extends lander.Pix { // }
 
 		// PHYS
 		parc = 1;
-		var tr = 0;
 		vvx = vx;
 		vvy = vy;
 		while (parc > 0) {
@@ -97,7 +94,7 @@ class Phys extends lander.Pix { // }
 
 			if (flCheck) {
 				if (sx != null) {
-					if (isFree(x + sx, y)) {
+					if (Pix.isFree(x + sx, y)) {
 						x += sx;
 						ox -= sx;
 					} else {
@@ -105,7 +102,7 @@ class Phys extends lander.Pix { // }
 					}
 				}
 				if (sy != null) {
-					if (isFree(x, y + sy)) {
+					if (Pix.isFree(x, y + sy)) {
 						y += sy;
 						oy -= sy;
 					} else {
@@ -119,27 +116,7 @@ class Phys extends lander.Pix { // }
 		updatePos();
 	}
 
-	function onBounce(sx, sy) {
-		if (flAngleBounce) {
-			// ANGLE
-			gid = getDir(sx, sy);
-			var n = getNormal();
-			var a = Math.atan2(vy, vx) + 3.14;
-			var da = Num.hMod(a - n, 3.14);
-			var dist = Math.sqrt(vx * vx + vy * vy) * colFrict;
-			var na = Num.hMod(n - da, 3.14);
-
-			// Game.me.showAngle(x,y,na);
-
-			// VITESSE
-			vx = Math.cos(na) * dist;
-			vy = Math.sin(na) * dist;
-			ox = 0.5;
-			oy = 0.5;
-			parc = 0;
-			return;
-		}
-
+	function onBounce(sx:Int, sy:Int) {
 		if (sx != 0) {
 			vvx *= -colFrict;
 			vx *= -colFrict;

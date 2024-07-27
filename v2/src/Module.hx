@@ -75,7 +75,6 @@ class Module { // }
 
 	// UPDATE
 	public function update() {
-		// flClick = false;
 		if (pauseCoef != null) {
 			updatePause();
 			return;

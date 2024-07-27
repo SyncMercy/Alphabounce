@@ -775,11 +775,13 @@ class Map { // }
 		dm.getMC().interactive = true;
 		mc.interactive = true;
 		mc.onRollOver = function() {
-			trace('Over');
 			Filt.glow(mc, 2, 4, 0xFFFFFF);
 			Filt.glow(mc, 10, 1, 0xFFFFFF);
 			mc.blendMode = pixi.core.Pixi.BlendModes.ADD;
-			this.mcCoord._alpha = 0;
+
+			if (this.mcCoord != null) {
+				this.mcCoord._alpha = 0;
+			}
 		};
 		mc.onRollOut = function() {
 			mc.filters = null;

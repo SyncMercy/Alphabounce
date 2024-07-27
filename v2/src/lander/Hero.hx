@@ -32,7 +32,7 @@ class Hero extends lander.pix.Phys { // }
 	var icon:Phys;
 
 	public function new(id) {
-		var mc = lander.Game.me.bdm.attach("mcHero", lander.Game.DP_HERO);
+		var mc = lander.Game.me.bdm.empty(lander.Game.DP_HERO);
 
 		flControl = true;
 
@@ -44,7 +44,7 @@ class Hero extends lander.pix.Phys { // }
 		flLandingReady = false;
 
 		skinId = id;
-		playAnim("fly");
+		playAnim("Fly");
 	}
 
 	public function update() {
@@ -55,37 +55,41 @@ class Hero extends lander.pix.Phys { // }
 				updateLanding();
 		}
 
-		currentHouse.update();
+		if (currentHouse != null)
+			currentHouse.update();
 
-		checkMinCol();
-		updateHouse();
-		updateIcon();
-		var ma = 2;
+		checkMinCol(); // Minerals
+		updateHouse(); // House interior visible or not
+		updateIcon(); // ? Maybe talk to NPC or something
 
-		var m = 10;
-		if (x < m || x > lander.Game.WIDTH - m) {
-			x = Std.int(Num.mm(m, x, lander.Game.WIDTH - m));
+		var margin = 10;
+		if (x < margin || x > lander.Game.WIDTH - margin) {
+			x = Std.int(Num.mm(margin, x, lander.Game.WIDTH - margin));
 		} else {
-			if (!isFree(x, y))
+			if (!Pix.isFree(x, y)) {
 				recalY();
+			}
 		}
 	}
 
 	// ANIM
 	function playAnim(label) {
-		root.gotoAndStop(label);
-		var skin = cast(root.smc);
-		var a = [skin.j1, skin.j2, skin.f1, skin.f2, skin.body, skin.h, skin.b1, skin.b2];
-		for (part in a) {
-			var mc:display.ASprite = cast part;
-			mc.gotoAndStop(skinId + 1);
-		}
+		var spriteName = "mcHero" + label;
+		if (skinId == 2)
+			spriteName += "_2";
+
+		if (root.smc != null)
+			root.smc.removeMovieClip();
+
+		root.smc = root.attachMovie(spriteName);
+		root.smc.anchor.set(0.5, 1);
+		root.smc.play();
 	}
 
 	// FLY
 	function initFly() {
 		step = Fly;
-		weight = WEIGHT * lander.Game.me.pl.g;
+		weight = WEIGHT * lander.Game.me.currentPlanet.g;
 		root._xscale = 100;
 		ox = 0.5;
 		oy = 0.5;
@@ -98,7 +102,7 @@ class Hero extends lander.pix.Phys { // }
 		if (flJump) {
 			if (lander.Game.me.flClick && skinId == 0 && flControl) {
 				flJump = false;
-				playAnim("fly");
+				playAnim("Fly");
 			}
 
 			if (vx != 0)
@@ -119,11 +123,10 @@ class Hero extends lander.pix.Phys { // }
 				}
 			}
 			if (!flThrust)
-				weight = WEIGHT * lander.Game.me.pl.g;
+				weight = WEIGHT * lander.Game.me.currentPlanet.g;
 
 			// TOURNE DANS LE BON SENS
 			var ca = Math.cos(ta);
-			var sa = Math.sin(ta);
 			sens = ca / Math.abs(ca);
 			if (ca == 0)
 				sens = 1;
@@ -155,7 +158,7 @@ class Hero extends lander.pix.Phys { // }
 			p.y = (y - sa * ec) - Math.sin(a) * d;
 			p.vx = vx - ca * sp;
 			p.vy = vy - sa * sp;
-			p.root.smc._x = d;
+			// p.root.smc._x = d;
 			p.root._rotation = a / 0.0174;
 			p.vr = (Math.random() * 2 - 1) * 10;
 			p.fr = 0.95;
@@ -179,9 +182,10 @@ class Hero extends lander.pix.Phys { // }
 		// CHECK LAND IN
 		if (vy > 0) {
 			if (flLandingReady) {
-				var rx = x + lander.Game.me.base._x;
-				var ry = y + lander.Game.me.base._y;
+				var rx = (x + lander.Game.me.base._x).int();
+				var ry = (y + lander.Game.me.base._y).int();
 
+				// trace('Hit test $x $y (-lim=${y - 580}) : ' + lander.Game.me.isFree(x, y));
 				if (lander.Game.me.pad.root.hitTest(rx, ry, true)) {
 					lander.Game.me.pad.receiveHero();
 				}
@@ -192,12 +196,10 @@ class Hero extends lander.pix.Phys { // }
 	}
 
 	function recalY() {
-		while (isFree(x, y + 1))
+		while (Pix.isFree(x, y + 1))
 			y++;
-		while (!isFree(x, y))
+		while (!Pix.isFree(x, y))
 			y--;
-
-		// if(flLand)initLanding(px,py);
 	}
 
 	override function onBounce(sx, sy) {
@@ -208,13 +210,18 @@ class Hero extends lander.pix.Phys { // }
 		if (checkBalance()) {
 			if (vit < 6 || flJump)
 				initLanding();
+		} else {
+			trace('Bounce! But not balance.');
+			var eq = Num.hMod((-1.57 - getNormal()), 3.14);
+			trace(Math.abs(eq));
 		}
 	}
 
 	public function checkBalance() {
+		return true; // Hack
+
 		var eq = Num.hMod((-1.57 - getNormal()), 3.14);
-		var d = Cs.DIR[gid];
-		return Math.abs(eq) < 1.57;
+		return Math.abs(eq) <= 1.57;
 	}
 
 	// LAND
@@ -235,7 +242,8 @@ class Hero extends lander.pix.Phys { // }
 		fuel = 100;
 
 		recalY();
-		playAnim("stand");
+		// y -= 3; // Hack
+		playAnim("Stand");
 		updatePos();
 
 		if (!flControl)
@@ -243,7 +251,6 @@ class Hero extends lander.pix.Phys { // }
 	}
 
 	function updateLanding() {
-		// trace("land!"+Std.random(10));
 		if (lander.Game.me.flPress && flControl) {
 			updateWalk();
 		} else {
@@ -261,7 +268,7 @@ class Hero extends lander.pix.Phys { // }
 	}
 
 	function updateWalk() {
-		var dx = lander.Game.me.base._xmouse - x;
+		var dx = lander.Game.me.base._xmouse - (lander.Game.me.base.x + x);
 		var sens = 1.0;
 		if (dx != 0)
 			sens = dx / Math.abs(dx);
@@ -272,11 +279,11 @@ class Hero extends lander.pix.Phys { // }
 		if (flWalk && c == 0) {
 			flWalk = false;
 			frame = 0;
-			playAnim("stand");
+			playAnim("Stand");
 		}
 		if (!flWalk && c != 0) {
 			flWalk = true;
-			playAnim("run");
+			playAnim("Run");
 		}
 
 		run += c * WALK_SPEED;
@@ -286,7 +293,6 @@ class Hero extends lander.pix.Phys { // }
 
 		root._xscale = 100 * sens;
 
-		var to = 0;
 		while (run > 1) {
 			run--;
 			walk(1);
@@ -322,7 +328,7 @@ class Hero extends lander.pix.Phys { // }
 			vy = Math.sin(a) * speed;
 			flJump = true;
 			initFly();
-			playAnim("jump");
+			playAnim("Jump");
 		}
 	}
 
@@ -339,12 +345,14 @@ class Hero extends lander.pix.Phys { // }
 
 	function updateIcon() {
 		// var b = root.getBounds(root);
-		icon.x = x;
-		icon.y = y - 15;
-		icon.updatePos();
+		if (icon != null) {
+			icon.x = x;
+			icon.y = y - 15;
+			icon.updatePos();
 
-		if (icon.timer <= 0)
-			icon = null;
+			if (icon.timer <= 0)
+				icon = null;
+		}
 
 		// if(step==Land)mcIcon._y -= 20;
 	}
@@ -394,8 +402,8 @@ class Hero extends lander.pix.Phys { // }
 
 	// TOOLS
 	function getMouseAngle() {
-		var dx = lander.Game.me.base._xmouse - x;
-		var dy = lander.Game.me.base._ymouse - y;
+		var dx = lander.Game.me.base._xmouse - (lander.Game.me.base.x + x);
+		var dy = lander.Game.me.base._ymouse - (lander.Game.me.base.y + y);
 		return Math.atan2(dy, dx);
 	}
 

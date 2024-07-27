@@ -1,15 +1,18 @@
 package lander;
 
-import mt.bumdum.Sprite;
-import js.lib.Uint8Array;
+import pixi.core.renderers.webgl.filters.Filter;
 import pixi.core.math.shapes.Rectangle;
-import pixi.filters.extras.GlowFilter;
 import pixi.core.math.Matrix;
 import pixi.core.graphics.Graphics;
 import pixi.core.Pixi.BlendModes;
 import pixi.core.textures.RenderTexture;
 import mt.bumdum.Lib;
 import Protocol;
+
+@:native("PIXI.filters.GlowFilter")
+extern class NativeGlowFilter extends Filter {
+	public function new(options:Dynamic);
+}
 
 class AnonSprite12350422 extends display.ASprite {
 	public var fuel:display.ASprite;
@@ -99,7 +102,7 @@ class Game extends Module { // }
 	public var plans:Array<Plan>;
 	public var houses:Array<lander.House>;
 	public var minerals:Array<lander.Mineral>;
-	public var pl:Planete;
+	public var currentPlanet:Planete;
 
 	public var step:Step;
 	public var pad:Pad;
@@ -135,6 +138,7 @@ class Game extends Module { // }
 		flHouseVisited = flh;
 
 		this.col = col;
+
 		me = this;
 		super(mc);
 
@@ -152,7 +156,7 @@ class Game extends Module { // }
 		super.initLevel(x, y, zid, flMinerai, lvl);
 
 		seed = new mt.OldRandom(x * 10000 + y);
-		pl = PLANETES[zid];
+		currentPlanet = PLANETES[zid];
 
 		// BG
 		bg = cast dm.attach("bgLander", DP_BG);
@@ -162,20 +166,20 @@ class Game extends Module { // }
 		// PLANS
 		initPlans();
 
-		if (pl.gMax > 0) {
+		if (currentPlanet.gMax > 0) {
 			// GROUND
 			mcGround = bdm.empty(DP_GROUND);
 			Filt.glow(mcGround, 2, 2, 0);
 			gdm = new mt.DepthManager(mcGround);
 
 			// BMP GROUND
-			bmpForeground = RenderTexture.create(WIDTH, pl.dMax);
+			bmpForeground = RenderTexture.create(WIDTH, currentPlanet.dMax);
 			drawGround();
 
 			// BMP DECOR
 			var mc = gdm.empty(DP_DECOR);
-			mc._y = HEIGHT - pl.dMax;
-			bmpDecor = RenderTexture.create(WIDTH, pl.dMax);
+			mc._y = HEIGHT - currentPlanet.dMax;
+			bmpDecor = RenderTexture.create(WIDTH, currentPlanet.dMax);
 			drawDecor(mc);
 			mc.attachBitmap(bmpDecor, 0);
 
@@ -183,23 +187,24 @@ class Game extends Module { // }
 			if (houses == null)
 				houses = [];
 			var scn = lander.House.getScenario(level.zid, seed);
+
 			if (scn != null)
 				new lander.House(seed.random(10000), scn);
 
 			// COL BMP
-			genColBmp();
+			// genColBmp(); // Useless ???
 
 			// FOREGROUND
 			mcForeground = bdm.empty(DP_FOREGROUND);
 			mcForeground.blendMode = BlendModes.NORMAL;
 			fdm = new mt.DepthManager(mcForeground);
 			var m = new Matrix();
-			m.translate(0, pl.dMax - pl.gMax);
+			m.translate(0, currentPlanet.dMax - currentPlanet.gMax);
 			bmpForeground.draw(new pixi.core.sprites.Sprite(bmpGround), m);
 
 			var mc = fdm.empty(0);
 			mc.attachBitmap(bmpForeground, 0);
-			mc._y = HEIGHT - pl.dMax;
+			mc._y = HEIGHT - currentPlanet.dMax;
 			Filt.glow(mc, 1, 1, 0);
 
 			// CREUSE CAVITE HOUSE
@@ -230,7 +235,7 @@ class Game extends Module { // }
 		minerals = [];
 
 		// SURFACE
-		var valueMax = Std.int(Math.pow(seed.rand(), 2) * pl.min[0]);
+		var valueMax = Std.int(Math.pow(seed.rand(), 2) * currentPlanet.min[0]);
 
 		while (valueMax > 0) {
 			var min = new lander.Mineral(seed);
@@ -250,7 +255,6 @@ class Game extends Module { // }
 	override public function initPlay() {
 		super.initPlay();
 		step = Play;
-		initKeyListener();
 	}
 
 	// UPDATE
@@ -286,9 +290,9 @@ class Game extends Module { // }
 
 		// HORIZON
 
-		var mc:Plan = cast dm.attach("horLander", DP_PLAN);
-		mc.gotoAndStop(level.zid + 1);
-		var c = pl.hc;
+		var mc:Plan = cast dm.attachMovieImage("horLander", (level.zid + 1).string(), DP_PLAN);
+		mc.anchor.set(0, 465 / 617);
+		var c = currentPlanet.hc;
 		mc.c = c;
 		mc.bx = 0;
 		mc.dy = 0;
@@ -301,14 +305,12 @@ class Game extends Module { // }
 			76, 132, 81, 53, 63, 63, 46, 32, 52, 60, 45, 78, 70, 69, 56, 41, 76, 45, 131, 48, 52, 41
 		];
 
-		// var mc = cast dm.attach("landerPlan" + level.zid + 1, DP_PLAN);
 		var max = numFrames[level.zid]; // Not +1 because we start at 0 here
-		// mc.removeMovieClip();
 
 		var obx:Float;
 		for (i in 0...max) {
 			var cc = Math.pow((i + 1) / max, 2);
-			var c = pl.hc + cc * (1 - pl.hc);
+			var c = currentPlanet.hc + cc * (1 - currentPlanet.hc);
 			var mc:Plan = null;
 
 			if (i == max - 1) {
@@ -321,7 +323,7 @@ class Game extends Module { // }
 				mc = cast dm.attachMovieImage("landerPlan" + (level.zid + 1), Std.string(i + 1), DP_PLAN);
 
 				var xmax = WIDTH * c + Cs.mcw * (1 - c);
-				var ymax = -GMIN * c + pl.hor * (1 - c);
+				var ymax = -GMIN * c + currentPlanet.hor * (1 - c);
 				while (true) {
 					mc.bx = seed.rand() * (xmax / c);
 					break;
@@ -331,13 +333,10 @@ class Game extends Module { // }
 				var dy = 0;
 				if (level.zid == ZoneInfo.ASTEROBELT)
 					dy = 400;
+
 				obx = mc.bx;
 				mc.flHor = true;
 				mc.dy = -seed.rand() * dy;
-
-				// mc.by = ( (c*(HEIGHT-pl.gMin)) + (Cs.mch-pl.hor)*(1-c) )/c ;
-				// mc.dy = Cs.mch-pl.hor;
-				// mc.by = (HEIGHT-(mc.dy+pl.gMin));
 
 				// mc.smc.gotoAndStop(i + 1);
 
@@ -381,14 +380,12 @@ class Game extends Module { // }
 		var obx = base._x;
 		var oby = base._y;
 
-		var dy = Cs.mch - pl.hor;
-
 		var sx = Num.mm(Cs.mcw - WIDTH, Cs.mcw * 0.5 - focus.x, 0);
 		var sy = Num.mm(Cs.mch - HEIGHT, Cs.mch * 0.5 - focus.y, 0);
 
 		for (mc in plans) {
 			if (mc.flHor) {
-				var dy = Cs.mch - pl.hor;
+				var dy = Cs.mch - currentPlanet.hor;
 				var by = HEIGHT - (dy + GMIN);
 				mc._x = (mc.bx + sx) * mc.c;
 				mc._y = (sy + mc.dy + by) * mc.c + dy;
@@ -416,10 +413,10 @@ class Game extends Module { // }
 	// DECOR
 	public function drawGround() {
 		// SHAPE
-		var shape = RenderTexture.create(WIDTH, pl.gMax);
+		var shape = RenderTexture.create(WIDTH, currentPlanet.gMax);
 		var mcShape = new Graphics();
 		mcShape.beginFill(0xFF0000, 100);
-		var gy = pl.gMax - GMIN;
+		var gy = currentPlanet.gMax - GMIN;
 		var x = 0.0;
 		var y = gy * 0.5;
 
@@ -431,8 +428,8 @@ class Game extends Module { // }
 			if (x == WIDTH)
 				break;
 		}
-		mcShape.lineTo(WIDTH, pl.gMax);
-		mcShape.lineTo(0, pl.gMax);
+		mcShape.lineTo(WIDTH, currentPlanet.gMax);
+		mcShape.lineTo(0, currentPlanet.gMax);
 		mcShape.lineTo(0, 0);
 		mcShape.endFill();
 		shape.draw(mcShape, new Matrix());
@@ -451,11 +448,11 @@ class Game extends Module { // }
 		var textPx = text.extract();
 		var shapePx = shape.extract();
 
-		bmpGroundPx = RenderTexture.create(WIDTH, pl.gMax).extract();
+		bmpGroundPx = RenderTexture.create(WIDTH, currentPlanet.gMax).extract();
 
 		// APPLY
 		var xmax = Std.int(WIDTH / side) + 1;
-		var ymax = Std.int(pl.gMax / side) + 1;
+		var ymax = Std.int(currentPlanet.gMax / side) + 1;
 		for (x in 0...xmax) {
 			for (y in 0...ymax) {
 				var p = new pixi.core.math.Point(x * side, y * side);
@@ -465,15 +462,25 @@ class Game extends Module { // }
 		text.destroy();
 		shape.destroy();
 
+		bmpGround = untyped (Texture.fromBuffer)(bmpGroundPx.getPixels(), WIDTH, currentPlanet.gMax);
+		var s = new pixi.core.sprites.Sprite(bmpGround);
+		s.filters = [];
+
 		// SOL
-		var list = pl.gri;
+
+		var list = currentPlanet.gri;
 		for (a in list) {
-			var fl = new GlowFilter(a[0], a[1], 0, a[2], 1);
-			// bmpGround.applyFilter(bmpGround, bmpGround.rectangle, new pixi.core.math.Point(0, 0), fl);
-			trace("FIXME: Filter");
+			s.filters.push(new NativeGlowFilter({
+				distance: a[0],
+				outerStrength: a[1],
+				color: a[2],
+				quality: 1,
+			}));
 		}
 
-		bmpGround = untyped (Texture.fromBuffer)(bmpGroundPx.getPixels(), WIDTH, pl.gMax);
+		var finalRenderTexture = RenderTexture.create(WIDTH, currentPlanet.gMax);
+		finalRenderTexture.draw(s, new Matrix());
+		bmpGround = untyped (Texture.fromBuffer)(finalRenderTexture.extract().getPixels(), WIDTH, currentPlanet.gMax);
 	}
 
 	public function drawDecor(root:ASprite) {
@@ -487,7 +494,7 @@ class Game extends Module { // }
 			var p = new lander.Pix(x, y, 1);
 			var a = p.getNormal(10);
 
-			y -= HEIGHT - pl.dMax;
+			y -= HEIGHT - currentPlanet.dMax;
 
 			var m = new Matrix();
 			m.rotate(a + 1.57);
@@ -499,43 +506,22 @@ class Game extends Module { // }
 		}
 
 		// GROUND
-		/*var m = new Matrix();
-			m.translate(0, pl.dMax - pl.gMax);
-			bmpDecor.draw(new pixi.core.sprites.Sprite(bmpGround), m); */
+		var m = new Matrix();
+		m.translate(0, currentPlanet.dMax - currentPlanet.gMax);
+		bmpDecor.draw(new pixi.core.sprites.Sprite(bmpGround), m);
 
 		bmpDecorPx = bmpDecor.extract();
-	}
-
-	public function genColBmp() {
-		/*if (bmpCol != null)
-				bmpCol.destroy();
-			// GENCOL
-
-			bmpCol = bmpDecor.clone();
-			var m = new Matrix();
-			m.translate(0, pl.dMax - pl.gMax);
-			bmpCol.draw(bmpGround, m);
-
-			var ray = 8;
-			var fl = new flash.filters.GlowFilter();
-			fl.blurX = ray;
-			fl.blurY = ray;
-			fl.strength = 60;
-			bmpCol.applyFilter(bmpCol, bmpCol.rectangle, new flash.geom.Point(0, 0), fl); */
-
-		trace("FIXME");
-		bmpCol = new PixelHelper(new Uint8Array(0), 0, 0);
 	}
 
 	// PAD
 	public function newHero() {
 		var skinId = 0;
-		if (pl.type == 1 && !Cs.pi.gotItem(MissionInfo.COMBINAISON))
+		if (currentPlanet.type == 1 && !Cs.pi.gotItem(MissionInfo.COMBINAISON))
 			skinId = 1;
 		hero = new lander.Hero(skinId);
 		lander.Game.me.focus = cast hero;
 
-		if (pl.type == 2) {
+		if (currentPlanet.type == 2) {
 			hero.flControl = false;
 		};
 
@@ -552,8 +538,9 @@ class Game extends Module { // }
 
 		var lim = HEIGHT - bmp.height;
 
-		if (y < lim)
+		if (y < lim) {
 			return true;
+		}
 
 		var px = Std.int(x);
 		var py = Std.int(y - lim);
@@ -568,7 +555,7 @@ class Game extends Module { // }
 	}
 
 	public function getGround(x) {
-		var y = HEIGHT - pl.gMax;
+		var y = HEIGHT - currentPlanet.gMax;
 		while (true) {
 			if (!isFree(x, y) || y == HEIGHT)
 				return y - 1;
@@ -583,6 +570,7 @@ class Game extends Module { // }
 		mcInter._x = Cs.mcw;
 		var dm = new mt.DepthManager(mcInter);
 		mcInter.fuel = dm.attach("mcInterFuel", 0);
+		mcInter.fuel.anchor.set(0, 0);
 	}
 
 	public function incMinerai(n:Int) {
@@ -704,26 +692,6 @@ class Game extends Module { // }
 	//
 	override public function kill() {
 		super.kill();
-	}
-
-	//
-	// DEBUG
-	function initKeyListener() {
-		kl = {};
-		// Reflect.setField(kl, "onKeyDown", pressKey);
-		// flash.Key.addListener(cast kl);
-		trace("FIXME");
-	}
-
-	function pressKey() {
-		/*var n = flash.Key.getCode();
-			switch (n) {
-				case 80: // P AUSE
-					togglePause();
-
-				case 27: // ESC AUSE
-					togglePause();
-		}*/
 	}
 
 	// INFO
@@ -1004,9 +972,7 @@ class Game extends Module { // }
 	}
 
 	// {
-}
-
-// --- CHECK ---
+} // --- CHECK ---
 // MISSION RADAR
 // MISSIONS ESCORP
 // --- LOLO ---

@@ -49,7 +49,7 @@ class Pad extends PadSkin { // }
 		setRay(Cs.pi.getRay());
 		setType(0);
 
-		weight = WEIGHT * lander.Game.me.pl.g;
+		weight = WEIGHT * lander.Game.me.currentPlanet.g;
 		fuel = 100;
 
 		// acc = 0.25;
@@ -88,8 +88,7 @@ class Pad extends PadSkin { // }
 
 		setReactor(true);
 
-		trace('FIXME: reactor invisible');
-		// mcReactor.smc._visible = false;
+		mcReactor.smc._visible = false;
 	}
 
 	override public function update() {
@@ -129,9 +128,9 @@ class Pad extends PadSkin { // }
 	// FLY
 	function takeOff() {
 		step = Fly;
-		weight = WEIGHT * lander.Game.me.pl.g;
+		weight = WEIGHT * lander.Game.me.currentPlanet.g;
 		vx = 0;
-		vy = -2 * lander.Game.me.pl.g;
+		vy = -2 * lander.Game.me.currentPlanet.g;
 		removePods();
 
 		navi.Map.me.removeMenu(7);
@@ -171,11 +170,7 @@ class Pad extends PadSkin { // }
 		if (flThrust)
 			thrust();
 
-		trace('FIXME reactor visible = $flThrust');
-		// mcReactor.smc._visible = flThrust;
-
-		//
-		// if( lander.Game.me )
+		mcReactor.smc._visible = flThrust;
 	}
 
 	function thrust() {
@@ -297,7 +292,7 @@ class Pad extends PadSkin { // }
 		lander.Game.me.focus = this;
 		controlType = 0;
 
-		if (lander.Game.me.pl.type == 1 || Cs.pi.gotItem(MissionInfo.COMBINAISON)) {
+		if (lander.Game.me.currentPlanet.type == 1 || Cs.pi.gotItem(MissionInfo.COMBINAISON)) {
 			navi.Map.me.newMenu(7, dropHero);
 		}
 	}
@@ -429,8 +424,8 @@ class Pad extends PadSkin { // }
 			mc.lineTo(cx, cy);
 			mc.lineTo(dx, dy);
 
-			mc.smc._x = cx;
-			mc.smc._y = cy;
+			// mc.smc._x = cx;
+			// mc.smc._y = cy;
 		}
 	}
 

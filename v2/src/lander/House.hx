@@ -53,7 +53,7 @@ class House { // }
 		type = 0;
 
 		// Y
-		var my = y - (lander.Game.HEIGHT - game.pl.dMax);
+		var my = y - (lander.Game.HEIGHT - game.currentPlanet.dMax);
 
 		// SX
 		var a = [];
@@ -206,11 +206,11 @@ class House { // }
 			return Empty;
 
 		// DESERT
-		if (lander.Game.me.pl.pop * seed.rand() < 1)
+		if (lander.Game.me.currentPlanet.pop * seed.rand() < 1)
 			return null;
 
 		// INHABITE
-		if (lander.Game.me.pl.pop == null)
+		if (lander.Game.me.currentPlanet.pop == null)
 			return null;
 
 		//

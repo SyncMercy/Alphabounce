@@ -37,13 +37,13 @@ class Pix { // }
 		var gd = Cs.DIR[p.gid];
 		var nx = p.x + d[0];
 		var ny = p.y + d[1];
-		if (!lander.Game.me.isLandingFree(nx, ny, 0xFFFF0000)) {
+		if (!isFree(nx, ny)) {
 			p.gid = fwd;
 			movePoint(p, sens);
 		} else {
 			var gx = nx + gd[0];
 			var gy = ny + gd[1];
-			if (lander.Game.me.isLandingFree(gx, gy, 0xFFFF0000)) {
+			if (isFree(gx, gy)) {
 				p.x = gx;
 				p.y = gy;
 				p.gid = Cs.getDir(p.gid + sens);
@@ -81,12 +81,13 @@ class Pix { // }
 		return Num.hMod(Math.atan2(dy, dx) + 3.14, 3.14);
 	}
 
-	public function isFree(x, y) {
-		var ma = 2;
-		if (x < ma || x > lander.Game.WIDTH - ma)
+	static public function isFree(x, y) {
+		var margin = 2;
+		if (x < margin || x > lander.Game.WIDTH - margin)
 			return false;
 
-		return lander.Game.me.isLandingFree(x, y, 0xFFFF0000);
+		return lander.Game.me.isFree(x, y);
+		// return lander.Game.me.isLandingFree(x, y, 0xFFFF0000);
 	}
 
 	// DEBUG
