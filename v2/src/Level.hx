@@ -208,11 +208,11 @@ class Level { // }
 	}
 
 	public function genBonusTable() {
+		bonusTable = new StringMap();
 		if (zid == ZoneInfo.GRIMORN)
 			return;
 
 		Option.genProb(this);
-		bonusTable = new StringMap();
 		for (x in 0...Cs.XMAX) {
 			for (y in 0...Cs.YMAX) {
 				if (seed.rand() < Cs.OPTION_COEF)
