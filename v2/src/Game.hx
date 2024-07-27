@@ -1219,6 +1219,7 @@ class Game extends Module { // }
 	override public function togglePause() {
 		if (step != Play)
 			return;
+
 		super.togglePause();
 	}
 

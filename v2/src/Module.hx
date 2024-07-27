@@ -1,3 +1,4 @@
+import pixi.filters.colormatrix.ColorMatrixFilter;
 import pixi.core.math.Matrix;
 import mt.fx.Manager;
 import pixi.core.Pixi.BlendModes;
@@ -194,10 +195,12 @@ class Module { // }
 
 			if (caps == null) {
 				mcPause = cast Manager.dm.attach("mcBgCaps", 10);
-				mcPause.anchor.set(0.2, 0.5);
+				mcPause.anchor.set(0, 0.5);
 				mcPause.initTextField('fieldDesc', {
 					font: "GAU_font_cube_B",
 					size: 12,
+					lineHeight: 12,
+					wordWrap: 340,
 					align: "center",
 					x: 200,
 					y: -55,
@@ -221,6 +224,7 @@ class Module { // }
 				for (i in 0...max) {
 					var spec = specials[i];
 					var mc:Special = cast Manager.dm.attach("mcMenuCaps", 10);
+					mc.anchor.set(0.5, 0.5);
 					mc.cx = (i / (max - 1)) * 2 - 1;
 					if (max == 1)
 						mc.cx = 0.5;
@@ -234,6 +238,13 @@ class Module { // }
 			var type = (caps.length > 0) ? 0 : 1;
 			mcPause.gotoAndStop(type + 1);
 			mcPause.fieldDesc.text = Text.get.PAUSE_TEXT[type];
+
+			mcPause.b0 = mcPause.attachMovie('mcBandePause', 'b0');
+			mcPause.b0.anchor.set(0.2, 0);
+			mcPause.b0.position.set(0, if (type == 0) -90 else -50);
+			mcPause.b1 = mcPause.attachMovie('mcBandePause', 'b1');
+			mcPause.b1.anchor.set(0.2, 0);
+			mcPause.b1.position.set(-3, if (type == 0) 66 else 25);
 		} else {
 			if (pauseCoef == null)
 				pauseCoef = 0;
@@ -265,7 +276,7 @@ class Module { // }
 		var r = 0.3;
 		var g = 0.5;
 		var b = 0.1;
-		var a = 30;
+		var a = 0.30;
 		var grey = [
 			r, g, b, 0, a,
 			r, g, b, 0, a,
@@ -278,10 +289,12 @@ class Module { // }
 		for (i in 0...base.length)
 			matrix[i] = base[i] * (1 - pauseCoef) + grey[i] * pauseCoef;
 
+		var cm = new ColorMatrixFilter();
+		cm.matrix = matrix;
+		root.filters = [cm];
 		/*var fl = new flash.filters.ColorMatrixFilter();
 			fl.matrix = matrix;
 			root.filters = [fl]; */
-		trace("FIXME");
 
 		// CAPS
 		var cc = (1 - Math.cos(pauseCoef * 3.14)) * 0.5;
@@ -328,9 +341,9 @@ class Module { // }
 			mcPause.fieldName.alpha -= 0.1 * mt.Timer.tmod;
 
 		// BANDES
-		// var speed = 3;
-		// mcPause.b0._x = Num.sMod(mcPause.b0._x + speed, 110);
-		// mcPause.b1._x = Num.sMod(mcPause.b1._x - speed, 110);
+		var speed = 3;
+		mcPause.b0._x = Num.sMod(mcPause.b0._x + speed, 110);
+		mcPause.b1._x = Num.sMod(mcPause.b1._x - speed, 110);
 
 		// RESET
 		if (pauseCoef == 0) {
