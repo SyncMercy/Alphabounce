@@ -108,6 +108,7 @@ class Block { // }
 
 		if (event != null)
 			event.kill();
+
 		molType = null;
 		life = 0;
 
@@ -257,8 +258,10 @@ class Block { // }
 	}
 
 	public function setSkin(mc:BlockASprite) {
+		mc.smc.visible = false;
 		if (type <= 5) {
 			mc.gotoAndStop(1);
+			mc.smc.visible = true;
 		} else if (type <= 12) {
 			var id = type - 10;
 			mc.gotoAndStop(id + 2);
