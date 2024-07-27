@@ -242,7 +242,6 @@ class Hero extends lander.pix.Phys { // }
 		fuel = 100;
 
 		recalY();
-		// y -= 3; // Hack
 		playAnim("Stand");
 		updatePos();
 
@@ -335,12 +334,15 @@ class Hero extends lander.pix.Phys { // }
 	// ICON
 	public function setIcon(label) {
 		if (icon == null) {
-			icon = new Phys(lander.Game.me.bdm.attach("mcThink", lander.Game.DP_FOREGROUND));
+			var mc = lander.Game.me.bdm.attach("mcThink", lander.Game.DP_FOREGROUND);
+			mc.stopOnFrame = [11];
+			mc.anchor.set(1, 1);
+			icon = new Phys(mc);
 			icon.fadeType = 0;
 		}
 		icon.timer = 60;
 		icon.setScale(100);
-		icon.root.smc.gotoAndStop(label);
+		// icon.root.smc.gotoAndStop(label);
 	}
 
 	function updateIcon() {

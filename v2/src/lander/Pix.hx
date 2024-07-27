@@ -86,8 +86,8 @@ class Pix { // }
 		if (x < margin || x > lander.Game.WIDTH - margin)
 			return false;
 
-		return lander.Game.me.isFree(x, y);
-		// return lander.Game.me.isLandingFree(x, y, 0xFFFF0000);
+		// return lander.Game.me.isFree(x, y);
+		return lander.Game.me.isLandingFree(x, y, 0xFFFF0000);
 	}
 
 	// DEBUG

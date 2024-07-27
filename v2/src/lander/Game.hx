@@ -180,8 +180,6 @@ class Game extends Module { // }
 			var mc = gdm.empty(DP_DECOR);
 			mc._y = HEIGHT - currentPlanet.dMax;
 			bmpDecor = RenderTexture.create(WIDTH, currentPlanet.dMax);
-			drawDecor(mc);
-			mc.attachBitmap(bmpDecor, 0);
 
 			// HOUSES
 			if (houses == null)
@@ -191,12 +189,14 @@ class Game extends Module { // }
 			if (scn != null)
 				new lander.House(seed.random(10000), scn);
 
+			drawDecor();
+			mc.attachBitmap(bmpDecor, 0);
+
 			// COL BMP
 			// genColBmp(); // Useless ???
 
 			// FOREGROUND
 			mcForeground = bdm.empty(DP_FOREGROUND);
-			mcForeground.blendMode = BlendModes.NORMAL;
 			fdm = new mt.DepthManager(mcForeground);
 			var m = new Matrix();
 			m.translate(0, currentPlanet.dMax - currentPlanet.gMax);
@@ -483,7 +483,7 @@ class Game extends Module { // }
 		bmpGround = untyped (Texture.fromBuffer)(finalRenderTexture.extract().getPixels(), WIDTH, currentPlanet.gMax);
 	}
 
-	public function drawDecor(root:ASprite) {
+	public function drawDecor() {
 		// ELEMENTS
 		var max = 20;
 		for (i in 0...max) {

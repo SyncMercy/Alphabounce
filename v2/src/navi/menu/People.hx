@@ -1,8 +1,6 @@
 package navi.menu;
 
 import pixi.core.Pixi.BlendModes;
-import mt.bumdum.Lib;
-import mt.bumdum.Bouille;
 
 class AnonSprite1485835 extends display.ASprite {
 	public var field:pixi.core.text.Text;
@@ -24,6 +22,16 @@ class People extends navi.Menu { // }
 	override function init() {
 		super.init();
 		skin = cast dm.attach("mcPeople", 1);
+		skin.anchor.set(0, 0);
+		skin.initTextField('field', {
+			x: 10,
+			y: 144,
+			align: "left",
+			font: "Verdana",
+			wordWrap: 360,
+			size: 11,
+			color: 0x00FF00
+		});
 		navi.menu.Shop.initAlien(skin, bs);
 		skin._x = navi.Menu.MARGIN;
 		skin._y = navi.Menu.MARGIN * (Cs.mch / Cs.mcw);
@@ -46,10 +54,18 @@ class People extends navi.Menu { // }
 		}
 
 		var mc = mcButs.dm.attach("mcButPeople", 0);
+		mc.anchor.set(0, 0);
+		mc.initTextField('field', {
+			x: 50,
+			y: 0,
+			align: "center",
+			font: "GAU_font_cube_B",
+			size: 15,
+			color: 0xFFFFFF
+		});
 		var field:pixi.core.text.Text = (cast mc).field;
 		field.text = Text.get.BUTTON_PEOPLE[id];
-		field.width = field.width + 10;
-		mc.smc._xscale = field.width;
+		// mc.smc._xscale = field.width;
 
 		mc.onPress = f;
 		mc.onRollOver = function() {
@@ -87,7 +103,8 @@ class People extends navi.Menu { // }
 				str += "_";
 			skin.field.text = str;
 
-			// skin.field.scroll = skin.field.maxscroll;
+			if (txt.length == cursor)
+				cursor = null;
 		}
 
 		if (endTimer != null) {

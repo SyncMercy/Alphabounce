@@ -1,9 +1,6 @@
 package navi.menu;
 
 import mt.bumdum.Lib;
-import mt.bumdum.Bouille;
-import lander.House;
-import Protocol;
 
 class Info extends navi.menu.People { // }
 	var rewardMin:Int;
@@ -15,8 +12,6 @@ class Info extends navi.menu.People { // }
 		super.init();
 		seed = new mt.OldRandom(Cs.pi.x * 10000 + Cs.pi.y);
 
-		//
-
 		initText();
 
 		addBut(2, quit);
@@ -24,7 +19,6 @@ class Info extends navi.menu.People { // }
 
 	function initText() {
 		var lvl = lander.Game.me.level;
-		var dst = lvl.dst;
 
 		// CRYSTAUX
 		if (seed.random(24) == 0) {

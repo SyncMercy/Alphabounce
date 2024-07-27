@@ -1,5 +1,6 @@
 package lander;
 
+import pixi.core.math.Matrix;
 import mt.bumdum.Lib;
 import mt.bumdum.Phys;
 
@@ -43,7 +44,8 @@ class House { // }
 
 		// POSITION
 		var ma = 100;
-		var mc = game.dm.attach("mcHouse", 0);
+		var mc = BmpTextureHelper.getASprite("mcHouse");
+		mc.anchor.set(88 / 234, 0.5);
 		x = Std.int(ma + seed.rand() * (lander.Game.WIDTH - ma * 2));
 		y = game.getGround(x);
 
@@ -68,31 +70,32 @@ class House { // }
 			sx = 1;
 
 		// DRAW
-		/*var m = new Matrix();
-			m.scale(sx, 1);
-			m.translate(x, my);
-			game.bmpForeground.draw(mc, m); */
-
-		trace("FIXME");
+		var m = new Matrix();
+		m.scale(sx, 1);
+		m.translate(x, my);
+		game.bmpForeground.draw(mc, m);
 
 		var fr = 3;
 		if (scn == Locked)
 			fr = 2;
-		mc.smc.gotoAndStop(fr);
-		// game.bmpDecor.draw(mc, m);
+
+		mc.gotoAndStop(fr);
+		game.bmpDecor.draw(mc, m);
+
 		mc.removeMovieClip();
 
 		// SCENARIO
 	}
 
 	public function dig() {
-		var mc = game.dm.attach("mcHouse", 0);
-		mc.smc.gotoAndStop(4);
-		trace("FIXME");
-		/*var m = new Matrix();
-			m.scale(sx, 1);
-			m.translate(x, y - (lander.Game.HEIGHT - game.pl.gMax));
-			game.bmpGround.draw(mc, m, null, "erase"); */
+		var mc = BmpTextureHelper.getASprite("mcHouse");
+		mc.anchor.set(88 / 234, 0.5);
+		mc.gotoAndStop(4);
+		var m = new Matrix();
+		m.scale(sx, 1);
+		m.translate(x, y - (lander.Game.HEIGHT - game.currentPlanet.gMax));
+		// game.bmpGround.draw(mc, m, null, "erase"); // OUch
+		trace('FIXME');
 		mc.removeMovieClip();
 	}
 
@@ -127,6 +130,7 @@ class House { // }
 			case Empty:
 
 			case Locked:
+				trace('Locked !');
 				lander.Game.me.hero.setIcon("lock");
 				return;
 
@@ -144,19 +148,20 @@ class House { // }
 		// MASK
 		if (mask == null) {
 			mask = game.fdm.attach("mcHouse", 1);
+			mask.anchor.set(88 / 234, 0.5);
 			mask._x = x;
 			mask._y = y;
-			mask.gotoAndStop(type + 1);
-			mask.smc.gotoAndStop(4);
-			mask.blendMode = pixi.core.Pixi.BlendModes.NORMAL; // fixme : ERASE
-			// mask._alpha = 0;
+			mask.gotoAndStop(4);
+			// mask.blendMode = pixi.core.Pixi.BlendModes.EXCLUSION; // fixme : ERASE
 			mask._xscale = sx * 100;
 		}
 	}
 
 	public function unactive() {
-		mask.removeMovieClip();
-		mask = null;
+		if (mask != null) {
+			mask.removeMovieClip();
+			mask = null;
+		}
 
 		if (mcAlien != null) {
 			mcAlien.removeMovieClip();

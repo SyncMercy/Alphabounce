@@ -58,25 +58,18 @@ class Manager { // }
 	public static function initLeReste() {
 		// CHECK DEMO
 		_main = cast new navi.Map(dm.empty(DP_MAP));
-		navi.Map.me.initConnexion();
-		Api.askInfos();
 
 		// UPDATE
 		// _main.update();
+
+		navi.Map.me.initConnexion();
+		Api.askInfos();
 	}
 
 	// PLANET
 	public static function loadPlanet() {
 		var toPreload = [
-			'mcZone',
-			'mcShape',
-			'mcBrush',
-			"mcLuz",
-			"mcStar",
-			"groundText",
-			"mcDifStar",
-			"mcMapAsteroide",
-			"mcSkull",
+			'mcZone', 'mcShape', 'mcBrush', "mcLuz", "mcStar", "groundText", "mcDifStar", "mcMapAsteroide", "mcSkull", "mcHouse",
 		];
 
 		for (i in 1...24) {
