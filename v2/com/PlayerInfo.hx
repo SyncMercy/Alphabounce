@@ -406,6 +406,7 @@ class PlayerInfo { // }
 
 	// Achete un shopItem.
 	public function buyShopItem(id) {
+		var price = getPrice(id);
 		// ADD ITEM
 		switch (id) {
 			case ShopInfo.CHS:
@@ -435,7 +436,7 @@ class PlayerInfo { // }
 		}
 
 		// APPLY PRICE
-		minerai -= getPrice(id);
+		minerai -= price;
 	}
 
 	// Calcul le prix d'un élément en boutique
