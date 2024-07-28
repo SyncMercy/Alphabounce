@@ -413,7 +413,7 @@ class Game extends Module { // }
 					size: 16,
 					font: "GAU_font_cube_B",
 					x: 200,
-					y: 7,
+					y: 0,
 					align: "center",
 					color: 0xFFFFFF
 				});

@@ -180,7 +180,7 @@ class SpriteData {
 		"mcUltraRay" => [46, 81],
 		"mcUltraViolet" => [153, 23],
 		"mcWaitScreen" => [400, 360],
-		"mcWarning" => [401, 361],
+		"mcWarning" => [400, 360],
 		"mcWave" => [301, 33],
 		"mcWorldBut" => [26, 20],
 		"mcWorldMapIcon" => [13, 14],

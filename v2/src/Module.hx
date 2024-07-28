@@ -150,7 +150,7 @@ class Module { // }
 				mcEnding.anchor.set(0, 0.5);
 				var tf = mcEnding.initTextField("field", {
 					x: 8,
-					y: -25,
+					y: -50,
 					color: 0xFFFFFF,
 					size: 14,
 					font: "GAU_font_cube_B"
@@ -159,6 +159,7 @@ class Module { // }
 				Filt.glow(cast mcEnding.field, 10, 1, 0xFFFFFF);
 				mcEnding.blendMode = pixi.core.Pixi.BlendModes.ADD;
 			}
+
 			if (mcEnding._yscale < 100) {
 				mcEnding._yscale += (100 - mcEnding._yscale) * 0.5;
 				if (mcEnding._yscale >= 98)
