@@ -11,10 +11,14 @@ class BadShot extends Phys { // }
 	var flUp:Bool;
 	var queue:String;
 
+	var killOnFrame:Int;
+
 	public var bl:Block;
 
 	public function new(mc) {
 		super(mc);
+
+		mc.anchor.set(0.5, 0.5);
 
 		flUp = true;
 		ray = 2;
@@ -44,6 +48,8 @@ class BadShot extends Phys { // }
 
 		if (queue != null) {
 			var mc = Game.me.dm.attach(queue, Game.DP_PAD);
+			mc.play();
+			mc.removeOnFrame = killOnFrame;
 			mc._x = ox;
 			mc._y = oy;
 			var dx = x - ox;
@@ -71,10 +77,13 @@ class BadShot extends Phys { // }
 		switch (type) {
 			case 0:
 				queue = "mcQueueReduc";
+				killOnFrame = 16;
 			case 1:
 				queue = "mcQueueNut";
+				killOnFrame = 5;
 			case 4:
 				queue = "mcQueueDrone";
+				killOnFrame = 7;
 		}
 	}
 

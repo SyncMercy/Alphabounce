@@ -19,6 +19,8 @@ class Jumper extends Phys { // }
 	public function new(mc) {
 		super(mc);
 
+		mc.anchor.set(0.5, 0.5);
+
 		// seekTrg();
 
 		Filt.glow(root, 2, 4, 0xFFFFFF);
@@ -36,6 +38,8 @@ class Jumper extends Phys { // }
 
 		// QUEUE
 		var mc = Game.me.bdm.attach("mcQueueJumper", 0);
+		mc.play();
+		mc.removeOnFrame = 10;
 		mc._x = ox;
 		mc._y = oy;
 		var dx = x - ox;

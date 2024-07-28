@@ -534,6 +534,9 @@ class Block { // }
 
 		// FX
 		var mc = Game.me.dm.attach("fxReduc", Game.DP_PARTS);
+		mc.name = "fxReduc";
+		mc.removeOnFrame = 11;
+		mc.play();
 		mc._x = Cs.getX(x + 0.5);
 		mc._y = Cs.getY(y + 0.5);
 
@@ -542,7 +545,6 @@ class Block { // }
 		shot.directShot(this, 12);
 		shot.setType(0);
 		shot.height = Math.abs(shot.vy * 10);
-		// trace(shot.height);
 	}
 
 	function shootGenerator(ball) {
