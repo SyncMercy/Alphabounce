@@ -207,6 +207,8 @@ class Level { // }
 		this.bmpPaint = PixelHelper.extract(bmpPaint);
 	}
 
+	static public var DEBUG_FORCE_OPTION_TYPE = null; // DEBUG ONLY
+
 	public function genBonusTable() {
 		bonusTable = new StringMap();
 		if (zid == ZoneInfo.GRIMORN)
