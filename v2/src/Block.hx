@@ -896,6 +896,7 @@ class Block { // }
 
 	public function fxBoom() {
 		var sp = new fx.Tracer(Game.me.dm.attach("partBoom", Game.DP_PARTS));
+		sp.root.anchor.set(0.5, 0.5);
 		sp.x = Cs.getX(x + 0.5);
 		sp.y = Cs.getY(y + 0.5);
 		sp.root.blendMode = pixi.core.Pixi.BlendModes.ADD;
