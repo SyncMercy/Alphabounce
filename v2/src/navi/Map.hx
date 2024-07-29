@@ -1,5 +1,9 @@
 package navi;
 
+import pixi.filters.extras.GlowFilter;
+import ImageDataUtils.ColorMatrix;
+import js.Browser;
+import pixi.core.math.shapes.Rectangle;
 import js.lib.Promise;
 import pixi.core.sprites.Sprite;
 import pixi.core.math.Matrix;
@@ -123,7 +127,7 @@ class Map { // }
 
 	var zones:Array<Zone>;
 	var fog:StringMap<Int>;
-	var exp:StringMap<Bool>;
+	var expandedFog:StringMap<Bool>;
 	var reach:StringMap<Bool>;
 	var icons:Array<Icon> = [];
 	var stars:Array<Star>;
@@ -144,7 +148,7 @@ class Map { // }
 	};
 
 	var bmpBg:RenderTexture;
-	var bmpFog:RenderTexture;
+	var bmpFog:PixelHelper;
 	var layer:AnonSprite11130252;
 
 	var map:display.ASprite;
@@ -680,7 +684,7 @@ class Map { // }
 	function cleanAll() {
 		bmpBg.destroy();
 		if (bmpFog != null) {
-			bmpFog.destroy();
+			// bmpFog.destroy();
 			bmpFog = null;
 		}
 
@@ -889,7 +893,6 @@ class Map { // }
 
 		bg = mdm.empty(DP_BG);
 		bg.useHandCursor = false;
-		bmpFog = RenderTexture.create(WW, HH);
 		drawFog();
 
 		bmpBg = RenderTexture.create(WW, HH);
@@ -897,8 +900,10 @@ class Map { // }
 		drawBg();
 
 		bg.attachBitmap(bmpBg);
-		var fog = bg.attachBitmap(bmpFog);
-		fog.alpha = 0.5;
+
+		var fogSprite = new Sprite(bmpFog.getTexture());
+		fogSprite.alpha = 0.5;
+		bg.addChild(fogSprite);
 	}
 
 	function drawBg() {
@@ -1033,22 +1038,19 @@ class Map { // }
 
 	public function drawFog() {
 		// GEN FOG
-		var i = 0;
 		fog = new StringMap();
 		for (x in 0...XMAX) {
 			for (y in 0...YMAX) {
-				var n = Cs.pi.fog[i];
+				var n = Cs.pi.fog[x * YMAX + y];
 				if (n == null)
 					n = -1;
-				n++;
-				fog.set('$x,$y', n);
 
-				i++;
+				fog.set('$x,$y', n + 1);
 			}
 		}
 
 		// EXPAND FOG
-		exp = new StringMap();
+		expandedFog = new StringMap();
 		var ray = Cs.pi.radar;
 		var max = ray * 2 + 1;
 		for (x in 0...XMAX) {
@@ -1056,59 +1058,67 @@ class Map { // }
 				if (fog.get('$x,$y') == 2) {
 					for (dx in 0...max) {
 						for (dy in 0...max) {
-							var nx = x + dx - ray;
-							var ny = y + dy - ray;
-							exp.set('$nx,$ny', true);
+							expandedFog.set('${x + dx - ray},${y + dy - ray}', true);
 						}
 					}
 				}
 			}
 		}
 
+		var visitedTilesG = new Graphics();
+		visitedTilesG.beginFill(0xFFFFFF); // Will be hidden by knockout.
+
 		// DRAW
-
-		var gfx_square = new Graphics();
+		bmpFog = RenderTexture.create(WW, HH).extract();
 		for (x in 0...XMAX) {
 			for (y in 0...YMAX) {
 				var n = fog.get('$x,$y');
-				var a = [0x000000, 0x330000];
-				if (n < 2) {
-					gfx_square.beginFill(a[n]);
-					gfx_square.drawRect(x * BW + 1, y * BH + 1, BW, BH);
-				}
+				var a = [0x000000FF, 0x330000FF];
+				if (n < 2)
+					bmpFog.fillRect(new Rectangle(x * BW, y * BH, BW, BH), a[n]);
+				else
+					visitedTilesG.drawRect(x * BW, y * BH, BW, BH);
 			}
 		}
-		bmpFog.draw(gfx_square, new Matrix());
-		gfx_square.destroy();
 
-		var gfx = new Graphics();
-		var skull = BmpTextureHelper.getSprite("mcSkull");
+		var skullMc = BmpTextureHelper.getSprite("mcSkull");
+		skullMc.anchor.set(0, 0);
+		var skullRT = RenderTexture.create(20, 18);
+		skullRT.draw(skullMc, new Matrix());
+		var skullPixels = PixelHelper.extract(skullRT);
+		var skullPixelsRect = new Rectangle(0, 0, skullPixels.width, skullPixels.height);
+		skullMc.destroy();
+
 		for (x in 0...XMAX) {
 			for (y in 0...YMAX) {
 				var n = fog.get('$x,$y');
-				var a = [0x000000, 0x330000];
-				if (exp.get('$x,$y') && n < 2) {
-					gfx.beginFill(a[n], 0.53);
-					gfx.drawRect(x * BW, y * BH, BW, BH);
-				}
+				var a = [0x00000088, 0x33000088];
+				if (expandedFog.get('$x,$y'))
+					if (n < 2)
+						bmpFog.fillRect(new Rectangle(x * BW, y * BH, BW, BH), a[n]);
 				if (n == 1) {
-					var skull = BmpTextureHelper.getSprite("mcSkull");
-					skull.anchor.set(0, 0);
-					skull.x = x * BW;
-					skull.y = y * BH;
-					gfx.addChild(skull);
+					bmpFog.copyPixels(skullPixels, skullPixelsRect, new pixi.core.math.Point(x * BW, y * BH), null, null, true);
 				}
 			}
 		}
 
-		bmpFog.draw(gfx, new Matrix());
+		visitedTilesG.filters = [
+			Type.createInstance(GlowFilter, [
+				{
+					distance: 4,
+					outerStrength: 1,
+					color: 0xAA00FF,
+					knockout: true,
+				}
+			])
+		];
 
-		var fog = new Sprite(bmpFog.clone());
-		Filt.glow(fog, 4, 1, 0xAA00FF);
+		var bmpFogRT = RenderTexture.create(WW, HH);
+		var fog = new Sprite(bmpFog.getTexture());
+		bmpFogRT.draw(fog, new Matrix());
+		bmpFogRT.draw(visitedTilesG, new Matrix());
 
-		bmpFog = RenderTexture.create(WW, HH);
-		bmpFog.draw(fog, new Matrix());
-
+		bmpFog.copyPixels(bmpFogRT.extract(), new Rectangle(0, 0, WW, HH), new pixi.core.math.Point(0, 0));
 		fog.destroy();
 	}
 
@@ -1367,7 +1377,7 @@ class Map { // }
 	function extendZone(zone:Array<Array<Int>>) {
 		var list = [];
 		for (p in zone) {
-			if (fog.get('${p[0]},${p[1]}') == 2 || exp.get('${p[0]},${p[1]}')) {
+			if (fog.get('${p[0]},${p[1]}') == 2 || expandedFog.get('${p[0]},${p[1]}')) {
 				for (d in Cs.DIR) {
 					var nx = p[0] + d[0];
 					var ny = p[1] + d[1];
@@ -1539,17 +1549,6 @@ class Map { // }
 		Cs.pi = new PlayerInfo();
 		Cs.pi.parseInfo(str);
 
-		/*Cs.log("PlayerInfo:");
-			Cs.log(" - minerai:" + Cs.pi.minerai);
-			Cs.log(" - missile:" + Cs.pi.missile + "/" + Cs.pi.missileMax);
-			Cs.log(" - missions:");
-			for (n in Cs.pi.missions) {
-				var mi = MissionInfo.LIST[n];
-				if (mi != null) {
-					Cs.log("[" + n + "]" + mi.desc);
-				}
-		}*/
-
 		// PLACE EARTH
 		var earth = null;
 		for (pl in ZoneInfo.list) {
@@ -1589,7 +1588,7 @@ class Map { // }
 	//
 	public function kill() {
 		bmpBg.destroy();
-		bmpFog.destroy();
+		// bmpFog.destroy();
 		root.removeMovieClip();
 	}
 

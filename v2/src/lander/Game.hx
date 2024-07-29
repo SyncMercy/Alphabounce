@@ -462,7 +462,7 @@ class Game extends Module { // }
 		text.destroy();
 		shape.destroy();
 
-		bmpGround = untyped (Texture.fromBuffer)(bmpGroundPx.getPixels(), WIDTH, currentPlanet.gMax);
+		bmpGround = cast bmpGroundPx.getTexture();
 		var s = new pixi.core.sprites.Sprite(bmpGround);
 		s.filters = [];
 
@@ -480,7 +480,7 @@ class Game extends Module { // }
 
 		var finalRenderTexture = RenderTexture.create(WIDTH, currentPlanet.gMax);
 		finalRenderTexture.draw(s, new Matrix());
-		bmpGround = untyped (Texture.fromBuffer)(finalRenderTexture.extract().getPixels(), WIDTH, currentPlanet.gMax);
+		bmpGround = cast finalRenderTexture.extract().getTexture();
 	}
 
 	public function drawDecor() {
