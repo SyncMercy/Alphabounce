@@ -155,13 +155,6 @@ class Option extends Phys { // }
 	}
 
 	public function setType(n) {
-		/*
-			if(n==null){
-				n = getRandomId();
-				while( isBad(n) && Game.me.level.lvl==0 )n = getRandomId();
-			}
-		 */
-
 		id = n;
 
 		// COLOR

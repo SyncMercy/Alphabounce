@@ -215,8 +215,12 @@ class Level { // }
 		Option.genProb(this);
 		for (x in 0...Cs.XMAX) {
 			for (y in 0...Cs.YMAX) {
-				if (seed.rand() < Cs.OPTION_COEF)
+				if (seed.rand() < Cs.OPTION_COEF) {
 					bonusTable.set('${x},${y}', Option.getRandomId(seed));
+				}
+				if (DEBUG_FORCE_OPTION_TYPE != null) {
+					bonusTable.set('${x},${y}', DEBUG_FORCE_OPTION_TYPE);
+				}
 			}
 		}
 	}

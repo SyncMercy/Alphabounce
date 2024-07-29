@@ -267,6 +267,7 @@ class Pad extends PadSkin { // }
 			case Cs.PAD_TIME:
 				if (power > 0.2)
 					flTransform = true;
+
 			case Cs.PAD_LASER:
 				var cost = 0.2;
 				if (power > cost) {
@@ -278,6 +279,7 @@ class Pad extends PadSkin { // }
 						shot.updatePos();
 					}
 				}
+
 			case Cs.PAD_GENERATOR:
 				if (power == 1) {
 					skin.mid.bar._alpha = 60;
@@ -345,10 +347,8 @@ class Pad extends PadSkin { // }
 						trg.fxFrout(2);
 
 						// FX
-						var mc = Game.me.dm.empty(0);
-						var dm = new mt.DepthManager(mc);
-						var mmc = dm.empty(0);
-						var dm2 = new mt.DepthManager(mmc);
+						var mc = new ASprite();
+						var mmc = mc.createEmptyMovieClip();
 						mmc.lineStyle(1, 0xFFFFFF, 100);
 						for (i in 0...2) {
 							var sens = i * 2 - 1;
@@ -358,9 +358,11 @@ class Pad extends PadSkin { // }
 							mmc.moveTo(x + (ray - 4) * sens, y);
 							mmc.lineTo(bx, by);
 
-							var mmmc = dm2.attach("mcTransformerImpact", 0);
+							var mmmc = BmpTextureHelper.getASprite("mcTransformerImpact");
+							mmmc.anchor.set(0.5, 0.5);
 							mmmc._x = bx;
 							mmmc._y = by;
+							mmc.addChild(mmmc);
 						}
 						Filt.glow(mmc, 10, 2, 0xFF8800);
 						Game.me.plasmaDraw(mc);

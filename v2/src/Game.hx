@@ -1,3 +1,8 @@
+import ImageDataUtils.ColorMatrix;
+import pixi.core.math.shapes.Rectangle;
+import pixi.resources.Resource;
+import StackBlur.BlurStack;
+import pixi.core.graphics.Graphics;
 import pixi.filters.blur.BlurFilter;
 import pixi.core.math.Matrix;
 import js.html.KeyboardEvent;
@@ -11,7 +16,7 @@ import mt.bumdum.Bmp;
 import Module;
 
 class AnonSprite11542048 extends display.ASprite {
-	public var bmp:Texture;
+	public var bmp:RenderTexture;
 }
 
 class AnonSprite12545856 extends display.ASprite {
@@ -136,7 +141,8 @@ class Game extends Module { // }
 	public var bg:display.ASprite;
 	public var mcSunglasses:display.ASprite;
 
-	public var mcPlasma:AnonSprite11542048;
+	public var mcPlasma:PixelHelper;
+	public var mcPlasmaResource:Resource;
 	public var mcTitle:AnonSprite12545856;
 
 	public var mcInter:AnonSprite16009671;
@@ -294,8 +300,8 @@ class Game extends Module { // }
 		mcInter.mis.smc.scale.set(0.56, 0.56);
 		mcInter.mis.smc.rotation = -90;
 		mcInter.mis.initTextField("field", {
-			x: -67,
-			y: -13,
+			x: -12,
+			y: -25,
 			align: "right",
 			font: "GAU_font_cube_B",
 			size: 11,
@@ -1063,37 +1069,47 @@ class Game extends Module { // }
 
 	// PLASMA
 	function initPlasma() {
-		// Cs.PQ = Cs.PREF_GFX;
-		mcPlasma = cast dm.empty(DP_PLASMA);
-		mcPlasma.bmp = pixi.core.textures.RenderTexture.create(Std.int(Cs.mcw * Cs.PQ), Std.int(Cs.mch * Cs.PQ));
-		mcPlasma._xscale = mcPlasma._yscale = 100 / Cs.PQ;
-		mcPlasma.attachBitmap(mcPlasma.bmp, 0);
-		mcPlasma.blendMode = pixi.core.Pixi.BlendModes.ADD;
+		var w = Std.int(Cs.mcw * Cs.PQ);
+		var h = Std.int(Cs.mch * Cs.PQ);
+
+		var plasmaRoot = cast dm.empty(DP_PLASMA);
+		plasmaRoot.blendMode = pixi.core.Pixi.BlendModes.ADD;
+
+		mcPlasma = pixi.core.textures.RenderTexture.create(w, h).extract();
+
+		var mcPlasmaTexture:Texture = mcPlasma.getTexture();
+		var plasmaSprite = new pixi.core.sprites.Sprite(mcPlasmaTexture);
+		plasmaRoot.scale.set(1 / Cs.PQ);
+		plasmaRoot.addChild(plasmaSprite);
+
+		mcPlasmaResource = untyped mcPlasmaTexture.baseTexture.resource;
 	}
 
 	function updatePlasma() {
 		// BLUR
-		/*var fl = new flash.filters.BlurFilter();
-			var bl = Math.max(2, mt.Timer.tmod * 4 * Cs.PQ);
-			fl.blurX = bl;
-			fl.blurY = bl;
-			mcPlasma.bmp.applyFilter(mcPlasma.bmp, mcPlasma.bmp.rectangle, new flash.geom.Point(0, 0), fl);
-
-			// COLOR TRANSFORM
-			var ct = new flash.geom.ColorTransform(1, 1, 1, 1, 0, 0, 0, -2);
-			mcPlasma.bmp.colorTransform(mcPlasma.bmp.rectangle, ct); */
-
-		// trace("FIXME");
+		var cm = new ColorMatrix();
+		cm.alphaOffset = -2;
+		var bl = Math.max(2, mt.Timer.tmod * 4 * Cs.PQ);
+		StackBlur.__stackBlurCanvasRGBA(mcPlasma, mcPlasma.width, mcPlasma.height, bl, bl, 1);
+		ImageDataUtils.colorTransform(mcPlasma, new Rectangle(0, 0, mcPlasma.width, mcPlasma.height), cm);
+		mcPlasmaResource.update();
 	}
 
 	public function plasmaDraw(mc:display.ASprite) {
-		/*var m = new Matrix();
+		var m = new Matrix();
+		m.scale(mc.scale.x * Cs.PQ, mc.scale.y * Cs.PQ);
+		m.rotate(mc._rotation * 0.0174);
 
-			m.scale((mc._xscale / 100) * Cs.PQ, (mc._yscale / 100) * Cs.PQ);
-			m.rotate(mc._rotation * 0.0174);
-			m.translate(mc._x * Cs.PQ, mc._y * Cs.PQ);
-			var ct = new flash.geom.ColorTransform(1, 1, 1, mc._alpha / 100, 0, 0, 0, 0);
-			mcPlasma.bmp.draw(mc, m, ct, mc.blendMode); */
+		var plasma = RenderTexture.create(mcPlasma.width, mcPlasma.height);
+		plasma.draw(mc, m);
+		var plasmaPx = plasma.extract();
+		var cm = new ColorMatrix();
+		cm.alphaMultiplier = mc.alpha;
+		ImageDataUtils.colorTransform(plasmaPx, new Rectangle(0, 0, mc.width, mc.height), cm);
+		mcPlasma.copyPixels(plasmaPx, new Rectangle(0, 0, mcPlasma.width, mcPlasma.height), new pixi.core.math.Point(0, 0), null, null, true);
+		plasma.destroy(true);
+
+		// var ct = new flash.geom.ColorTransform(1, 1, 1, mc._alpha / 100, 0, 0, 0, 0);
 
 		// trace('FIXME');
 	}
@@ -1193,7 +1209,7 @@ class Game extends Module { // }
 	 */
 	// KILL
 	override public function kill() {
-		mcPlasma.bmp.destroy();
+		// mcPlasma.bmp.destroy();
 		bmpBg.destroy();
 		var list = Sprite.spriteList.copy();
 		for (sp in list)

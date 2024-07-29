@@ -69,7 +69,7 @@ class Manager { // }
 	// PLANET
 	public static function loadPlanet() {
 		var toPreload = [
-			'mcZone', 'mcShape', 'mcBrush', "mcLuz", "mcStar", "groundText", "mcDifStar", "mcMapAsteroide", "mcSkull", "mcHouse",
+			'mcZone', 'mcShape', 'mcBrush', "mcLuz", "mcStar", "groundText", "mcDifStar", "mcMapAsteroide", "mcSkull", "mcHouse", "mcTransformerImpact",
 		];
 
 		for (i in 1...24) {
