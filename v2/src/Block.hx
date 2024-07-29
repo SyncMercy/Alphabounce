@@ -302,14 +302,18 @@ class Block { // }
 	public function incTransform(n:Float, ?nt) {
 		if (flDeath)
 			return;
+
 		if (nt == null)
 			nt = 0;
+
 		transform = Math.min(transform + n * mt.Timer.tmod, 1);
 		if (transform == 1) {
 			if (isBonus(type)) {
 				explode();
 			} else {
-				dm.clear(0);
+				if (dm != null)
+					dm.clear(0);
+
 				onDamage = null;
 				setType(nt);
 			}
