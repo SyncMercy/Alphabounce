@@ -1,3 +1,10 @@
+import ImageDataUtils.ColorMatrix;
+import js.lib.Uint8Array;
+import js.Browser;
+import pixi.resources.Resource;
+import StackBlur.BlurStack;
+import pixi.core.Application;
+import mt.bumdum.Sprite;
 import haxe.Timer;
 import pixi.core.text.TextStyle;
 import pixi.core.math.Point;
@@ -14,6 +21,7 @@ import pixi.core.utils.Utils;
 
 private typedef Planete = {gri:Array<Array<Int>>, pop:Float, hor:Int, gMax:Int, dMax:Int, hc:Float, min:Array<Int>, type:Int, g:Float};
 
+@:expose("main")
 class TestFilt {
 	public static var WIDTH = 1600;
 	public static var HEIGHT = 700;
@@ -52,113 +60,68 @@ class TestFilt {
 	static public var pl:Planete;
 	static public var seed:mt.OldRandom;
 
+	static public var app:Application;
+
+	static public var pixels:PixelHelper;
+	static public var r:Resource;
+
 	static function main() {
 		Utils.skipHello();
 
 		var view:CanvasElement = cast js.Browser.document.getElementById("main");
 		view.width = WIDTH;
 		view.height = HEIGHT;
-		var app = new pixi.core.Application({width: WIDTH, height: HEIGHT, view: view});
+		app = new pixi.core.Application({width: WIDTH, height: HEIGHT, view: view});
 
-		/*seed = new mt.OldRandom(50 * 10000 + 27);
+		seed = new mt.OldRandom(50 * 10000 + 27);
 
-			PixelHelper.app = app;
+		PixelHelper.app = app;
 
-			pl = lander.Game.PLANETES[7];
+		pl = lander.Game.PLANETES[7];
 
-			// INIT
+		// INIT
+		var root = new ASprite();
+		root.beginFill(0xCC0000);
+		root.drawRect(0, 0, 50, 50);
+
+		var plasma = RenderTexture.create(500, 500);
+
+		plasma.draw(root, new Matrix());
+
+		pixels = plasma.extract();
+		plasma.destroy();
+
+		var newTexture:Texture = untyped Texture.fromBuffer(pixels.getPixels(), 500, 500);
+		app.stage.addChild(new pixi.core.sprites.Sprite(newTexture));
+		r = untyped newTexture.baseTexture.resource;
+
+		var t2 = new Timer(50);
+		t2.run = () -> {
 			var root = new ASprite();
-			app.stage.addChild(root);
+			root.beginFill(0xCC0000);
+			root.drawRect(0, 0, 50, 50);
 
-			BmpTextureHelper.preload(['groundText']).then((_) -> {
-				var dm = new DepthManager(root);
-				// dm.attachBitmap(bmpGround, 0);
+			var plasma = RenderTexture.create(500, 500);
+			plasma.draw(root, new Matrix());
+			pixels.copyPixels(plasma.extract(), new Rectangle(0, 0, 50, 50), new Point(Std.random(400), Std.random(400)));
+			r.update();
+			plasma.destroy(true);
+		};
 
-				drawGround(dm);
-		});*/
-
-		var style = new TextStyle({
-			fill: "#26a269",
-			fontFamily: "Verdana",
-			fontSize: 11,
-			trim: true,
-			wordWrap: true,
-			wordWrapWidth: 360
-		});
-
-		Timer.delay(() -> {
-			var text = new pixi.core.text.Text("Bonjour l'ami !
-	Depuis que l'ESCorp a commencé a envoyer ses détenus dans ce système, plusieurs planètes comme Tiboon ou Lycans ont été ravagées. Leur experiences dangeureuses ont même provoqué l'explosion de Karbonis, une planète autrefois florissante.
-	La Fondation pour l'Unification Rationelle de l'Infinie (F.U.R.I), s'oppose activement a une expansion humaine incontrolée en organisant des operations de sabotages destinées a affaiblir les grandes corporations humaine telle que l'ESCorp",
-				style);
-
-			text.x = 20;
-			text.y = 20;
-
-			app.stage.addChild(text);
-		}, 300);
+		Browser.window.requestAnimationFrame(update);
 	}
 
-	static public function drawGround(root:DepthManager) {
-		// SHAPE
-		var shape = RenderTexture.create(WIDTH, pl.gMax);
-		var mcShape = new Graphics();
-		mcShape.beginFill(0xFF0000, 100);
-		var gy = pl.gMax - GMIN;
-		var x = 0.0;
-		var y = gy * 0.5;
+	static function update(t:Float) {
+		mt.Timer.update(t);
 
-		mcShape.moveTo(0, y);
-		while (true) {
-			x = Math.min(x + 50 + seed.rand() * 200, WIDTH);
-			y = Num.mm(25, y + (seed.rand() * 2 - 1) * 40, gy);
-			mcShape.lineTo(x, y);
-			if (x == WIDTH)
-				break;
-		}
-		mcShape.lineTo(WIDTH, pl.gMax);
-		mcShape.lineTo(0, pl.gMax);
-		mcShape.lineTo(0, 0);
-		mcShape.endFill();
-		shape.draw(mcShape, new Matrix());
-		mcShape.destroy();
+		var bl = Math.max(2, mt.Timer.tmod * 4 * Cs.PQ);
 
-		// TEXT
-		var side = 100;
-		var text = RenderTexture.create(side, side);
-		var mcText = BmpTextureHelper.getASprite("groundText");
-		mcText.anchor.set(0, 0);
-		mcText.x = -340;
-		mcText.gotoAndStop(7 + 1);
-		text.draw(mcText, new Matrix());
-		mcText.destroy();
+		StackBlur.__stackBlurCanvasRGBA(pixels, 500, 500, bl, bl, 1);
+		var cm = new ColorMatrix();
+		cm.alphaOffset = -2;
+		ImageDataUtils.colorTransform(pixels, new Rectangle(0, 0, pixels.width, pixels.height), cm);
+		r.update();
 
-		var textPx = text.extract();
-		var shapePx = shape.extract();
-
-		var bmpGroundPx = RenderTexture.create(WIDTH, HEIGHT).extract();
-
-		// APPLY
-		var xmax = Std.int(WIDTH / side) + 1;
-		var ymax = Std.int(pl.gMax / side) + 1;
-		for (x in 0...xmax) {
-			for (y in 0...ymax) {
-				var p = new pixi.core.math.Point(x * side, y * side);
-				bmpGroundPx.copyPixels(textPx, new Rectangle(0, 0, side, side), p, shapePx, p, true);
-			}
-		}
-		text.destroy();
-		shape.destroy();
-
-		// SOL
-		var list = pl.gri;
-		for (a in list) {
-			var fl = new GlowFilter(a[0], a[1], 0, a[2], 1);
-			// bmpGround.applyFilter(bmpGround, bmpGround.rectangle, new pixi.core.math.Point(0, 0), fl);
-			trace("Filter");
-		}
-
-		var texture = untyped (Texture.fromBuffer)(bmpGroundPx.getPixels(), WIDTH, HEIGHT);
-		root.attachBitmap(texture, 0);
+		Browser.window.requestAnimationFrame(update);
 	}
 }
