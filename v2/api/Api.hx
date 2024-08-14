@@ -193,6 +193,10 @@ class Api implements IJSAsync {
 					player.minerai += mineral;
 					changed = true;
 				}
+				if (missiles != player.missile) {
+					player.missile = missiles;
+					changed = true;
+				}
 				changed = player.checkMission() || changed;
 				if (changed) {
 					// Persist & reload
