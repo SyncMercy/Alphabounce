@@ -15,6 +15,7 @@ class DefaultPlayerInfo {
 		_oy: 0,
 		_minerai: 0,
 		_missileMax: 0,
+		_plays: 0,
 		_flEditor: false,
 		_missions: [0],
 		_flAdmin: false,

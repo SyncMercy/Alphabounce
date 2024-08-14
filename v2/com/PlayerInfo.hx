@@ -25,6 +25,7 @@ class PlayerInfo { // }
 	public var square:Array<Int>;
 	public var missile:Int;
 	public var missileMax:Int;
+	public var plays:Int;
 
 	var life:Int;
 
@@ -65,6 +66,7 @@ class PlayerInfo { // }
 			_missions: missions,
 			_missile: missile,
 			_missileMax: missileMax,
+			_plays: plays,
 			_engine: engine,
 			_radar: radar,
 			_life: life,
@@ -102,6 +104,7 @@ class PlayerInfo { // }
 		missions = info._missions;
 		missile = info._missile;
 		missileMax = info._missileMax;
+		plays = info._plays;
 
 		engine = info._engine;
 		radar = info._radar;
@@ -155,6 +158,7 @@ class PlayerInfo { // }
 		missile = 0;
 		missileMax = 0;
 		square = null;
+		plays = 0;
 
 		engine = 1;
 		radar = 1;

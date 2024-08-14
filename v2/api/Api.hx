@@ -16,10 +16,11 @@ using jsasync.JSAsyncTools;
 class Api implements IJSAsync {
 	static inline private var MAX_PLAYER_UID = 0x7FFFFFFF;
 
-	@:jsasync static function hasFinished(uid:Int, x:Int, y:Int):Promise<Bool> {
-		var levelInfos:StringMap<Int> = getLevelMap(uid).jsawait();
+	@:jsasync static function isDepleted(pi:PlayerInfo, x:Int, y:Int):Promise<Bool> {
+		var levelInfos:StringMap<Int> = getLevelMap(pi.pid).jsawait();
 
-		return levelInfos.get('$x,$y') == 1;
+		// minerals regenerate after 200 plays
+		return levelInfos.get('$x,$y') >= pi.plays - 200;
 	}
 
 	@:jsasync static function getLevelMap(uid:Int):Promise<StringMap<Int>> {
@@ -35,7 +36,10 @@ class Api implements IJSAsync {
 		var fog = [];
 		for (realX in x - 10...x + 10) {
 			for (realY in y - 10...y + 10) {
-				var result = levelInfos.get('$realX,$realY');
+				var result:Int = null;
+				var status = levelInfos.get('$realX,$realY');
+				if (status > 0) result = 1;
+				else if (status < 0) result = 0;
 				fog.push(result);
 			}
 		}
@@ -43,12 +47,13 @@ class Api implements IJSAsync {
 		return fog;
 	}
 
-	@:jsasync static function setVictory(uid:Int, x:Int, y:Int, victory:Bool):Promise<Dynamic> {
-		var levelInfos:StringMap<Int> = getLevelMap(uid).jsawait();
+	@:jsasync static function setVictory(pi:PlayerInfo, x:Int, y:Int, victory:Bool):Promise<Dynamic> {
+		var levelInfos:StringMap<Int> = getLevelMap(pi.pid).jsawait();
 
-		levelInfos.set('$x,$y', if (victory) 1 else 0);
+		if (levelInfos.get('$x,$y') > 0 || victory) levelInfos.set('$x,$y', pi.plays);
+		else levelInfos.set('$x,$y',-pi.plays);
 
-		var key = 'alphabounce:level:user:$uid';
+		var key = 'alphabounce:level:user:${pi.pid}';
 		return RedisClient.set(key, Serializer.run(levelInfos)).jsawait();
 
 		return null;
@@ -156,7 +161,9 @@ class Api implements IJSAsync {
 				_ServerResponse._SetInfos(getEncodedUserInfos(player, uid).jsawait(), null, 0);
 			case _Play(x, y):
 				trace('Start play: $x $y');
-				var hasMineral = !hasFinished(uid, x, y).jsawait();
+				var hasMineral = !isDepleted(player, x, y).jsawait();
+				player.plays++;
+				writeUserInfos(player).jsawait();
 				_ServerResponse._ConfirmMove(x, y, hasMineral, null);
 			case _BuyItem(id):
 				var item = ShopInfo.ITEMS[id];
@@ -175,7 +182,7 @@ class Api implements IJSAsync {
 				}
 
 				trace('End game $x $y: victory=$victory minerals=$mineral');
-				setVictory(uid, x, y, victory).jsawait();
+				setVictory(player, x, y, victory).jsawait();
 				var changed = false;
 				if (victory) {
 					setPlayerPosition(player, x, y).jsawait();

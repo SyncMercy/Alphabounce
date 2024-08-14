@@ -51,6 +51,7 @@ typedef _PlayerData = {
 	public var _missions:Array<Int>;
 	public var _missile:Int;
 	public var _missileMax:Int;
+	public var _plays:Int;
 	public var _engine:Int;
 	public var _radar:Int;
 	public var _life:Int;
