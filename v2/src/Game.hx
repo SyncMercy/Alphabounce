@@ -163,6 +163,7 @@ class Game extends Module { // }
 		flPause = false;
 		flSwap = false;
 		flItemFall = false;
+		flItemCollected = false;
 
 		//
 		balls = [];
