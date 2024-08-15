@@ -1195,7 +1195,7 @@ class Map { // }
 					var dst = Math.sqrt(wx * wx + wy * wy);
 					var seed = seedTable.get('${x + ZONE_MARGIN},${y + ZONE_MARGIN}');
 					if (seed.random(Std.int(40 + Math.pow(dst, 1.4))) == 0) {
-						displayIcon(1, x, y, false);
+						displayIcon(1, x, y, false).set__alpha(50);
 						if (x == hx && y == hy) {
 							newMenu(0);
 						}
@@ -1283,7 +1283,7 @@ class Map { // }
 		mc.flBlink = flBlink;
 		// mc.blendMode = pixi.core.Pixi.BlendModes.ADD;
 		if (id >= 10) {
-			mc.gotoAndStop(11);
+			mc.gotoAndStop(0);
 			mc.smc = mc.attachMovie("mcMapIconSmc", "smc", 0);
 			mc.smc.gotoAndStop((id - 10) + 1);
 		} else {
