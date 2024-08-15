@@ -911,6 +911,7 @@ class Map { // }
 
 		var stars = [];
 		var brushLight = BmpTextureHelper.getSprite("mcLuz");
+		brushLight.blendMode = pixi.core.Pixi.BlendModes.ADD;
 
 		// CLOUDS
 		for (px in 0...XMAX + 2 * ma) {
