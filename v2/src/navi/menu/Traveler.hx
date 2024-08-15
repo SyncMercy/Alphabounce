@@ -59,6 +59,7 @@ class Traveler extends navi.menu.People { // }
 			_ey: ey,
 			_start: szid,
 			_dest: ezid,
+			_timestamp: null,
 		}
 
 		var info = getInfo(mission);
@@ -79,6 +80,7 @@ class Traveler extends navi.menu.People { // }
 		// Cs.pi.travel.push(mission);
 
 		h.mark();
+		mission._timestamp = Date.now().getTime();
 
 		h.alienBehaviour = 0;
 		lander.Game.me.travel = mission;

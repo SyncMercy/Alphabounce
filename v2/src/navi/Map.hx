@@ -381,7 +381,7 @@ class Map { // }
 			}
 			if (Math.abs(Cs.pi.x) + Math.abs(Cs.pi.y) <= 3) {
 				flFarWarning = true;
-				if (mcFarWarning == null && Cs.pi.missions[0] != 0)
+				if (mcFarWarning == null && Cs.pi.missions[0].status != 0)
 					mcFarWarning = cast dm.attach("mcFarZone", DP_INTER);
 
 				if (mcFarWarning != null) {
@@ -1147,6 +1147,10 @@ class Map { // }
 	function rOverMap() {}
 
 	function rOutMap() {}
+	
+	public function continueTasks() {
+		Web.checkTasks();
+	}
 
 	// HERO
 	function updateHero() {
@@ -1236,7 +1240,7 @@ class Map { // }
 		}
 
 		// START CLICK
-		if (Cs.pi.missions[0] == 0) {
+		if (Cs.pi.missions[0].status == 0) {
 			var mc:Icon = cast mdm.empty(DP_ICONS);
 			mc._x = 10.5 * BW;
 			mc._y = 10.5 * BH;
@@ -1253,16 +1257,16 @@ class Map { // }
 		}
 
 		// MINE ZONE
-		if (Cs.pi.square != null) {
+		if (Cs.pi.levelMission != null) {
 			var mc:Icon = cast mdm.attach("mcMineZone", DP_ICONS);
 			mc.anchor.set(0, 1);
 			mc.smc = mc.attachMovie("mcMineZoneSquare", "smc", 0);
-			var x = Cs.pi.square[0] - SX;
-			var y = Cs.pi.square[1] - SY;
+			var x = Cs.pi.levelMission.x - SX;
+			var y = Cs.pi.levelMission.y - SY;
 			mc._x = x * BW;
 			mc._y = y * BH;
-			mc.smc._xscale = Cs.pi.square[2] * BW;
-			mc.smc._yscale = Cs.pi.square[2] * BH;
+			mc.smc._xscale = Cs.pi.levelMission.size * BW;
+			mc.smc._yscale = Cs.pi.levelMission.size * BH;
 			mc.flBlink = true;
 			icons.push(mc);
 
@@ -1351,7 +1355,7 @@ class Map { // }
 				list.push(p);
 		}
 
-		if (Cs.pi.missions[0] != 0) {
+		if (Cs.pi.missions[0].status != 0) {
 			list.shift();
 			reach.set('${hx},${hy}', false);
 		}
@@ -1569,6 +1573,7 @@ class Map { // }
 			game = null;
 		}
 		init();
+		Web.createMissionList();
 	}
 
 	// DEBUG KEY

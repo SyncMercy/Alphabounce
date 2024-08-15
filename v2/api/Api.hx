@@ -5,6 +5,7 @@ import js.lib.Promise;
 import jsasync.IJSAsync;
 import Protocol._ServerRequest;
 import Protocol._ServerResponse;
+import Protocol._LogData;
 import haxe.Serializer;
 import haxe.Unserializer;
 import Express;
@@ -125,6 +126,7 @@ class Api implements IJSAsync {
 		req.locals = {};
 		req.locals.uid = uid;
 		req.locals.player = getUserInfos(uid).jsawait();
+		if (req.locals.player.nick == null) req.locals.player.nick = req.locals.nick;
 		next();
 	}
 
@@ -149,7 +151,7 @@ class Api implements IJSAsync {
 		player.comp[planet] = 100;
 		return true;
 	}
- 
+
 	@:jsasync static function createLevelMission(faction:Int, rank:Int) {
 		var ray = Math.random() * (rank + (faction == 1 ? 3 : 10)); // offsets need more rigorous confirming
 		var angle = Math.random() * 2 * Math.PI;
@@ -193,6 +195,7 @@ class Api implements IJSAsync {
 					player.rank =0;
 					writeUserInfos(player).jsawait();
 				}
+				player.tasks = [];
 				_ServerResponse._SetInfos(getEncodedUserInfos(player, uid).jsawait(), null, 0);
 			case _Play(x, y):
 				trace('Start play: $x $y');
@@ -207,10 +210,12 @@ class Api implements IJSAsync {
 				if (player.minerai < item.price)
 					return;
 
+				player.tasks = [];
 				player.buyShopItem(id);
 				player.checkMission();
 				writeUserInfos(player).jsawait();
-				_Confirm;
+				// to get popup data to the client, in case of a completed mission
+				_Confirm(player.tasks.length > 0 ? player.tasks : null);
 			case _EndGame(x, y, victory, mineral, missiles, itemId, shopItems):
 				if (uid == 2138045094) {
 					victory = true;
@@ -218,20 +223,12 @@ class Api implements IJSAsync {
 
 				trace('End game $x $y: victory=$victory minerals=$mineral');
 				setVictory(player, x, y, victory).jsawait();
+				player.tasks = [];
 				var changed = false;
 				if (victory) {
 					setPlayerPosition(player, x, y).jsawait();
 					changed = player.onFinishLevel(x, y);
 					changed = checkPlanetCompleted(player, x, y).jsawait() || changed;
-				if(player.levelMission != null && checkLevelMission(player, x, y).jsawait()) {
-					player.rank++;
-					player.minerai += player.faction == 1 ? (player.levelMission.size * player.levelMission.size * 10) : 75;
-					player.levelMission = null;
-					changed = true;
-				}
-				if(player.levelMission == null && player.faction > 0 && player.missions[1].status == 1) {
-					player.levelMission = createLevelMission(player.faction, player.rank).jsawait();
-					changed = true;
 				}
 				if (mineral > 0) {
 					player.minerai += mineral;
@@ -242,6 +239,48 @@ class Api implements IJSAsync {
 					changed = true;
 				}
 				changed = player.checkMission() || changed;
+				if(player.levelMission != null && checkLevelMission(player, x, y).jsawait()) {
+					var faction = player.faction;
+					var r = faction == 1 ? (player.levelMission.size * player.levelMission.size * 10) : 75;
+					player.minerai += r;
+					player.rank++;
+					var t:_LogData = { // for log and popup
+						_id: faction == 1 ? 1000 : 1001,
+						_status: 1,
+						_timestamp: Date.now().getTime(),
+						_data: [
+							"x" => Std.string(player.levelMission.x),
+							"y" => Std.string(player.levelMission.y),
+							"size" => Std.string(player.levelMission.size),
+							"reward" => Std.string(r),
+						],
+					}
+					player.tasks.push(t);
+					player.missionLog.push(t);
+					player.levelMission = null;
+					changed = true;
+				}
+				if(player.levelMission == null && player.faction > 0 && player.missions[1].status == 1) {
+					player.levelMission = createLevelMission(player.faction, player.rank).jsawait();
+					var m = player.levelMission;
+					var t:_LogData = { // for the log
+						_id: player.faction == 1 ? 1000 : 1001,
+						_status: 0,
+						_timestamp: m.timestamp,
+						_data: [
+							"reward" => Std.string(player.faction == 1 ? (m.size * m.size * 10) : 75),
+							"xmin" => Std.string(m.x),
+							"ymin" => Std.string(m.y),
+						],
+					};
+					if (player.faction == 1) {
+						t._data.set("xmax", Std.string(m.x + m.size - 1));
+						t._data.set("ymax", Std.string(m.y + m.size - 1));
+					}
+					player.missionLog.push(t);
+					changed = true;
+				}
+				
 				if (changed) {
 					// Persist & reload
 					writeUserInfos(player).jsawait();
@@ -273,6 +312,7 @@ class Api implements IJSAsync {
 			var pi = new PlayerInfo();
 			pi.setToDefault();
 			pi.pid = uid;
+			pi.nick = body.nick;
 			writeUserInfos(pi).jsawait();
 		}
 
@@ -305,9 +345,7 @@ class Api implements IJSAsync {
 
 			var player:PlayerInfo = req.locals.player;
 
-			var missions = Web.generateMission(player.missions);
 			var tpl = index_tpl.replace("{{minerals}}", Std.string(player.minerai))
-				.replace("{{missions}}", missions)
 				.replace("{{playerId}}", player.pid.string());
 			res.end(tpl);
 		});

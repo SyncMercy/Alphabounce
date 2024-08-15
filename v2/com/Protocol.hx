@@ -19,7 +19,7 @@ enum _ServerRequest {
 }
 
 enum _ServerResponse {
-	_Confirm();
+	_Confirm(?tasks:Array<_LogData>);
 	_ConfirmMove(x:Int, y:Int, hasMineral:Bool, levelData:String);
 	_ConfirmLander(hasMineral:Bool, capsType:Int, visited:Bool);
 	_Error(str:String);
@@ -35,12 +35,14 @@ typedef _Travel = {
 	public var _ey : Int;
 	public var _start : Int;
 	public var _dest : Int;
+	public var _timestamp: Float;
 }
 
 typedef _PlayerData = {
 	public var _flAdmin:Bool;
 	public var _flEditor:Bool;
-	public var _pid:Int;
+	public var _nick :String;
+	public var _pid :Int;
 	public var _ox : Int;
 	public var _oy : Int;
 	public var _x : Int;
@@ -48,7 +50,8 @@ typedef _PlayerData = {
 	public var _chl : Int; // liquid hydrogen (temporary)
 	public var _chs : Int; // solid hydrogen (persistant)
 	public var _minerai : Int;
-	public var _missions : Array<Int>;
+	public var _missions : Array<{status:Int, timestamp:Float}>;
+	public var _missionLog : Array<_LogData>;
 	public var _missile : Int;
 	public var _missileMax : Int;
 	public var _plays : Int;
@@ -66,6 +69,13 @@ typedef _PlayerData = {
 	// *_* NEW *_*
 	public var _travel : Array<_Travel>;
 	public var _pendingLevels : Int;	// nombres de niveaux en attente ( -1 si niveau deja validé );
+	public var _tasks : Array<_LogData>;
 
 }
 
+typedef _LogData = {
+	public var _id:Int;
+	public var _status:Int;
+	public var _timestamp:Float;
+	@:optional public var _data:haxe.ds.StringMap<String>;
+}
