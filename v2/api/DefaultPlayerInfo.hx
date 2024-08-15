@@ -1,6 +1,8 @@
 class DefaultPlayerInfo {
 	public static var defaultPlayerInfos = {
-		_square: [],
+		_levelMission: null,
+		_rank: 0,
+		_faction: 1,
 		_drone: 0,
 		_pendingLevels: -1,
 		_radar: 1,

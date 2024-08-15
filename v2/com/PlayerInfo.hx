@@ -22,7 +22,9 @@ class PlayerInfo { // }
 	public var chs:Int;
 	public var minerai:Int;
 	public var missions:Array<Int>;
-	public var square:Array<Int>;
+	public var levelMission:Null<{x:Int, y:Int, size:Int, timestamp:Float}>; // clean-up/liberation mission
+	public var rank:Int; // completed clean-up/liberation missions
+	public var faction:Int; // 0 => fugitive; 1 => ESCorp; 2 => FURI
 	public var missile:Int;
 	public var missileMax:Int;
 	public var plays:Int;
@@ -72,7 +74,9 @@ class PlayerInfo { // }
 			_life: life,
 			_drone: drone,
 			_pendingLevels: pendingLevels,
-			_square: square,
+			_levelMission: levelMission,
+			_rank: rank,
+			_faction: faction,
 			_items: items,
 			_shopItems: shopItems,
 			_fog: fog,
@@ -111,7 +115,9 @@ class PlayerInfo { // }
 		life = info._life;
 		drone = info._drone;
 		pendingLevels = info._pendingLevels;
-		square = info._square;
+		levelMission = info._levelMission;
+		rank = info._rank;
+		faction = info._faction;
 
 		items = info._items;
 		shopItems = info._shopItems;
@@ -157,8 +163,10 @@ class PlayerInfo { // }
 		missions = [];
 		missile = 0;
 		missileMax = 0;
-		square = null;
 		plays = 0;
+		levelMission = null;
+		rank = 0;
+		faction = 1;
 
 		engine = 1;
 		radar = 1;
@@ -258,7 +266,9 @@ class PlayerInfo { // }
 		radar = so.data.radar;
 		life = so.data.life;
 		drone = so.data.drone;
-		square = so.data.square;
+		levelMission = so.data.levelMission;
+		rank = so.data.rank;
+		faction = so.data.faction;
 
 		items = so.data.items;
 		shopItems = so.data.shopItems;
@@ -350,7 +360,9 @@ class PlayerInfo { // }
 		so.data.radar = radar;
 		so.data.life = life;
 		so.data.drone = drone;
-		so.data.square = [0, 5, 3];
+		so.data.levelMission = levelMission;
+		so.data.rank = rank;
+		so.data.faction = faction;
 
 		so.data.items = items;
 		so.data.shopItems = shopItems;
@@ -553,7 +565,7 @@ class PlayerInfo { // }
 				return missions[a[1]] == 1;
 
 			case MissionInfo.IS_LEVEL:
-				return false; // TODO SERVER
+				return rank >= a[1];
 		}
 		return true;
 	}
@@ -563,6 +575,8 @@ class PlayerInfo { // }
 		switch (a[0]) {
 			case MissionInfo.MINERAI:
 				minerai += a[1];
+			case MissionInfo.CHS:
+				trace("mission reward: CHS are not in use");
 			case MissionInfo.NEW_LIFE:
 				life++;
 			case MissionInfo.LOSS_LIFE:
@@ -573,6 +587,15 @@ class PlayerInfo { // }
 				radar--;
 			case MissionInfo.RESET_MISSION:
 				missions[a[1]] = null;
+			case MissionInfo.ENABLE_LEVEL_MISSIONS:
+				faction = 1;
+				levelMission = null;
+			case MissionInfo.ENABLE_REBEL_MISSIONS:
+				faction = 2;
+				levelMission = null;
+			case MissionInfo.DISABLE_LEVEL_MISSIONS:
+				faction = 0;
+				levelMission = null;
 			default:
 				items[a[0]] = a[1];
 		}

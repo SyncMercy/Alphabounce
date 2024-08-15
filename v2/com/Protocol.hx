@@ -60,7 +60,9 @@ typedef _PlayerData = {
 	public var _shopItems : Array<Int>;
 	public var _fog : Array<Int>;
 	public var _comp : Array<Int>;
-	public var _square : Array<Int>;
+	public var _levelMission : Null<{x:Int, y:Int, size:Int, timestamp:Float}>;
+	public var _rank : Int;
+	public var _faction : Int;
 	// *_* NEW *_*
 	public var _travel : Array<_Travel>;
 	public var _pendingLevels : Int;	// nombres de niveaux en attente ( -1 si niveau deja validé );

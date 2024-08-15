@@ -149,6 +149,33 @@ class Api implements IJSAsync {
 		player.comp[planet] = 100;
 		return true;
 	}
+ 
+	@:jsasync static function createLevelMission(faction:Int, rank:Int) {
+		var ray = Math.random() * (rank + (faction == 1 ? 3 : 10)); // offsets need more rigorous confirming
+		var angle = Math.random() * 2 * Math.PI;
+		var size = faction == 1 ? 2 : 1; // TODO randomize size
+		var m = {
+			x: Math.round(Math.cos(angle) * ray - (size - 1) / 2),
+			y: Math.round(Math.sin(angle) * ray - (size - 1) / 2),
+			timestamp: Date.now().getTime(),
+			size: size,
+		};
+		return m;
+	}
+
+	@:jsasync static function checkLevelMission(pi:PlayerInfo, x:Int, y:Int) {
+		var l = pi.levelMission;
+		if(x < l.x || x >= l.x + l.size || y < l.y || y >= l.y + l.size) return false;
+		
+		var levelInfosR:StringMap<Int> = getLevelMap(pi.pid).jsawait();
+		for(sx in l.x...l.x + l.size) {
+			for(sy in l.y...l.y + l.size) {
+				if(!levelInfosR.exists('$sx,$sy') || levelInfosR.get('$sx,$sy') < 1) return false;
+			}
+		}
+		
+		return true;
+	}
 
 	@:jsasync static function intercom(req:ExpressRequest, res:ExpressResponse, next:?Dynamic->Void) {
 		var uid = req.locals.uid;
@@ -158,6 +185,14 @@ class Api implements IJSAsync {
 		var cmd:_ServerRequest = Unserializer.run(body.cmd);
 		var response:Dynamic = switch (cmd) {
 			case _AskInfos:
+				// compatibility
+				if (player.faction == null) {
+					player.faction = 1;
+					if (player.gotItem(86)) player.faction = 0;
+					if (player.gotItem(94)) player.faction = 2;
+					player.rank =0;
+					writeUserInfos(player).jsawait();
+				}
 				_ServerResponse._SetInfos(getEncodedUserInfos(player, uid).jsawait(), null, 0);
 			case _Play(x, y):
 				trace('Start play: $x $y');
@@ -188,6 +223,15 @@ class Api implements IJSAsync {
 					setPlayerPosition(player, x, y).jsawait();
 					changed = player.onFinishLevel(x, y);
 					changed = checkPlanetCompleted(player, x, y).jsawait() || changed;
+				if(player.levelMission != null && checkLevelMission(player, x, y).jsawait()) {
+					player.rank++;
+					player.minerai += player.faction == 1 ? (player.levelMission.size * player.levelMission.size * 10) : 75;
+					player.levelMission = null;
+					changed = true;
+				}
+				if(player.levelMission == null && player.faction > 0 && player.missions[1].status == 1) {
+					player.levelMission = createLevelMission(player.faction, player.rank).jsawait();
+					changed = true;
 				}
 				if (mineral > 0) {
 					player.minerai += mineral;
