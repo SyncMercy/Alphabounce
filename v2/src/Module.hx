@@ -91,6 +91,7 @@ class Module { // }
 	// TOOLS
 	function getBmpBg(col) {
 		var bmpBg = RenderTexture.create(Cs.mcw, Cs.mch);
+		bmpBg.fill(col);
 
 		// CLOUDS
 		var seed = new Random(wx * 1000 + wy);

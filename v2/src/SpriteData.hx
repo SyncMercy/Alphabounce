@@ -1,5 +1,6 @@
 class SpriteData {
 	static public var anchor = ["" => [0, 0]];
+	static public var spriteVersion = BuildTimeMacro.getBuildTime();
 
 	static public var data = [
 		"astBullet" => [7, 7],

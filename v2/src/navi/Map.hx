@@ -381,7 +381,7 @@ class Map { // }
 			}
 			if (Math.abs(Cs.pi.x) + Math.abs(Cs.pi.y) <= 3) {
 				flFarWarning = true;
-				if (mcFarWarning == null && Cs.pi.missions[0] != 0)
+				if (mcFarWarning == null && Cs.pi.missions[0].status != 0)
 					mcFarWarning = cast dm.attach("mcFarZone", DP_INTER);
 
 				if (mcFarWarning != null) {
@@ -911,6 +911,7 @@ class Map { // }
 
 		var stars = [];
 		var brushLight = BmpTextureHelper.getSprite("mcLuz");
+		brushLight.blendMode = pixi.core.Pixi.BlendModes.ADD;
 
 		// CLOUDS
 		for (px in 0...XMAX + 2 * ma) {
@@ -1146,6 +1147,10 @@ class Map { // }
 	function rOverMap() {}
 
 	function rOutMap() {}
+	
+	public function continueTasks() {
+		Web.checkTasks();
+	}
 
 	// HERO
 	function updateHero() {
@@ -1194,7 +1199,7 @@ class Map { // }
 					var dst = Math.sqrt(wx * wx + wy * wy);
 					var seed = seedTable.get('${x + ZONE_MARGIN},${y + ZONE_MARGIN}');
 					if (seed.random(Std.int(40 + Math.pow(dst, 1.4))) == 0) {
-						displayIcon(1, x, y, false);
+						displayIcon(1, x, y, false).set__alpha(50);
 						if (x == hx && y == hy) {
 							newMenu(0);
 						}
@@ -1235,7 +1240,7 @@ class Map { // }
 		}
 
 		// START CLICK
-		if (Cs.pi.missions[0] == 0) {
+		if (Cs.pi.missions[0].status == 0) {
 			var mc:Icon = cast mdm.empty(DP_ICONS);
 			mc._x = 10.5 * BW;
 			mc._y = 10.5 * BH;
@@ -1252,16 +1257,16 @@ class Map { // }
 		}
 
 		// MINE ZONE
-		if (Cs.pi.square != null) {
+		if (Cs.pi.levelMission != null) {
 			var mc:Icon = cast mdm.attach("mcMineZone", DP_ICONS);
 			mc.anchor.set(0, 1);
 			mc.smc = mc.attachMovie("mcMineZoneSquare", "smc", 0);
-			var x = Cs.pi.square[0] - SX;
-			var y = Cs.pi.square[1] - SY;
+			var x = Cs.pi.levelMission.x - SX;
+			var y = Cs.pi.levelMission.y - SY;
 			mc._x = x * BW;
 			mc._y = y * BH;
-			mc.smc._xscale = Cs.pi.square[2] * BW;
-			mc.smc._yscale = Cs.pi.square[2] * BH;
+			mc.smc._xscale = Cs.pi.levelMission.size * BW;
+			mc.smc._yscale = Cs.pi.levelMission.size * BH;
 			mc.flBlink = true;
 			icons.push(mc);
 
@@ -1282,7 +1287,7 @@ class Map { // }
 		mc.flBlink = flBlink;
 		// mc.blendMode = pixi.core.Pixi.BlendModes.ADD;
 		if (id >= 10) {
-			mc.gotoAndStop(11);
+			mc.gotoAndStop(0);
 			mc.smc = mc.attachMovie("mcMapIconSmc", "smc", 0);
 			mc.smc.gotoAndStop((id - 10) + 1);
 		} else {
@@ -1350,7 +1355,7 @@ class Map { // }
 				list.push(p);
 		}
 
-		if (Cs.pi.missions[0] != 0) {
+		if (Cs.pi.missions[0].status != 0) {
 			list.shift();
 			reach.set('${hx},${hy}', false);
 		}
@@ -1568,6 +1573,7 @@ class Map { // }
 			game = null;
 		}
 		init();
+		Web.createMissionList();
 	}
 
 	// DEBUG KEY

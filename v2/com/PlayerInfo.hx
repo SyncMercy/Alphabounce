@@ -10,6 +10,7 @@ class PlayerInfo { // }
 	public var flAdmin:Bool;
 	public var flEditor:Bool;
 
+	public var nick:String;
 	public var pid:Int;
 
 	public var ox:Int;
@@ -21,10 +22,14 @@ class PlayerInfo { // }
 	public var chl:Int;
 	public var chs:Int;
 	public var minerai:Int;
-	public var missions:Array<Int>;
-	public var square:Array<Int>;
+	public var missions:Array<{status:Int, timestamp:Float}>;
+	public var missionLog:Array<_LogData>;
+	public var levelMission:Null<{x:Int, y:Int, size:Int, timestamp:Float}>; // clean-up/liberation mission
+	public var rank:Int; // completed clean-up/liberation missions
+	public var faction:Int; // 0 => fugitive; 1 => ESCorp; 2 => FURI
 	public var missile:Int;
 	public var missileMax:Int;
+	public var plays:Int;
 
 	var life:Int;
 
@@ -41,6 +46,8 @@ class PlayerInfo { // }
 
 	public var travel:Array<_Travel>;
 	public var houseDone:Array<Array<Int>>;
+	
+	public var tasks:Array<_LogData>;
 
 	public static var DEFAULT_X = 0;
 	public static var DEFAULT_Y = 0;
@@ -54,6 +61,7 @@ class PlayerInfo { // }
 		var outObj = {
 			_flAdmin: flAdmin,
 			_flEditor: flEditor,
+			_nick: nick,
 			_pid: pid,
 			_x: x,
 			_y: y,
@@ -63,19 +71,24 @@ class PlayerInfo { // }
 			_chs: chs,
 			_minerai: minerai,
 			_missions: missions,
+			_missionLog: missionLog,
 			_missile: missile,
 			_missileMax: missileMax,
+			_plays: plays,
 			_engine: engine,
 			_radar: radar,
 			_life: life,
 			_drone: drone,
 			_pendingLevels: pendingLevels,
-			_square: square,
+			_levelMission: levelMission,
+			_rank: rank,
+			_faction: faction,
 			_items: items,
 			_shopItems: shopItems,
 			_fog: fog,
 			_comp: comp,
 			_travel: travel,
+			_tasks: tasks,
 		};
 
 		return pc.encode(outObj);
@@ -90,6 +103,7 @@ class PlayerInfo { // }
 
 		flEditor = info._flEditor;
 
+		nick = info._nick;
 		pid = info._pid;
 		x = info._x;
 		y = info._y;
@@ -100,15 +114,19 @@ class PlayerInfo { // }
 		chs = info._chs;
 		minerai = info._minerai;
 		missions = info._missions;
+		missionLog = info._missionLog;
 		missile = info._missile;
 		missileMax = info._missileMax;
+		plays = info._plays;
 
 		engine = info._engine;
 		radar = info._radar;
 		life = info._life;
 		drone = info._drone;
 		pendingLevels = info._pendingLevels;
-		square = info._square;
+		levelMission = info._levelMission;
+		rank = info._rank;
+		faction = info._faction;
 
 		items = info._items;
 		shopItems = info._shopItems;
@@ -130,6 +148,7 @@ class PlayerInfo { // }
 		}
 
 		travel = info._travel;
+		tasks = info._tasks;
 	}
 
 	public function setToDefault() {
@@ -142,6 +161,7 @@ class PlayerInfo { // }
 		flAdmin = false;
 		flEditor = false;
 
+		nick = null;
 		pid = Std.random(200);
 		x = DEFAULT_X;
 		y = DEFAULT_Y;
@@ -151,10 +171,14 @@ class PlayerInfo { // }
 		chl = 3;
 		chs = 12;
 		minerai = 0;
-		missions = [];
+		missions = [for (i in MissionInfo.LIST) {status: -1, timestamp: -1}];
+		missionLog = [];
 		missile = 0;
 		missileMax = 0;
-		square = null;
+		plays = 0;
+		levelMission = null;
+		rank = 0;
+		faction = 1;
 
 		engine = 1;
 		radar = 1;
@@ -169,6 +193,7 @@ class PlayerInfo { // }
 
 		travel = [];
 		houseDone = [];
+		tasks = [];
 
 		checkMission();
 	}
@@ -236,7 +261,8 @@ class PlayerInfo { // }
 		flAdmin = true;
 		flEditor = false;
 
-		pid = 0;
+		nick = null;
+		pid = so.data.pid;
 		x = so.data.x;
 		y = so.data.y;
 		ox = x;
@@ -246,6 +272,7 @@ class PlayerInfo { // }
 		chs = so.data.chs;
 		minerai = so.data.minerai;
 		missions = so.data.missions;
+		missionLog = so.data.missionLog;
 
 		missile = so.data.missile;
 		missileMax = so.data.missileMax;
@@ -254,7 +281,9 @@ class PlayerInfo { // }
 		radar = so.data.radar;
 		life = so.data.life;
 		drone = so.data.drone;
-		square = so.data.square;
+		levelMission = so.data.levelMission;
+		rank = so.data.rank;
+		faction = so.data.faction;
 
 		items = so.data.items;
 		shopItems = so.data.shopItems;
@@ -262,6 +291,7 @@ class PlayerInfo { // }
 
 		travel = so.data.travel;
 		houseDone = so.data.houseDone;
+		tasks = [];
 
 		// shopItems[ShopInfo.SUNGLASSES] = null ;
 		// items[MissionInfo.MODE_DIF] = 2 ;
@@ -339,6 +369,7 @@ class PlayerInfo { // }
 		so.data.minerai = minerai;
 
 		so.data.missions = missions;
+		so.data.missionLog = missionLog;
 		so.data.missile = missile;
 		so.data.missileMax = missileMax;
 
@@ -346,7 +377,9 @@ class PlayerInfo { // }
 		so.data.radar = radar;
 		so.data.life = life;
 		so.data.drone = drone;
-		so.data.square = [0, 5, 3];
+		so.data.levelMission = levelMission;
+		so.data.rank = rank;
+		so.data.faction = faction;
 
 		so.data.items = items;
 		so.data.shopItems = shopItems;
@@ -472,16 +505,23 @@ class PlayerInfo { // }
 
 	// Vérifie les missions - a appeler apres chaque endGame
 	public function checkMission() {
-		// trace("checkMission" + missions);
 		var changed = false;
 
 		// CHECK FINISH
 		for (n in 0...MissionInfo.LIST.length) {
 			var mi = MissionInfo.LIST[n];
-			if (missions[n] == 0 && isAllConditionsOk(mi.conditions)) {
+			if (missions[n].status == 0 && isAllConditionsOk(mi.conditions)) {
 				changed = true;
-				missions[n] = 1;
+				missions[n].status = 1;
+				missions[n].timestamp = -1;
 				trace('Set mission $n to 1');
+				var t:_LogData = {
+					_id: n,
+					_status: 1,
+					_timestamp: Date.now().getTime(),
+				}
+				tasks.push(t);
+				missionLog.push(t);
 				for (a in mi.endItem)
 					addStuff(a);
 			}
@@ -490,12 +530,21 @@ class PlayerInfo { // }
 		// CHECK NEW
 		for (n in 0...MissionInfo.LIST.length) {
 			var mi = MissionInfo.LIST[n];
-			if (missions[n] == null && isAllConditionsOk(mi.startConditions)) {
-				missions[n] = 0;
+			if (missions[n].status == -1 && isAllConditionsOk(mi.startConditions)) {
+				missions[n].status = 0;
+				missions[n].timestamp = Date.now().getTime();
 				changed = true;
+				trace("new[" + n + "]");
+				if (MissionInfo.LIST[n].desc != null) {
+					var t:_LogData = {
+						_id: n,
+						_status: 0,
+						_timestamp: missions[n].timestamp,
+					}
+					missionLog.push(t);
+				}
 				for (a in mi.startItem)
 					addStuff(a);
-				trace("new[" + n + "]");
 			}
 		}
 
@@ -546,10 +595,12 @@ class PlayerInfo { // }
 				return dist > a[3];
 
 			case MissionInfo.GOT_MISSION:
-				return missions[a[1]] == 1;
+				var m = missions[a[1]];
+				if (m == null) return false;
+				return missions[a[1]].status == 1;
 
 			case MissionInfo.IS_LEVEL:
-				return false; // TODO SERVER
+				return rank >= a[1];
 		}
 		return true;
 	}
@@ -559,6 +610,8 @@ class PlayerInfo { // }
 		switch (a[0]) {
 			case MissionInfo.MINERAI:
 				minerai += a[1];
+			case MissionInfo.CHS:
+				trace("mission reward: CHS are not in use");
 			case MissionInfo.NEW_LIFE:
 				life++;
 			case MissionInfo.LOSS_LIFE:
@@ -568,12 +621,21 @@ class PlayerInfo { // }
 			case MissionInfo.LOSS_RADAR:
 				radar--;
 			case MissionInfo.RESET_MISSION:
-				missions[a[1]] = null;
+				missions[a[1]].status = -1;
+				missions[a[1]].timestamp = -1;
+			case MissionInfo.ENABLE_LEVEL_MISSIONS:
+				faction = 1;
+				levelMission = null;
+			case MissionInfo.ENABLE_REBEL_MISSIONS:
+				faction = 2;
+				levelMission = null;
+			case MissionInfo.DISABLE_LEVEL_MISSIONS:
+				faction = 0;
+				levelMission = null;
 			default:
 				items[a[0]] = a[1];
 		}
 	}
-
 	// {
 }
 /*

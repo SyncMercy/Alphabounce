@@ -183,7 +183,9 @@ class Level { // }
 			zone = ZoneInfo.list[zid];
 
 		var bmpPaint = RenderTexture.create(Cs.XMAX, Cs.YMAX);
+		bmpPaint.fill(zone.col);
 		var brush = BmpTextureHelper.getSprite("mcBrush");
+		brush.blendMode = pixi.core.Pixi.BlendModes.ADD;
 		var sc = 0.1;
 		var ma = -2;
 		for (i in 0...16) {
