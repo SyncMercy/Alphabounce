@@ -603,24 +603,20 @@ class Level { // }
 
 		// MIRROR
 		if (flMirror) {
-			trace("FIXME: flMirror");
-			/*var mx = Std.int(Cs.XMAX * 0.5);
-				for (x in 0...mx) {
-					var nx = Cs.XMAX - (x + 1);
-					// bmp.copyPixels(bmp,new flash.geom.Rectangle(x,0,1,Cs.YMAX), new flash.geom.Point(nx,0)  );
-					model[nx] = model[x].copy();
-					if (flMirrorPalette) {
-						bmpPaint.copyPixels(bmpPaint, new flash.geom.Rectangle(x, 0, 1, Cs.YMAX), new flash.geom.Point(nx, 0));
-					}
-					var a = model[nx];
-					for (y in 0...ymax) {
-						var n = model.get('${nx},${y}');
-						if (n == Block.DRAGON_LEFT)
-							model.set('${nx},${y}', Block.DRAGON_RIGHT);
-						if (n == Block.DRAGON_RIGHT)
-							model.set('${nx},${y}', Block.DRAGON_LEFT);
-					}
-			}*/
+			var mx = Std.int(Cs.XMAX * 0.5);
+			for (x in 0...mx) {
+				var nx = Cs.XMAX - (x + 1);
+				for (y in 0...ymax) {
+					var n = model.get('${x},${y}');
+					model.set('${nx},${y}', n);
+					if (n == Block.DRAGON_LEFT)
+						model.set('${nx},${y}', Block.DRAGON_RIGHT);
+					if (n == Block.DRAGON_RIGHT)
+						model.set('${nx},${y}', Block.DRAGON_LEFT);
+				}
+				// seemingly never worked to begin with
+				//if (flMirrorPalette) PixelHelper.copyPixels(bmpPaint, bmpPaint, new pixi.core.math.shapes.Rectangle(x, 0, 1, Cs.YMAX), new pixi.core.math.Point(nx, 0));
+			}
 		}
 
 		// START CROP
