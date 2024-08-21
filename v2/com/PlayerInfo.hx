@@ -395,20 +395,6 @@ class PlayerInfo { // }
 		// trace( (so.data.x==null)+" || "+(FL_RESET)+" || "+(so.data.missions.length==0) );
 	}
 
-	public function onFinishLevel(x:Int, y:Int) {
-		var changed = false;
-		for (i in 0...MissionInfo.ITEMS.length) {
-			var item = MissionInfo.ITEMS[i];
-			if (item.x == x && item.y == y) {
-				trace('Finished level $x $y, add item $i');
-				addItem(i);
-				changed = true;
-			}
-		}
-
-		return changed;
-	}
-
 	// EMULATION SERVEUR
 	// - Fonctions destinées au devellopement, a réécrire coté serveur.
 	// Ajoute un item au joueur
@@ -634,6 +620,7 @@ class PlayerInfo { // }
 				levelMission = null;
 			default:
 				items[a[0]] = a[1];
+				trace('set item ${a[0]}: ${a[1]}');
 		}
 	}
 	// {
