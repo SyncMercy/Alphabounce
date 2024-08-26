@@ -35,13 +35,14 @@ class PadSkin extends Phys { // }
 		skin.mid.y = -1;
 		skin.mid.bar = skin.mid.attachMovie('mcPadMidSmc', 'bar', 0);
 		skin.mid.bar.x = 50;
-		skin.mid.bar.y = 5;
+		skin.mid.bar.y = 6;
 		skin.mid.bar.anchor.set(0.5, 0.5);
 
 		skin.side0 = mc.attachMovie('mcPadSide', 'side0', 1);
-		skin.side0.y = -6;
-		skin.side1 = mc.attachMovie('mcPadSide2', 'side1', 0);
-		skin.side1.y = -6;
+		skin.side0.y = -5;
+		skin.side1 = mc.attachMovie('mcPadSide', 'side1', 1);
+		skin.side1.y = -5;
+		skin.side1.scale.x = -1;
 
 		dm = new mt.DepthManager(root);
 		skinId = 0;
@@ -52,21 +53,38 @@ class PadSkin extends Phys { // }
 
 	public function setType(n:Int) {
 		type = n;
-		skin.mid.gotoAndStop(type + 1);
-		skin.side0.gotoAndStop(type + 1);
-		skin.side1.gotoAndStop(type + 1);
-		skin.mid.bar.gotoAndStop(type - 1);
-
-		skin.mid.bar.visible = (type == 2 || type == 3 || type == 4 || type == 5);
+		
+		// sides
+		switch (type) {
+			case 2 | 3:
+				skin.side0.gotoAndStop(skinId + 3);
+				skin.side1.gotoAndStop(skinId + 3);
+			case _:
+				skin.side0.gotoAndStop(skinId + 1);
+				skin.side1.gotoAndStop(skinId + 1);
+		}
+		
+		// bar
+		skin.mid.bar.visible = false;
+		switch (type) {
+			case 0:
+				skin.mid.gotoAndStop(skinId + 1);
+			case 1:
+				skin.mid.gotoAndStop(skinId + 3);
+			case _:
+				skin.mid.gotoAndStop(skinId + 5);
+				skin.mid.bar.gotoAndStop(type - 1);
+				skin.mid.bar.visible = true;
+		}
 	}
 
 	public function setRay(r) {
 		ray = r;
-		var w = (r - SIDE) + 0.2;
+		var w = (r - SIDE) + 1;
 		skin.mid._xscale = w * 2;
 		skin.mid._x = -w;
 		skin.side0._x = -r;
-		skin.side1._x = r - 16;
+		skin.side1._x = r;
 	}
 
 	public function setReactor(fl) {

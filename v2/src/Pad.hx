@@ -7,7 +7,7 @@ import mt.bumdum.Part;
 class Pad extends PadSkin { // }
 	static var X_KEY = "X".charCodeAt(0);
 
-	public static var SIDE = 12;
+	public static var SIDE = 11;
 	public static var SPEED = 10;
 	public static var HEIGHT = 10;
 	static var DY = 1;

@@ -227,7 +227,6 @@ class Api implements IJSAsync {
 				var changed = false;
 				if (victory) {
 					setPlayerPosition(player, x, y).jsawait();
-					changed = player.onFinishLevel(x, y);
 					changed = checkPlanetCompleted(player, x, y).jsawait() || changed;
 				}
 				if (mineral > 0) {
@@ -236,6 +235,11 @@ class Api implements IJSAsync {
 				}
 				if (missiles != player.missile) {
 					player.missile = missiles;
+					changed = true;
+				}
+				if (itemId != null) {
+					player.addItem(itemId);
+					trace('collected item $itemId');
 					changed = true;
 				}
 				changed = player.checkMission() || changed;

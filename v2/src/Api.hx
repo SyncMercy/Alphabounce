@@ -399,6 +399,7 @@ class Api { // }
 		if (onConfirm != null)
 			onConfirm();
 		Manager.removeWaitScreen();
+		Web.updateMinerals();
 	}
 
 	// Confirme le mouvement demandé par le client
@@ -446,6 +447,7 @@ class Api { // }
 
 	static public function setInfos(?str) {
 		navi.Map.me.setInfos(str);
+		Web.updateMinerals();
 	}
 
 	static function encode(str:String) {

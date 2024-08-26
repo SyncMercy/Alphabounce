@@ -83,4 +83,8 @@ class Web {
 		}
 		return '<div class="${data._status == 1 ? "KMissionEnd" : "KMissionStart"}"><div class="mission"><div class="date">$date</div><h3>$name</h3><div class="content"><div class="pic"><img src="/img/vigs/vig${data._id}.png" alt="Img"></div> $desc</div></div></div>';
 	}
+
+	static public function updateMinerals() {
+		document.getElementById("mineral").innerHTML = Std.string(Cs.pi.minerai);
+	}
 }
