@@ -140,7 +140,7 @@ class Api implements IJSAsync {
 		for (k in ZoneInfo.getSquares(planet)) {
 			var x = k[0];
 			var y = k[1];
-			if (finishedCases.get('$x,$y') != 1) {
+			if (finishedCases.get('$x,$y') < 1) {
 				trace('I haven\'t finished $x,$y.');
 				return false;
 			}
