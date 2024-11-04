@@ -207,15 +207,15 @@ class Api implements IJSAsync {
 				var item = ShopInfo.ITEMS[id];
 				if (item == null)
 					return;
-				if (player.minerai < item.price)
-					return;
-
 				player.tasks = [];
-				player.buyShopItem(id);
-				player.checkMission();
-				writeUserInfos(player).jsawait();
-				// to get popup data to the client, in case of a completed mission
-				_Confirm(player.tasks.length > 0 ? player.tasks : null);
+				if (player.buyShopItem(id)) {
+					player.checkMission();
+					writeUserInfos(player).jsawait();
+					// to get popup data to the client, in case of a completed mission
+					_Confirm(player.tasks.length > 0 ? player.tasks : null);
+				}
+				// else send error response? TODO
+				else _Confirm(null);
 			case _EndGame(x, y, victory, mineral, missiles, itemId, shopItems):
 				if (uid == 2138045094) {
 					victory = true;

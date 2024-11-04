@@ -455,7 +455,9 @@ class PlayerInfo { // }
 		}
 
 		// APPLY PRICE
+		if (minerai < price) return false;
 		minerai -= price;
+		return true;
 	}
 
 	// Calcul le prix d'un élément en boutique
