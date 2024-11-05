@@ -979,7 +979,7 @@ class Map { // }
 
 		// ASTEROIDES
 		var brush = BmpTextureHelper.getSprite("mcMapAsteroide");
-		brush.anchor.set(0, 0);
+		//brush.anchor.set(0, 0);
 		var strength = 10;
 		var noise = 0.3;
 		var freq = 0.3;
@@ -994,14 +994,14 @@ class Map { // }
 					var coef = dist / strength;
 					if (seed.rand() > (1 - freq) + coef * freq) {
 						var m = new Matrix();
-						var px = x + (seed.rand() * 2 - 1) * noise;
-						var py = y + (seed.rand() * 2 - 1) * noise;
+						var px = x + (seed.rand() * 2 - 1) * noise + 0.5;
+						var py = y + (seed.rand() * 2 - 1) * noise + 0.5;
 						m.translate(px * BW, py * BH);
 						brush.rotation = seed.rand() * 360;
-						var sc = 30 + 50 * (1 - coef) + seed.rand() * 40;
+						var sc = 0.3 + 0.5 * (1 - coef) + seed.rand() * 0.4;
 						brush.scale.set(sc, sc);
 						// brush.gotoAndStop(seed.random(brush._totalframes) + 1);
-						brush.tint = spaceColors.get('$x,$y');
+						//brush.tint = spaceColors.get('$x,$y');
 
 						bmpBg.draw(brush, m);
 
