@@ -227,17 +227,20 @@ class Game extends Module { // }
 		if (zid != null)
 			drawPlanet(zid, BmpTextureHelper.getASprite("mcZone"));
 
+		bg.attachBitmap(bmpBg, 0);
+
 		// SUNGLASSES
 		if (Cs.pi.shopItems[ShopInfo.SUNGLASSES] == 1) {
 			var o = Col.colToObj(spaceColor);
 			var br = Math.max(Math.max(o.r * 0.7, o.g), o.b * 0.4);
 			if (br > 100) {
-				mcSunglasses = new mt.DepthManager(bg).attach("mcDarkScreen", 1);
-				mcSunglasses.blendMode = BlendModes.EXCLUSION; // FIXME : subtract (?)
+				mcSunglasses = new ASprite([Cs.mcw, Cs.mch]);
+				mcSunglasses.beginFill(0x000000);
+				mcSunglasses.drawRect(0, 0, Cs.mcw, Cs.mch);
+				mcSunglasses.alpha = 0.2;
+				bg.addChild(mcSunglasses);
 			}
 		}
-
-		bg.attachBitmap(bmpBg, 0);
 	}
 
 	function drawPlanet(zid, mc:ASprite) {
