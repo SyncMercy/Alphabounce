@@ -541,6 +541,7 @@ class Block { // }
 		mc.name = "fxReduc";
 		mc.removeOnFrame = 11;
 		mc.play();
+		mc.anchor.set(0.5, 0.5);
 		mc._x = Cs.getX(x + 0.5);
 		mc._y = Cs.getY(y + 0.5);
 

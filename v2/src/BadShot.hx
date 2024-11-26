@@ -52,6 +52,7 @@ class BadShot extends Phys { // }
 			var mc = Game.me.dm.attach(queue, Game.DP_PAD);
 			mc.play();
 			mc.removeOnFrame = killOnFrame;
+			mc.anchor.set(0.5, 0.5);
 			mc._x = ox;
 			mc._y = oy;
 			var dx = x - ox;

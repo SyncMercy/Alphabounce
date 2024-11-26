@@ -40,6 +40,7 @@ class Jumper extends Phys { // }
 		var mc = Game.me.bdm.attach("mcQueueJumper", 0);
 		mc.play();
 		mc.removeOnFrame = 10;
+		mc.anchor.set(0.5, 0.5);
 		mc._x = ox;
 		mc._y = oy;
 		var dx = x - ox;
