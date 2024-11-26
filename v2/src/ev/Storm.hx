@@ -84,7 +84,7 @@ class Storm extends Event { // }
 	override public function kill() {
 		TOTAL--;
 		root.removeMovieClip();
-		Game.me.pad.freeze--;
+		if (Game.me.pad != null) Game.me.pad.freeze--;
 		super.kill();
 	}
 

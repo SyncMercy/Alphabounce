@@ -32,19 +32,21 @@ class BadShot extends Phys { // }
 		var oy = y;
 		super.update();
 
-		if (flUp && y + ray > Game.me.pad.y) {
-			impact = x;
-			flUp = false;
-		}
+		if (Game.me.pad != null) {
+			if (flUp && y + ray > Game.me.pad.y) {
+				impact = x;
+				flUp = false;
+			}
 
-		if (impact != null) {
-			if (Math.abs(Game.me.pad.x - impact) < Game.me.pad.ray + ray) {
-				hit();
+			if (impact != null) {
+				if (Math.abs(Game.me.pad.x - impact) < Game.me.pad.ray + ray) {
+					hit();
+				}
+				if (y - Game.me.pad.y > ray + height) {
+					impact = null;
+				}
 			}
-			if (y - Game.me.pad.y > ray + height) {
-				impact = null;
-			}
-		}
+		} else flUp = false;
 
 		if (queue != null) {
 			var mc = Game.me.dm.attach(queue, Game.DP_PAD);

@@ -576,7 +576,7 @@ class Game extends Module { // }
 			mcCursor.smc.gotoAndStop(1);
 		}
 		if (timer < 0) {
-			pad.initCharge();
+			if (pad != null) pad.initCharge();
 			inactiveTimer = 0;
 		}
 
