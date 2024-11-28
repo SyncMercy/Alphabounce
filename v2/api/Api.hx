@@ -50,8 +50,13 @@ class Api implements IJSAsync {
 
 	@:jsasync static function setVictory(pi:PlayerInfo, x:Int, y:Int, victory:Bool):Promise<Dynamic> {
 		var levelInfos:StringMap<Int> = getLevelMap(pi.pid).jsawait();
+		var status = levelInfos.get('$x,$y');
 
-		if (levelInfos.get('$x,$y') > 0 || victory) levelInfos.set('$x,$y', pi.plays);
+		var planet = ZoneInfo.getPlanet(x, y);
+		if (victory && planet != null && (status == null || status < 1) && planet != ZoneInfo.ASTEROBELT)
+			pi.comp[planet]++;
+
+		if (status > 0 || victory) levelInfos.set('$x,$y', pi.plays);
 		else levelInfos.set('$x,$y',-pi.plays);
 
 		var key = 'alphabounce:level:user:${pi.pid}';
@@ -130,28 +135,6 @@ class Api implements IJSAsync {
 		next();
 	}
 
-	@:jsasync static function checkPlanetCompleted(player:PlayerInfo, x:Int, y:Int) {
-		var planet = ZoneInfo.getPlanet(x, y);
-		if (planet == null)
-			return false;
-
-		// We just cleared a planet case, let's see if we got all
-		var finishedCases = getLevelMap(player.pid).jsawait();
-		for (k in ZoneInfo.getSquares(planet)) {
-			var x = k[0];
-			var y = k[1];
-			if (finishedCases.get('$x,$y') < 1) {
-				trace('I haven\'t finished $x,$y.');
-				return false;
-			}
-		}
-
-		// We have everything, mark planet as completed!
-		trace('Planet completed!');
-		player.comp[planet] = 100;
-		return true;
-	}
-
 	@:jsasync static function createLevelMission(faction:Int, rank:Int) {
 		var ray = Math.random() * (rank + (faction == 1 ? 3 : 10)); // offsets need more rigorous confirming
 		var angle = Math.random() * 2 * Math.PI;
@@ -225,10 +208,8 @@ class Api implements IJSAsync {
 				setVictory(player, x, y, victory).jsawait();
 				player.tasks = [];
 				var changed = false;
-				if (victory) {
+				if (victory)
 					setPlayerPosition(player, x, y).jsawait();
-					changed = checkPlanetCompleted(player, x, y).jsawait() || changed;
-				}
 				if (mineral > 0) {
 					player.minerai += mineral;
 					changed = true;

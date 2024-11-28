@@ -8,7 +8,7 @@ class DefaultPlayerInfo {
 		_radar: 1,
 		_engine: 1,
 		_missile: 0,
-		_comp: [],
+		_comp: [for (i in 0...ZoneInfo.list.length) 0],
 		_life: 3,
 		_shopItems: [],
 		_x: 0,

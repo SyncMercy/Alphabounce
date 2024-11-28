@@ -188,7 +188,7 @@ class PlayerInfo { // }
 
 		items = [MissionInfo.TRIGGER];
 		shopItems = [];
-		comp = [];
+		comp = [for (i in 0...ZoneInfo.list.length) 0];
 		fog = [];
 
 		travel = [];
@@ -565,7 +565,7 @@ class PlayerInfo { // }
 						return false;
 
 			case MissionInfo.GOT_PLANET:
-				return comp[a[1]] >= 100;
+				return comp[a[1]] >= ZoneInfo.getSquares(a[1]).length;
 
 			case MissionInfo.GOT_MINERAI:
 				return a[1] <= minerai;
