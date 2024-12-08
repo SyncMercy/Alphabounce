@@ -177,8 +177,8 @@ class Option extends Phys { // }
 			skin.scroll.gotoAndStop(2 + (n - 26));
 			switch (n) {
 				case 26: // MISSILE
-					// skin.scroll.icon.gotoAndStop(Game.me.missileType + 1);
-					trace('FIXME');
+					skin.scroll.smc = skin.scroll.attachMovie("mcMissile", "smc", 0);
+					skin.scroll.smc.gotoAndStop(Game.me.missileType + 1);
 			}
 
 			Filt.glow(root.smc, 2, 4, 0xFFFFFF);
