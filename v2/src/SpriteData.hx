@@ -167,7 +167,7 @@ class SpriteData {
 		"shopGem" => [11, 25],
 		"mcQuit" => [68, 42],
 		"mcSmoke" => [37, 32],
-		"mcSpecial" => [20, 21],
+		"mcSpecial" => [9, 9],
 		"mcSpeederBall" => [9, 9],
 		"mcStar" => [41, 41],
 		"mcStartClick" => [159, 45],
