@@ -72,8 +72,6 @@ class Manager { // }
 			'mcZone', 'mcShape', 'mcBrush', "mcLuz", "mcStar", "groundText", "mcDifStar", "mcMapAsteroide", "mcSkull", "mcHouse", "mcTransformerImpact",
 		];
 
-		trace("FIXME landerDecor discrepancy");
-		toPreload.push('mcZone${ZoneInfo.list[0].name}');
 		for (i in 1...24) {
 			toPreload.push('landerDecor/${i}');
 		}
