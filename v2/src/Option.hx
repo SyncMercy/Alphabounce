@@ -191,12 +191,13 @@ class Option extends Phys { // }
 		Game.me.flItemFall = true;
 		id = n;
 		flItem = true;
-		skin.scroll.gotoAndStop(id + 1);
 
 		sdm = new mt.DepthManager(root.smc);
 		root.smc.blendMode = pixi.core.Pixi.BlendModes.ADD;
 		for (i in 0...16)
 			newRay();
+		var icon = sdm.attach("mcMapIconSmc", 1);
+		icon.gotoAndStop(id + 1);
 
 		Game.me.dm.over(root);
 		Filt.glow(root.smc, 10, 2, 0xFFFFFF);

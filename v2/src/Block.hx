@@ -519,7 +519,7 @@ class Block { // }
 
 		// ITEM
 		if (type == ITEM) {
-			var opt = new Option(Game.me.dm.attach("optItem", Game.DP_OPTION));
+			var opt = new Option(Game.me.dm.empty(Game.DP_OPTION));
 			opt.x = Cs.getX(x + 0.5);
 			opt.y = Cs.getY(y + 0.5);
 			opt.setItem(Game.me.level.itemId);
