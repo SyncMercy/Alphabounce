@@ -19,9 +19,12 @@ class Api implements IJSAsync {
 
 	@:jsasync static function isDepleted(pi:PlayerInfo, x:Int, y:Int):Promise<Bool> {
 		var levelInfos:StringMap<Int> = getLevelMap(pi.pid).jsawait();
+		var level = levelInfos.get('$x,$y');
 
 		// minerals regenerate after 200 plays
-		return levelInfos.get('$x,$y') >= pi.plays - 200;
+		if (level == null) return false;
+		else if (level > 0) return level >= pi.plays - 200;
+		else return level <= 200 - pi.plays;
 	}
 
 	@:jsasync static function getLevelMap(uid:Int):Promise<StringMap<Int>> {
@@ -56,8 +59,20 @@ class Api implements IJSAsync {
 		if (victory && planet != null && (status == null || status < 1) && planet != ZoneInfo.ASTEROBELT)
 			pi.comp[planet]++;
 
-		if (status > 0 || victory) levelInfos.set('$x,$y', pi.plays);
-		else levelInfos.set('$x,$y',-pi.plays);
+		var dif = if (status > 0) {
+			pi.plays - status;
+		} else if (status < 0) {
+			status + pi.plays;
+		} else 999;
+
+		if (dif < 200) {
+			if (victory && status < 0) levelInfos.set('$x,$y', -status);
+		} else {
+			if (status > 0 || victory) levelInfos.set('$x,$y', pi.plays);
+			else levelInfos.set('$x,$y',-pi.plays);
+		}
+		var l = levelInfos.get('$x,$y');
+		trace('    set level from $status to $l, calculated dif $dif');
 
 		var key = 'alphabounce:level:user:${pi.pid}';
 		return RedisClient.set(key, Serializer.run(levelInfos)).jsawait();
