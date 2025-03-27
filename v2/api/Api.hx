@@ -71,8 +71,6 @@ class Api implements IJSAsync {
 			if (status > 0 || victory) levelInfos.set('$x,$y', pi.plays);
 			else levelInfos.set('$x,$y',-pi.plays);
 		}
-		var l = levelInfos.get('$x,$y');
-		trace('    set level from $status to $l, calculated dif $dif');
 
 		var key = 'alphabounce:level:user:${pi.pid}';
 		return RedisClient.set(key, Serializer.run(levelInfos)).jsawait();
@@ -145,8 +143,66 @@ class Api implements IJSAsync {
 
 		req.locals = {};
 		req.locals.uid = uid;
-		req.locals.player = getUserInfos(uid).jsawait();
-		if (req.locals.player.nick == null) req.locals.player.nick = req.locals.nick;
+		var pi:PlayerInfo = getUserInfos(uid).jsawait();
+
+		// save version check
+		if (pi.version == null) {
+			var levels:StringMap<Int> = getLevelMap(uid).jsawait();
+			var newLevels = new StringMap();
+			var plays = 0;
+
+			// change exploration data to add play counter, for mineral regeneration
+			// and estimate number of plays
+			for (key in levels.keys()) {
+				if (levels.get(key) == 1) {
+					newLevels.set(key, 1);
+					plays++;
+				}
+				else if (levels.get(key) == 0) newLevels.set(key, -1);
+			}
+			pi.plays = plays;
+
+			// add current faction
+			pi.faction = if (pi.gotItem(94)) 2 else if (pi.gotItem(86)) 0 else 1;
+			pi.rank =0;
+
+			// change mission list format, to add timestamps
+			var missions:Array<{status:Int, timestamp:Float}> = [];
+			for (i in 0...MissionInfo.LIST.length) {
+				missions[i] = switch (untyped pi.missions[i]) {
+					case 0:
+						{status: 0, timestamp: Date.now().getTime()};
+					case 1:
+						{status: 1, timestamp: -1};
+					default:
+						{status: -1, timestamp: -1};
+				}
+			}
+			pi.missions = missions;
+			pi.missionLog = [];
+
+			// change planet exploration data to count explored zones
+			pi.comp = [];
+			for (i in 0...ZoneInfo.list.length) {
+				var count:Int = 0;
+
+				if (i != ZoneInfo.ASTEROBELT && i != ZoneInfo.KARBONIS && i != ZoneInfo.EARTH) {
+					for (zone in ZoneInfo.getSquares(i))
+						if (newLevels.get('${zone[0]},${zone[1]}') > 0) count++;
+				}
+				pi.comp.push(count);
+			}
+
+			pi.items[MissionInfo.EXTENSION_2] = null;
+
+			pi.version = 1;
+
+			var key = 'alphabounce:level:user:$uid';
+			RedisClient.set(key, Serializer.run(newLevels)).jsawait();
+			writeUserInfos(pi).jsawait();
+		}
+
+		req.locals.player = pi;
 		next();
 	}
 
@@ -185,14 +241,6 @@ class Api implements IJSAsync {
 		var cmd:_ServerRequest = Unserializer.run(body.cmd);
 		var response:Dynamic = switch (cmd) {
 			case _AskInfos:
-				// compatibility
-				if (player.faction == null) {
-					player.faction = 1;
-					if (player.gotItem(86)) player.faction = 0;
-					if (player.gotItem(94)) player.faction = 2;
-					player.rank =0;
-					writeUserInfos(player).jsawait();
-				}
 				player.tasks = [];
 				_ServerResponse._SetInfos(getEncodedUserInfos(player, uid).jsawait(), null, 0);
 			case _Play(x, y):
@@ -306,10 +354,14 @@ class Api implements IJSAsync {
 			uid = ("0x" + Md5.encode(body.nick).substr(0, 7)).parseInt();
 		}
 
-		if (getUserInfos(uid).jsawait() == null) {
-			var pi = new PlayerInfo();
+		var pi = getUserInfos(uid).jsawait();
+		if (pi == null) {
+			pi = new PlayerInfo();
 			pi.setToDefault();
 			pi.pid = uid;
+			pi.nick = body.nick;
+			writeUserInfos(pi).jsawait();
+		} else if (pi.nick == null) {
 			pi.nick = body.nick;
 			writeUserInfos(pi).jsawait();
 		}

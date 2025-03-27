@@ -29,6 +29,7 @@ class DefaultPlayerInfo {
 		_pid: 1425522,
 		_nick: null,
 		_missionLog: [],
-		_tasks: []
+		_tasks: [],
+		_version: 1
 	};
 }
