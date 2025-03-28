@@ -177,8 +177,8 @@ class Option extends Phys { // }
 			skin.scroll.gotoAndStop(2 + (n - 26));
 			switch (n) {
 				case 26: // MISSILE
-					// skin.scroll.icon.gotoAndStop(Game.me.missileType + 1);
-					trace('FIXME');
+					skin.scroll.smc = skin.scroll.attachMovie("mcMissile", "smc", 0);
+					skin.scroll.smc.gotoAndStop(Game.me.missileType + 1);
 			}
 
 			Filt.glow(root.smc, 2, 4, 0xFFFFFF);
@@ -191,12 +191,13 @@ class Option extends Phys { // }
 		Game.me.flItemFall = true;
 		id = n;
 		flItem = true;
-		skin.scroll.gotoAndStop(id + 1);
 
 		sdm = new mt.DepthManager(root.smc);
 		root.smc.blendMode = pixi.core.Pixi.BlendModes.ADD;
 		for (i in 0...16)
 			newRay();
+		var icon = sdm.attach("mcMapIconSmc", 1);
+		icon.gotoAndStop(id + 1);
 
 		Game.me.dm.over(root);
 		Filt.glow(root.smc, 10, 2, 0xFFFFFF);
@@ -254,7 +255,12 @@ class Option extends Phys { // }
 
 		if (flItem) {
 			Game.me.flItemCollected = true;
-			Game.me.newTitle(Text.get.ITEM_NAMES[id].toUpperCase(), 0x000044, null, 60);
+			var text = if (id < 18) {
+				Text.get.ITEM_NAMES[id];
+			} else if (id > 58) {
+				Text.get.ITEM_NAMES[id - 39];
+			} else '${Text.get.ITEM_NAMES[19]} ${id - 18}';
+			Game.me.newTitle(text.toUpperCase(), 0x000044, null, 60);
 		} else {
 			Game.me.getOption(id);
 		}

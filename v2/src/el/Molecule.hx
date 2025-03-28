@@ -255,10 +255,13 @@ class Molecule extends Element { // }
 	public function explode() {
 		var mc = Game.me.dm.attach("fxMonsterKill", Game.DP_MONSTER);
 		var p = getPos();
+		mc.anchor.set(0.5, 0.5);
 		mc._x = p.x;
 		mc._y = p.y;
 		mc._xscale = mc._yscale = 70;
 		mc.blendMode = pixi.core.Pixi.BlendModes.ADD;
+		mc.removeOnFrame = 12;
+		mc.play();
 		kill();
 	}
 

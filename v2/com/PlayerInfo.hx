@@ -9,6 +9,7 @@ class PlayerInfo { // }
 
 	public var flAdmin:Bool;
 	public var flEditor:Bool;
+	public var version:Int;
 
 	public var nick:String;
 	public var pid:Int;
@@ -61,6 +62,7 @@ class PlayerInfo { // }
 		var outObj = {
 			_flAdmin: flAdmin,
 			_flEditor: flEditor,
+			_version: version,
 			_nick: nick,
 			_pid: pid,
 			_x: x,
@@ -102,6 +104,8 @@ class PlayerInfo { // }
 		flAdmin = info._flAdmin;
 
 		flEditor = info._flEditor;
+
+		version = info._version;
 
 		nick = info._nick;
 		pid = info._pid;
@@ -160,6 +164,7 @@ class PlayerInfo { // }
 
 		flAdmin = false;
 		flEditor = false;
+		version = 1;
 
 		nick = null;
 		pid = Std.random(200);
@@ -188,7 +193,7 @@ class PlayerInfo { // }
 
 		items = [MissionInfo.TRIGGER];
 		shopItems = [];
-		comp = [];
+		comp = [for (i in 0...ZoneInfo.list.length) 0];
 		fog = [];
 
 		travel = [];
@@ -260,8 +265,9 @@ class PlayerInfo { // }
 
 		flAdmin = true;
 		flEditor = false;
+		version = so.data.version;
 
-		nick = null;
+		nick = so.data.nick;
 		pid = so.data.pid;
 		x = so.data.x;
 		y = so.data.y;
@@ -359,7 +365,9 @@ class PlayerInfo { // }
 
 		so.data.flAdmin = flAdmin;
 		so.data.flEditor = flEditor;
+		so.data.version = version;
 
+		so.data.nick = nick;
 		so.data.pid = pid;
 		so.data.x = x;
 		so.data.y = y;
@@ -455,7 +463,9 @@ class PlayerInfo { // }
 		}
 
 		// APPLY PRICE
+		if (minerai < price) return false;
 		minerai -= price;
+		return true;
 	}
 
 	// Calcul le prix d'un élément en boutique
@@ -563,7 +573,7 @@ class PlayerInfo { // }
 						return false;
 
 			case MissionInfo.GOT_PLANET:
-				return comp[a[1]] >= 100;
+				return comp[a[1]] >= ZoneInfo.getSquares(a[1]).length;
 
 			case MissionInfo.GOT_MINERAI:
 				return a[1] <= minerai;

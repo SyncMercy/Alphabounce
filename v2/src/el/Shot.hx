@@ -25,7 +25,7 @@ class Shot extends Element { // }
 				var dy = bp.y - mp.y;
 				var dist = Math.sqrt(dx * dx + dy * dy);
 				if (dist < mon.ray + 3) {
-					mon.damage(null);
+					mon.explode();
 					hit();
 				}
 			}

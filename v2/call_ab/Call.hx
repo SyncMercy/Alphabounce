@@ -40,6 +40,8 @@ enum _ServerResponse {
 typedef _PlayerData = {
 	public var _flAdmin:Bool;
 	public var _flEditor:Bool;
+	public var _version:Int;
+	public var _nick:String;
 	public var _pid:Int;
 	public var _ox:Int;
 	public var _oy:Int;

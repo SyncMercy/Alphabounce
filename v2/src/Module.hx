@@ -151,7 +151,7 @@ class Module { // }
 				mcEnding.anchor.set(0, 0.5);
 				var tf = mcEnding.initTextField("field", {
 					x: 8,
-					y: -50,
+					y: -24,
 					color: 0xFFFFFF,
 					size: 14,
 					font: "GAU_font_cube_B"

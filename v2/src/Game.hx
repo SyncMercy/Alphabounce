@@ -227,17 +227,20 @@ class Game extends Module { // }
 		if (zid != null)
 			drawPlanet(zid, BmpTextureHelper.getASprite("mcZone"));
 
+		bg.attachBitmap(bmpBg, 0);
+
 		// SUNGLASSES
 		if (Cs.pi.shopItems[ShopInfo.SUNGLASSES] == 1) {
 			var o = Col.colToObj(spaceColor);
 			var br = Math.max(Math.max(o.r * 0.7, o.g), o.b * 0.4);
 			if (br > 100) {
-				mcSunglasses = new mt.DepthManager(bg).attach("mcDarkScreen", 1);
-				mcSunglasses.blendMode = BlendModes.EXCLUSION; // FIXME : subtract (?)
+				mcSunglasses = new ASprite([Cs.mcw, Cs.mch]);
+				mcSunglasses.beginFill(0x000000);
+				mcSunglasses.drawRect(0, 0, Cs.mcw, Cs.mch);
+				mcSunglasses.alpha = 0.2;
+				bg.addChild(mcSunglasses);
 			}
 		}
-
-		bg.attachBitmap(bmpBg, 0);
 	}
 
 	function drawPlanet(zid, mc:ASprite) {
@@ -296,13 +299,13 @@ class Game extends Module { // }
 		// MISSILES
 		mcInter.mis = cast mcInter.dm.empty(0);
 		mcInter.mis.smc = mcInter.mis.attachMovie("mcMissile", "smc", 0);
-		mcInter.mis.smc.x = -6;
-		mcInter.mis.smc.y = -8;
+		mcInter.mis.smc.x = -10;
+		mcInter.mis.smc.y = -2;
 		mcInter.mis.smc.scale.set(0.56, 0.56);
-		mcInter.mis.smc.rotation = -90;
+		mcInter.mis.smc.rotation = 4.7124;
 		mcInter.mis.initTextField("field", {
 			x: -12,
-			y: -25,
+			y: -12,
 			align: "right",
 			font: "GAU_font_cube_B",
 			size: 11,
@@ -321,9 +324,11 @@ class Game extends Module { // }
 
 	public function newLife(n, ?flSpark) {
 		var mc = mcInter.dm.attach("mcLife", 0);
-		mc.removeOnFrame = 7;
-		mc._x = 16 + n * 30;
-		mc._y = -7;
+		//mc.removeOnFrame = 7; ?
+		mc._x = 2 + n * 30;
+		mc._y = -22;
+		mc.loop = false;
+		mc.play();
 		mcInter.lives.push(mc);
 
 		if (flSpark) {
@@ -350,7 +355,7 @@ class Game extends Module { // }
 
 		mcInter.mis.field.text = Std.string(missile) + "/" + Cs.pi.missileMax;
 		mcInter.mis._visible = missile > 0;
-		mcInter.mis._x = Cs.mcw - specials.length * 12;
+		mcInter.mis._x = Cs.mcw - specials.length * 11;
 	}
 
 	public function incMinerai(n:Int) {
@@ -573,7 +578,7 @@ class Game extends Module { // }
 			mcCursor.smc.gotoAndStop(1);
 		}
 		if (timer < 0) {
-			pad.initCharge();
+			if (pad != null) pad.initCharge();
 			inactiveTimer = 0;
 		}
 
@@ -857,10 +862,10 @@ class Game extends Module { // }
 	}
 
 	public function placeSpecials() {
-		var id = 0;
-		var ssize = 12;
+		var id = 1;
 		for (mc in specials) {
-			mc._x = Cs.mcw - id * ssize;
+			mc._x = Cs.mcw - id * 11;
+			mc._y = -12;
 			id++;
 		}
 	}

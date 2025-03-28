@@ -519,7 +519,7 @@ class Block { // }
 
 		// ITEM
 		if (type == ITEM) {
-			var opt = new Option(Game.me.dm.attach("optItem", Game.DP_OPTION));
+			var opt = new Option(Game.me.dm.empty(Game.DP_OPTION));
 			opt.x = Cs.getX(x + 0.5);
 			opt.y = Cs.getY(y + 0.5);
 			opt.setItem(Game.me.level.itemId);
@@ -541,6 +541,7 @@ class Block { // }
 		mc.name = "fxReduc";
 		mc.removeOnFrame = 11;
 		mc.play();
+		mc.anchor.set(0.5, 0.5);
 		mc._x = Cs.getX(x + 0.5);
 		mc._y = Cs.getY(y + 0.5);
 

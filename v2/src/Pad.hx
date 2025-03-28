@@ -40,6 +40,7 @@ class Pad extends PadSkin { // }
 	public var padec:Float;
 	public var tpadec:Float;
 	public var flh:Float;
+	public var flInit:Bool;
 
 	public var power:Float;
 	public var recovery:Float;
@@ -66,6 +67,7 @@ class Pad extends PadSkin { // }
 		flMouse = false;
 		drones = [];
 		flGuardian = false;
+		flInit = true;
 
 		//
 		var max = 1;
@@ -74,6 +76,7 @@ class Pad extends PadSkin { // }
 		for (i in 0...max)
 			initStartBall();
 		Game.me.flFirstBall = true;
+		flInit = false;
 	}
 
 	public function initStartBall() {
@@ -443,7 +446,7 @@ class Pad extends PadSkin { // }
 
 	// BOUNCE BALL
 	public function bounceBall(ball:el.Ball) {
-		checkDrone(ball.x, ball.y);
+		if (!flInit) checkDrone(ball.x, ball.y);
 		y += Math.min(ball.speed * 0.5, 10);
 		updatePos();
 		onBounce();

@@ -345,12 +345,9 @@ class Api { // }
 				var s = decode(x.firstElement().firstChild().nodeValue);
 				var r:_ServerResponse = haxe.Unserializer.run(s);
 				switch (r) {
-					case _Confirm(tasks):
+					case _Confirm():
 						Api.confirm();
-						if (tasks != null) {
-							Cs.pi.tasks = tasks;
-							Web.createMissionList();
-						}
+						if (Cs.pi.checkMission()) Web.createMissionList();
 					case _ConfirmMove(x, y, m, l):
 						trace('Confirm move: $m $l');
 						Api.confirmMove(x, y, m, l);
