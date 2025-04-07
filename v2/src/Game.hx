@@ -324,11 +324,9 @@ class Game extends Module { // }
 
 	public function newLife(n, ?flSpark) {
 		var mc = mcInter.dm.attach("mcLife", 0);
-		//mc.removeOnFrame = 7; ?
+		mc.removeOnFrame = 7;
 		mc._x = 2 + n * 30;
-		mc._y = -22;
-		mc.loop = false;
-		mc.play();
+		mc._y = -10;
 		mcInter.lives.push(mc);
 
 		if (flSpark) {
@@ -685,7 +683,6 @@ class Game extends Module { // }
 		pad = new Pad(dm.empty(DP_PAD));
 		if (respawnTimer != null) {
 			mcInter.lives.pop().play();
-			// newPad();
 			pad.init();
 			life += -1;
 			pad.y = 500;

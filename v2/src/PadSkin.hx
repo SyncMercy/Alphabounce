@@ -140,9 +140,18 @@ class PadSkin extends Phys { // }
 		}
 
 		var mc = dm.attach("fxPadExplosion", 0);
-		mc._y = HEIGHT * 0.5;
-		mc._xscale = ray * 2;
+		mc.anchor.set(0.5, 0.5);
+		mc._y = 5;
 		mc.blendMode = BlendModes.ADD;
+		mc.removeOnFrame = 13;
+		mc.play();
+		var smc = dm.attach("fxPadExplosionSmc", 0);
+		smc.anchor.set(0.5, 0.5);
+		smc._y = 5;
+		smc._xscale = ray * 2;
+		smc.blendMode = BlendModes.ADD;
+		smc.removeOnFrame = 15;
+		smc.play();
 
 		for (i in 0...4) {
 			var mc = dm.attach("fxPadMiniExplosion", Game.DP_PARTS);
