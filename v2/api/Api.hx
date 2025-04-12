@@ -1,14 +1,14 @@
+import Express;
 import haxe.crypto.Md5;
-import js.node.Fs;
 import haxe.ds.StringMap;
+import haxe.Serializer;
+import haxe.Unserializer;
 import js.lib.Promise;
+import js.node.Fs;
 import jsasync.IJSAsync;
 import Protocol._ServerRequest;
 import Protocol._ServerResponse;
 import Protocol._LogData;
-import haxe.Serializer;
-import haxe.Unserializer;
-import Express;
 
 using StringTools;
 using Std;
@@ -209,7 +209,12 @@ class Api implements IJSAsync {
 	@:jsasync static function createLevelMission(faction:Int, rank:Int) {
 		var ray = Math.random() * (rank + (faction == 1 ? 3 : 10)); // offsets need more rigorous confirming
 		var angle = Math.random() * 2 * Math.PI;
-		var size = faction == 1 ? 2 : 1; // TODO randomize size
+		var size = if (faction == 1) {
+				var s = Std.int((1 - Math.random() * Math.random()) * Math.sqrt((rank + 3) * 1.2)); // preliminary formula, does not match the originally observed distribution all that well
+				if (s < 2) 2;
+				else if (s > 6) 6;
+				else s;
+			} else 1;
 		var m = {
 			x: Math.round(Math.cos(angle) * ray - (size - 1) / 2),
 			y: Math.round(Math.sin(angle) * ray - (size - 1) / 2),
