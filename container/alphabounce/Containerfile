@@ -1,0 +1,52 @@
+# Containerfile describing the alphabounce` image.
+#
+# This file is compatible with both `docker` and `podman`.
+#
+# You may use the following build commands to build the image:
+# ```
+# podman build --pull --tag alphabounce:dev --file ./container/alphabounce/Containerfile ./
+# docker build --pull --tag alphabounce:dev --file ./container/alphabounce/Containerfile ./
+# ```
+
+FROM docker.io/library/haxe:4.3.6-alpine3.20 AS build
+LABEL org.opencontainers.image.authors="Eternaltwin <contact@eternaltwin.org>"
+
+RUN apk add --no-cache git nodejs yarn
+
+WORKDIR "/alphabounce/"
+
+COPY ["../../.yarn/", "./.yarn/"]
+COPY ["../../backend/", "./backend/"]
+COPY ["../../common/", "./common/"]
+COPY ["../../frontend/", "./frontend/"]
+COPY ["../../.gitignore", "./"]
+COPY ["../../.yarnrc.yml", "./"]
+COPY ["../../haxelib.json", "./"]
+COPY ["../../LICENSE.md", "./"]
+COPY ["../../README.md", "./"]
+COPY ["../../package.json", "./"]
+COPY ["../../yarn.lock", "./"]
+RUN mkdir --parents ".haxelib/"
+
+RUN haxe --version
+RUN haxelib version
+RUN node --version
+RUN yarn --version
+
+RUN haxelib install haxelib.json --always
+RUN yarn install --immutable
+RUN yarn run build
+
+FROM docker.io/library/node:20.15.1-alpine3.20 AS alphabounce
+
+WORKDIR "/alphabounce/"
+
+COPY --from="build" ["/alphabounce/backend/build/", "./backend/build/"]
+COPY --from="build" ["/alphabounce/backend/package.json", "./backend/"]
+COPY --from="build" ["/alphabounce/frontend/build/", "./frontend/build/"]
+COPY --from="build" ["/alphabounce/frontend/package.json", "./frontend/"]
+COPY --from="build" ["/alphabounce/node_modules/", "./node_modules/"]
+COPY --from="build" ["/alphabounce/package.json", "./"]
+
+EXPOSE 8001/tcp
+CMD ["node", "/alphabounce/backend/build/backend.js"]

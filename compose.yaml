@@ -1,0 +1,22 @@
+# Compose File compatible with `docker-compose and `podman-compose`.
+#
+# [Specification](https://github.com/compose-spec/compose-spec/blob/main/spec.md)
+#
+# This file is provided to manage dependencies during development. It is not
+# used for production deployments.
+
+services:
+  redis:
+    image: "docker.io/library/redis:8.0.3-alpine3.21"
+    hostname: "redis"
+    command: [ "redis-server", "/config/redis.conf" ]
+    ports:
+      - "[::1]:6379:6379/tcp"
+    volumes:
+      - "./container/redis/config/:/config/:ro"
+  alphabounce:
+    build:
+      context: "./"
+      dockerfile: "./container/alphabounce/Containerfile"
+    ports:
+      - "8001:8001/tcp"

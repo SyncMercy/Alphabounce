@@ -1,0 +1,9 @@
+--library alphabounce-common
+--library alphabounce-libs-haxe
+--library pixijs
+--class-path ../common/src/
+--class-path ./src/haxe/
+--main Manager
+--define prod
+--debug
+--js ./build/frontend.js

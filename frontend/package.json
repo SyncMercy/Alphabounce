@@ -1,0 +1,24 @@
+{
+  "name": "@eternaltwin/alphabounce-frontend",
+  "private": true,
+  "homepage": "https://gitlab.com/eternaltwin/alphabounce/alphabounce",
+  "repository": {
+    "type": "git",
+    "url": "https://gitlab.com/eternaltwin/alphabounce/alphabounce.git"
+  },
+  "scripts": {
+    "build": "yarn run build:haxe && yarn run build:static",
+    "build:haxe": "haxe build.hxml",
+    "build:static": "mkdir --parents ./build/ && cp -r ./src/static/* ./build/"
+  },
+  "licenses": [
+    {
+      "type": "AGPL-3.0-or-later",
+      "url": "https://spdx.org/licenses/AGPL-3.0-or-later.html"
+    }
+  ],
+  "engines": {
+    "node": ">=20.15.1"
+  },
+  "type": "module"
+}

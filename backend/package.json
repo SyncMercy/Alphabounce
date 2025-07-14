@@ -1,0 +1,29 @@
+{
+  "name": "@eternaltwin/alphabounce-backend",
+  "private": true,
+  "homepage": "https://gitlab.com/eternaltwin/alphabounce/alphabounce",
+  "repository": {
+    "type": "git",
+    "url": "https://gitlab.com/eternaltwin/alphabounce/alphabounce.git"
+  },
+  "scripts": {
+    "build": "haxe build.hxml",
+    "start": "yarn run build && yarn run run",
+    "run": "node ./build/backend.js"
+  },
+  "licenses": [
+    {
+      "type": "AGPL-3.0-or-later",
+      "url": "https://spdx.org/licenses/AGPL-3.0-or-later.html"
+    }
+  ],
+  "engines": {
+    "node": ">=20.15.1"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "cookie-parser": "^1.4.6",
+    "express": "^4.18.1",
+    "redis": "2.8.0"
+  }
+}

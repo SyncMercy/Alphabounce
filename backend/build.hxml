@@ -1,0 +1,9 @@
+--library alphabounce-common
+--library alphabounce-libs-haxe
+--library hxnodejs
+--library jsasync
+--class-path ../common/src/
+--class-path ./src/
+--main Api
+--debug
+--js ./build/backend.js

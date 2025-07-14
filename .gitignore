@@ -1,4 +1,30 @@
-release/
-*.js
-*.js.map
-make-release.sh
+# If you want to ignore personal files such as your editor config, make sure
+# to properly set your global gitignore rules, e.g. in `~/.gitignore`:
+# ```
+# touch ~/.gitignore && git config --global core.excludesfile ~/.gitignore
+# ```
+
+###############################################################################
+# Build                                                                       #
+###############################################################################
+/backend/build/
+/frontend/build/
+
+###############################################################################
+# Dependencies                                                                #
+###############################################################################
+# Haxe
+.haxelib/*
+!.haxelib/.gitkeep
+
+# Node dependencies directory
+node_modules/
+# Yarn without Zero-Installs
+# https://yarnpkg.com/advanced/qa#which-files-should-be-gitignored
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions

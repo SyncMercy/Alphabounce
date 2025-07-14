@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="initial-scale=1, maximum-scale=1" />
+    <title>
+      AlphaBounce - HTML5 - Le jeu web : L'espace infini et plus si affinité !
+    </title>
+    <link href="/favicon.ico" rel="SHORTCUT ICON" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/6.0.2/browser/pixi.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pixi-filters@latest/dist/pixi-filters.js"></script>
+    <link href="style.min.css" type="text/css" rel="stylesheet" />
+    <link href="style.css" rel="stylesheet" />
+  </head>
+  <body id="global">
+    <div id="siteBg">
+      <div id="site">
+        <div id="center">
+          <div class="alphabounce">
+            <div id="content">
+            	<div id="menu">
+								<ul>
+									<li class="active"><a>Register</a></li>
+								</ul>
+							</div>
+              <div id="section">
+                <h3>Connexion/Inscription</h3>
+                <form method="POST" action="/register">
+                  <input type="text" name="nick" placeholder="Pseudo" />
+                  <input type="submit" value="Choisir" />
+                </form>
+              </div>
+            </div>
+          </div>
+          <div onclick="document.location = '/';" id="banner"></div>
+        </div>
+      </div>
+      <div class="footer" style="padding: 20px">
+        Tous droits reservés -
+        <a href="https://github.com/motion-twin/WebGamesArchives"
+          >Motion Twin</a
+        >
+      </div>
+    </div>
+  </body>
+</html>
