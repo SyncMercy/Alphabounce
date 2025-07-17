@@ -21,6 +21,7 @@ typedef ExpressResponse = {
 		@:optional var redirect:String;
 	};
 	var set:Dynamic->Void;
+	var setHeader:String->Array<String>->Void;
 
 	var end:?Dynamic->Void;
 	var redirect:String->Void;

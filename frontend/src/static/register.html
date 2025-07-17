@@ -8,7 +8,7 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/6.0.2/browser/pixi.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/pixi-filters@latest/dist/pixi-filters.js"></script>
         <link href="style.min.css" type="text/css" rel="stylesheet" />
-        <link href="style.css" rel="stylesheet" />
+        <link href="style.css?v=2" rel="stylesheet" />
         <script type="text/javascript" src="app.js?v=5"></script>
     </head>
     <body id="global">
@@ -19,10 +19,17 @@
                         <div id="content">
                             <div id="section">
                                 <h3>Connexion/Inscription</h3>
+                                <h4>Via Eternal-Twin</h4>
                                 <a
+                                    class="et-login"
                                     href="{{ET_URL}}/oauth/authorize?access_type=offline&response_type=code&redirect_uri={{OAUTH_CALLBACK}}&client_id={{CLIENT_ID}}&scope=base&state=authenticate"
-                                    >Connexion via Eternal-Twin</a
-                                >
+                                    ><img src="img/et.png" /> Connexion via Eternal-Twin</a
+                                ><br /><br />
+                                <h4>Ancienne méthode</h4>
+                                <form method="POST" action="/register">
+                                    <input type="text" name="nick" placeholder="Pseudo" />
+                                    <input type="submit" value="Choisir" />
+                                </form>
                             </div>
                         </div>
                     </div>

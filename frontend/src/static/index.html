@@ -8,7 +8,7 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/6.5.10/browser/pixi.js"></script>
         <script src=" https://cdn.jsdelivr.net/npm/pixi-filters@5.0.0/dist/browser/pixi-filters.min.js"></script>
         <link href="style.min.css" type="text/css" rel="stylesheet" />
-        <link href="style.css" rel="stylesheet" />
+        <link href="style.css?v=2" rel="stylesheet" />
     </head>
     <body id="global">
         <div id="siteBg">
@@ -32,12 +32,12 @@
                 <div id="center">
                     <div class="alphabounce">
                         <div id="content">
-                        	<div id="menu">
-									<ul>
-										<li class="active"><a>Missions</a></li>
-									</ul>
-							</div>
-                        	<div id="section">{{missions}}</div>
+                            <div id="menu">
+                                <ul>
+                                    <li class="active"><a>Missions</a></li>
+                                </ul>
+                            </div>
+                            <div id="section">{{missions}}</div>
                         </div>
                     </div>
                     <div onclick="document.location = '/';" id="banner"></div>
@@ -117,8 +117,8 @@
                 Tous droits reservés -
                 <a href="https://github.com/motion-twin/WebGamesArchives">Motion Twin</a>
                 -
-                <span style="color: #696969">ID du joueur connecté : {{playerId}}</span>
-                - <a href="/logout">Déconnection</a>
+                <span style="color: #696969">ID du joueur connecté : {{playerId}} - {{playerNick}}</span>
+                - <a href="/logout">Déconnexion</a>
             </div>
         </div>
         <script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js"></script>
@@ -130,6 +130,6 @@
             };
             WebFont.load(WebFontConfig);
         </script>
-        <script src="frontend.js"></script>
+        <script src="frontend.js?v=5"></script>
     </body>
 </html>

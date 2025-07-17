@@ -12,7 +12,7 @@ class PlayerInfo { // }
 	public var version:Int;
 
 	public var nick:String;
-	public var pid:Int;
+	public var pid:String;
 
 	public var ox:Int;
 	public var oy:Int;
@@ -25,7 +25,12 @@ class PlayerInfo { // }
 	public var minerai:Int;
 	public var missions:Array<{status:Int, timestamp:Float}>;
 	public var missionLog:Array<_LogData>;
-	public var levelMission:Null<{x:Int, y:Int, size:Int, timestamp:Float}>; // clean-up/liberation mission
+	public var levelMission:Null<{
+		x:Int,
+		y:Int,
+		size:Int,
+		timestamp:Float
+	}>; // clean-up/liberation mission
 	public var rank:Int; // completed clean-up/liberation missions
 	public var faction:Int; // 0 => fugitive; 1 => ESCorp; 2 => FURI
 	public var missile:Int;
@@ -47,7 +52,7 @@ class PlayerInfo { // }
 
 	public var travel:Array<_Travel>;
 	public var houseDone:Array<Array<Int>>;
-	
+
 	public var tasks:Array<_LogData>;
 
 	public static var DEFAULT_X = 0;
@@ -167,7 +172,7 @@ class PlayerInfo { // }
 		version = 1;
 
 		nick = null;
-		pid = Std.random(200);
+		pid = Std.string(Std.random(200));
 		x = DEFAULT_X;
 		y = DEFAULT_Y;
 		ox = DEFAULT_X;
@@ -463,7 +468,8 @@ class PlayerInfo { // }
 		}
 
 		// APPLY PRICE
-		if (minerai < price) return false;
+		if (minerai < price)
+			return false;
 		minerai -= price;
 		return true;
 	}
@@ -592,7 +598,8 @@ class PlayerInfo { // }
 
 			case MissionInfo.GOT_MISSION:
 				var m = missions[a[1]];
-				if (m == null) return false;
+				if (m == null)
+					return false;
 				return missions[a[1]].status == 1;
 
 			case MissionInfo.IS_LEVEL:
@@ -633,6 +640,7 @@ class PlayerInfo { // }
 				trace('set item ${a[0]}: ${a[1]}');
 		}
 	}
+
 	// {
 }
 /*

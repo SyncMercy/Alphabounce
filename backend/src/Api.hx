@@ -1,5 +1,11 @@
 import RedisClient;
 import express.Express;
+import js.node.Crypto;
+import js.Node;
+import haxe.io.Bytes;
+import haxe.crypto.Base64;
+import haxe.Json;
+import Express;
 import haxe.crypto.Md5;
 import haxe.ds.StringMap;
 import haxe.Serializer;
@@ -18,26 +24,35 @@ using Std;
 using jsasync.JSAsyncTools;
 
 class Api implements IJSAsync {
-	static inline private var MAX_PLAYER_UID = 0x7FFFFFFF;
+	static private var JWT_KEY = "REPLACE_IN_PRODUCTION";
+	static private var CLIENT_SECRET = "REPLACE_IN_PRODUCTION";
+	static private var CLIENT_ID = "alphabounce_beta@clients";
+	static private var REDIRECT_URI = "https://ab.blue112.eu/oauth/callback";
+	static private var ET_URI = "https://eternaltwin.org";
+
+	static inline private var MAX_PLAYER_UID = 0x7F030101;
 
 	@:jsasync static function isDepleted(pi:PlayerInfo, x:Int, y:Int):Promise<Bool> {
 		var levelInfos:StringMap<Int> = getLevelMap(pi.pid).jsawait();
 		var level = levelInfos.get('$x,$y');
 
 		// minerals regenerate after 200 plays
-		if (level == null) return false;
-		else if (level > 0) return level >= pi.plays - 200;
-		else return level <= 200 - pi.plays;
+		if (level == null)
+			return false;
+		else if (level > 0)
+			return level >= pi.plays - 200;
+		else
+			return level <= 200 - pi.plays;
 	}
 
-	@:jsasync static function getLevelMap(uid:Int):Promise<StringMap<Int>> {
+	@:jsasync static function getLevelMap(uid:String):Promise<StringMap<Int>> {
 		var key = 'alphabounce:level:user:$uid';
 		var levelInfosR:String = RedisClient.get(key).jsawait();
 
 		return if (levelInfosR == null) new StringMap() else Unserializer.run(levelInfosR);
 	}
 
-	@:jsasync static function generateFog(uid:Int, x:Int, y:Int):Promise<Array<Int>> {
+	@:jsasync static function generateFog(uid:String, x:Int, y:Int):Promise<Array<Int>> {
 		var levelInfos:StringMap<Int> = getLevelMap(uid).jsawait();
 
 		var fog = [];
@@ -45,8 +60,10 @@ class Api implements IJSAsync {
 			for (realY in y - 10...y + 10) {
 				var result:Int = null;
 				var status = levelInfos.get('$realX,$realY');
-				if (status > 0) result = 1;
-				else if (status < 0) result = 0;
+				if (status > 0)
+					result = 1;
+				else if (status < 0)
+					result = 0;
 				fog.push(result);
 			}
 		}
@@ -69,10 +86,13 @@ class Api implements IJSAsync {
 		} else 999;
 
 		if (dif < 200) {
-			if (victory && status < 0) levelInfos.set('$x,$y', -status);
+			if (victory && status < 0)
+				levelInfos.set('$x,$y', -status);
 		} else {
-			if (status > 0 || victory) levelInfos.set('$x,$y', pi.plays);
-			else levelInfos.set('$x,$y',-pi.plays);
+			if (status > 0 || victory)
+				levelInfos.set('$x,$y', pi.plays);
+			else
+				levelInfos.set('$x,$y', -pi.plays);
 		}
 
 		var key = 'alphabounce:level:user:${pi.pid}';
@@ -81,7 +101,7 @@ class Api implements IJSAsync {
 		return null;
 	}
 
-	@:jsasync static function getUserInfos(uid:Int):Promise<PlayerInfo> {
+	@:jsasync static function getUserInfos(uid:Dynamic):Promise<PlayerInfo> {
 		var key = 'alphabounce:user:$uid';
 		var playerInfosR = RedisClient.get(key).jsawait();
 		if (playerInfosR == null)
@@ -111,7 +131,7 @@ class Api implements IJSAsync {
 		return RedisClient.set(key, userInfos.exportInfos()).jsawait();
 	}
 
-	@:jsasync static function getEncodedUserInfos(playerInfos:PlayerInfo, ?uid:Int):Promise<String> {
+	@:jsasync static function getEncodedUserInfos(playerInfos:PlayerInfo, ?uid:String):Promise<String> {
 		if (playerInfos == null) {
 			var pi = new PlayerInfo();
 			pi.setToDefault();
@@ -121,7 +141,7 @@ class Api implements IJSAsync {
 		} else {
 			trace('${playerInfos.pid} -> ${playerInfos.x},${playerInfos.y}');
 
-			if (playerInfos.pid == 112) {
+			if (playerInfos.pid == "112") {
 				playerInfos.flAdmin = true;
 			}
 
@@ -132,28 +152,38 @@ class Api implements IJSAsync {
 	}
 
 	@:jsasync static function loadPlayer(req:ExpressRequest, res:ExpressResponse, next:?Dynamic->Void) {
-		if (req.cookies.abuid == null) {
-			req.locals = {};
-			next();
-			return;
-		}
-		var uid = req.cookies.abuid.parseInt();
-		if (uid > MAX_PLAYER_UID) {
-			req.locals = {};
-			next();
-			return;
-		}
-
 		req.locals = {};
-		req.locals.uid = uid;
-		var pi:PlayerInfo = getUserInfos(uid).jsawait();
-		if (pi == null) {
-			trace('failed to retrieve user with id: ${uid}');
+		var uid = if (req.cookies.abtoken != null) {
+			var token = req.cookies.abtoken;
+			if (token.length > 1000) {
+				next();
+				return;
+			}
+
+			try {
+				var uid = JWTProms.verify(token, JWT_KEY).jsawait().user_id;
+				req.locals.uid = uid;
+				uid;
+			} catch (e:Dynamic) {
+				next();
+				return;
+			}
+		} else if (req.cookies.abuid != null) {
+			var uid = req.cookies.abuid.parseInt();
+			if (uid > MAX_PLAYER_UID) {
+				next();
+				return;
+			}
+
 			req.locals = {};
+			req.locals.uid = uid;
+			uid.string();
+		} else {
 			next();
 			return;
 		}
 
+		var pi = getUserInfos(uid).jsawait();
 		// save version check
 		if (pi.version == null) {
 			var levels:StringMap<Int> = getLevelMap(uid).jsawait();
@@ -166,14 +196,14 @@ class Api implements IJSAsync {
 				if (levels.get(key) == 1) {
 					newLevels.set(key, 1);
 					plays++;
-				}
-				else if (levels.get(key) == 0) newLevels.set(key, -1);
+				} else if (levels.get(key) == 0)
+					newLevels.set(key, -1);
 			}
 			pi.plays = plays;
 
 			// add current faction
 			pi.faction = if (pi.gotItem(94)) 2 else if (pi.gotItem(86)) 0 else 1;
-			pi.rank =0;
+			pi.rank = 0;
 
 			// change mission list format, to add timestamps
 			var missions:Array<{status:Int, timestamp:Float}> = [];
@@ -197,7 +227,8 @@ class Api implements IJSAsync {
 
 				if (i != ZoneInfo.ASTEROBELT && i != ZoneInfo.KARBONIS && i != ZoneInfo.EARTH) {
 					for (zone in ZoneInfo.getSquares(i))
-						if (newLevels.get('${zone[0]},${zone[1]}') > 0) count++;
+						if (newLevels.get('${zone[0]},${zone[1]}') > 0)
+							count++;
 				}
 				pi.comp.push(count);
 			}
@@ -219,11 +250,15 @@ class Api implements IJSAsync {
 		var ray = Math.random() * (rank + (faction == 1 ? 3 : 10)); // offsets need more rigorous confirming
 		var angle = Math.random() * 2 * Math.PI;
 		var size = if (faction == 1) {
-				var s = Std.int((1 - Math.random() * Math.random()) * Math.sqrt((rank + 3) * 1.2)); // preliminary formula, does not match the originally observed distribution all that well
-				if (s < 2) 2;
-				else if (s > 6) 6;
-				else s;
-			} else 1;
+			var s = Std.int((1 - Math.random() * Math.random()) * Math.sqrt((rank +
+				3) * 1.2)); // preliminary formula, does not match the originally observed distribution all that well
+			if (s < 2)
+				2;
+			else if (s > 6)
+				6;
+			else
+				s;
+		} else 1;
 		var m = {
 			x: Math.round(Math.cos(angle) * ray - (size - 1) / 2),
 			y: Math.round(Math.sin(angle) * ray - (size - 1) / 2),
@@ -235,12 +270,14 @@ class Api implements IJSAsync {
 
 	@:jsasync static function checkLevelMission(pi:PlayerInfo, x:Int, y:Int) {
 		var l = pi.levelMission;
-		if(x < l.x || x >= l.x + l.size || y < l.y || y >= l.y + l.size) return false;
+		if (x < l.x || x >= l.x + l.size || y < l.y || y >= l.y + l.size)
+			return false;
 
 		var levelInfosR:StringMap<Int> = getLevelMap(pi.pid).jsawait();
-		for(sx in l.x...l.x + l.size) {
-			for(sy in l.y...l.y + l.size) {
-				if(!levelInfosR.exists('$sx,$sy') || levelInfosR.get('$sx,$sy') < 1) return false;
+		for (sx in l.x...l.x + l.size) {
+			for (sy in l.y...l.y + l.size) {
+				if (!levelInfosR.exists('$sx,$sy') || levelInfosR.get('$sx,$sy') < 1)
+					return false;
 			}
 		}
 
@@ -275,7 +312,7 @@ class Api implements IJSAsync {
 				// send error response if failed? TODO
 				_Confirm();
 			case _EndGame(x, y, victory, mineral, missiles, itemId, shopItems):
-				if (uid == 2138045094) {
+				if (uid == "2138045094") {
 					victory = true;
 				}
 
@@ -299,7 +336,7 @@ class Api implements IJSAsync {
 					changed = true;
 				}
 				changed = player.checkMission() || changed;
-				if(player.levelMission != null && checkLevelMission(player, x, y).jsawait()) {
+				if (player.levelMission != null && checkLevelMission(player, x, y).jsawait()) {
 					var faction = player.faction;
 					var r = faction == 1 ? (player.levelMission.size * player.levelMission.size * 10) : 75;
 					player.minerai += r;
@@ -320,7 +357,7 @@ class Api implements IJSAsync {
 					player.levelMission = null;
 					changed = true;
 				}
-				if(player.levelMission == null && player.faction > 0 && player.missions[1].status == 1) {
+				if (player.levelMission == null && player.faction > 0 && player.missions[1].status == 1) {
 					player.levelMission = createLevelMission(player.faction, player.rank).jsawait();
 					var m = player.levelMission;
 					var t:_LogData = { // for the log
@@ -355,7 +392,84 @@ class Api implements IJSAsync {
 	}
 
 	@:jsasync static function logout(req:ExpressRequest, res:ExpressResponse, next:?Dynamic->Void) {
-		res.set({'set-cookie': 'abuid=; expires=Thu, 01 Jan 1970 00:00:00 GMT'});
+		res.setHeader('set-cookie', [
+			'abuid=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/',
+			'abtoken=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'
+		]);
+		res.redirect("/");
+	}
+
+	@:jsasync static function fakeLoginET(req:ExpressRequest, res:ExpressResponse, next:?Dynamic->Void) {
+		var username = req.query.username;
+		var user_id = req.query.uid;
+
+		var pi = getUserInfos(user_id).jsawait();
+		if (pi == null) {
+			pi = new PlayerInfo();
+			pi.setToDefault();
+			pi.pid = user_id;
+			pi.nick = username;
+			writeUserInfos(pi).jsawait();
+		} else if (pi.nick != username) {
+			pi.nick = user_id;
+			writeUserInfos(pi).jsawait();
+		}
+
+		var token = JWTProms.sign({user_id: user_id}, JWT_KEY).jsawait();
+
+		var cookie_age = 3600 * 24 * 365 * 5; // 5 years
+		res.set({'set-cookie': 'abtoken=$token; Max-Age=$cookie_age; path=/'});
+
+		res.end('Username = $username, user_id = $user_id');
+	}
+
+	@:jsasync static function loginPlayerET(req:ExpressRequest, res:ExpressResponse, next:?Dynamic->Void) {
+		var code = req.query.code;
+
+		// Get user's token
+		var response = hxFetch('${ET_URI}/oauth/token', {
+			method: 'POST',
+			body: Json.stringify({
+				grant_type: "authorization_code",
+				client_id: CLIENT_ID,
+				client_secret: CLIENT_SECRET,
+				redirect_uri: REDIRECT_URI,
+				code: code
+			}),
+			headers: {
+				"Content-type": 'application/json',
+				"Authorization": 'Basic ' + Base64.encode(Bytes.ofString('${CLIENT_ID}:${CLIENT_SECRET}'))
+			}
+		}).jsawait().json().jsawait();
+
+		var j = hxFetch('${ET_URI}/api/v1/auth/self', {
+			method: 'GET',
+			headers: {
+				Authorization: 'Bearer ${response.access_token}'
+			}
+		}).jsawait().json().jsawait();
+
+		var username = j.user.display_name.current.value;
+		var user_id = j.user.id;
+
+		var pi = getUserInfos(user_id).jsawait();
+		if (pi == null) {
+			pi = new PlayerInfo();
+			pi.setToDefault();
+			pi.pid = user_id;
+			pi.nick = username;
+			writeUserInfos(pi).jsawait();
+			trace('New player succesfully registered: $username - $user_id');
+		} else if (pi.nick != username) {
+			pi.nick = user_id;
+			writeUserInfos(pi).jsawait();
+		}
+
+		var token = JWTProms.sign({user_id: j.user.id}, JWT_KEY).jsawait();
+
+		var cookie_age = 3600 * 24 * 365 * 5; // 5 years
+		res.set({'set-cookie': 'abtoken=$token; Max-Age=$cookie_age; path=/'});
+
 		res.redirect("/");
 	}
 
@@ -370,7 +484,7 @@ class Api implements IJSAsync {
 		if (pi == null) {
 			pi = new PlayerInfo();
 			pi.setToDefault();
-			pi.pid = uid;
+			pi.pid = uid.string();
 			pi.nick = body.nick;
 			writeUserInfos(pi).jsawait();
 		} else if (pi.nick == null) {
@@ -391,9 +505,13 @@ class Api implements IJSAsync {
 		trace("starting server");
 		var registerHtmlPath = Path.join(Config.GLOBAL.frontendRoot, 'register.html');
 		var indexTemplatePath = Path.join(Config.GLOBAL.frontendRoot, 'index.html');
-		var registerHtml: String = Fs.readFileSync(registerHtmlPath, {encoding: "utf-8"});
-		var indexTemplate: String = Fs.readFileSync(indexTemplatePath, {encoding: "utf-8"});
+		var registerHtml:String = Fs.readFileSync(registerHtmlPath, {encoding: "utf-8"});
+		var indexTemplate:String = Fs.readFileSync(indexTemplatePath, {encoding: "utf-8"});
 
+		CLIENT_SECRET = Node.process.env.get("client_secret");
+		JWT_KEY = Crypto.randomBytes(32).toString('hex');
+
+		var port = 8001;
 		var app = new Express();
 
 		app.disable("x-powered-by");
@@ -403,6 +521,11 @@ class Api implements IJSAsync {
 		app.get("/logout", logout);
 		app.post("/register", registerPlayer);
 		app.use("/play/", loadPlayer);
+
+		if (Node.process.env.exists('LOCAL'))
+			app.get("/oauth/fake", fakeLoginET); // Debug only
+
+		app.get("/oauth/callback", loginPlayerET);
 		app.get("/", loadPlayer, (req:ExpressRequest, res:ExpressResponse, next:?Dynamic->Void) -> {
 			if (req.locals.uid == null) {
 				if (!Config.GLOBAL.ssrCacheTemplate) {
@@ -418,9 +541,9 @@ class Api implements IJSAsync {
 				indexTemplate = Fs.readFileSync(indexTemplatePath, {encoding: "utf-8"});
 			}
 
-			var rendered: String = indexTemplate
-                .replace("{{minerals}}", Std.string(player.minerai))
-				.replace("{{playerId}}", player.pid.string());
+			var rendered:String = indexTemplate.replace("{{minerals}}", Std.string(player.minerai))
+				.replace("{{playerId}}", player.pid.string())
+				.replace("{{playerNick}}", player.nick.string());
 			res.end(rendered);
 		});
 		app.use(Express.staticServe(Config.GLOBAL.frontendRoot));
@@ -430,4 +553,29 @@ class Api implements IJSAsync {
 			trace('listening at http://localhost:${Config.GLOBAL.port}/');
 		});
 	}
+}
+
+extern class FetchResponse {
+	public function json():Promise<Dynamic>;
+	public function text():Promise<String>;
+}
+
+typedef ETUser = {
+	var type:String;
+	var scope:String;
+	var client:{
+		var type:String;
+		var id:String;
+		var key:String;
+		var display_name:String;
+	};
+	var user:{
+		var type:String;
+		var id:String;
+		var display_name:{
+			var current:{
+				var value:String;
+			};
+		};
+	};
 }
