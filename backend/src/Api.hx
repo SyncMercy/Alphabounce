@@ -5,7 +5,6 @@ import js.Node;
 import haxe.io.Bytes;
 import haxe.crypto.Base64;
 import haxe.Json;
-import Express;
 import haxe.crypto.Md5;
 import haxe.ds.StringMap;
 import haxe.Serializer;
@@ -421,6 +420,10 @@ class Api implements IJSAsync {
 		res.set({'set-cookie': 'abtoken=$token; Max-Age=$cookie_age; path=/'});
 
 		res.end('Username = $username, user_id = $user_id');
+	}
+
+	@:jsasync static function hxFetch(url, options:Dynamic):Promise<FetchResponse> {
+		return untyped fetch(url, options);
 	}
 
 	@:jsasync static function loginPlayerET(req:ExpressRequest, res:ExpressResponse, next:?Dynamic->Void) {

@@ -1,5 +1,6 @@
 import haxe.Json;
 import js.lib.Promise;
+import externs.JWT;
 
 class JWTProms {
 	static public function verify(token:String, key:String):Promise<{user_id:String}> {

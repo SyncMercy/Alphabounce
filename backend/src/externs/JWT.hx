@@ -1,3 +1,5 @@
+package externs;
+
 import js.lib.Promise;
 import haxe.Constraints.Function;
 

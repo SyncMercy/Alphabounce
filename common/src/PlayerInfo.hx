@@ -4,7 +4,7 @@ import MissionInfo;
 import Protocol;
 import mt.OldRandom;
 
-class PlayerInfo { // }
+class PlayerInfo {
 	static public var FL_RESET = true;
 
 	public var flAdmin:Bool;
