@@ -52,6 +52,13 @@ body#inner.popup #tid_bar_down {
   background-position: left bottom;
   background-repeat: no-repeat;
 }
+#centerNoBackground {
+  margin: auto;
+  padding-top: 40px;
+  width: 900px;
+  height: 500px;
+}
+
 #banner {
   position: absolute;
   cursor: pointer;
@@ -1768,7 +1775,7 @@ background-repeat:no-repeat;*/
   padding: 2px;
   padding-bottom: 0px;
   -moz-border-radius: 10px;
-  font-size: 9.5pt;
+  font-size: 9pt;
 }
 .intro ul li {
   font-variant: small-caps;

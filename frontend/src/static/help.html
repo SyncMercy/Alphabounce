@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="initial-scale=1, maximum-scale=1" />
+        <title>AlphaBounce - HTML5 - Le jeu web : L'espace infini et plus si affinité !</title>
+        <link href="/favicon.ico" rel="SHORTCUT ICON" />
+        <link href="style.min.css" type="text/css" rel="stylesheet" />
+        <link href="style.css?v=2" rel="stylesheet" />
+        <script>
+            function showTab(name) {
+                let section = document.getElementById('section');
+
+                for (let i = 0; i < section.childElementCount; i++) {
+                    let currentTab = section.children[i];
+                    currentTab.style.display = "none";
+                }
+
+                let activeTab = document.getElementById(name);
+                activeTab.style.display = "block";
+            }
+        </script>
+    </head>
+    <body id="global">
+        <div id="siteBg">
+            <div id="site">
+                <div class="popUp" id="pop">
+                    <div class="layout">
+                        <div class="inner">
+                            <div id="inner">content goes here</div>
+                            <a
+                                href="#"
+                                class="button"
+                                onclick="document.getElementById('pop').style.display='none'; Manager._main.continueTasks(); return false;"
+                                title="Cliquez pour fermer"
+                                >Valider</a
+                            >
+                        </div>
+                    </div>
+                    <div class="black"></div>
+                </div>
+
+                <div id="centerNoBackground">
+                    <div id="content">
+                        <!--<a href="/" class="rescue" target="_top">Show the entire page</a>-->
+
+                        <div id="menu">
+                            <ul>
+                                <li>
+                                    <a href="#" onclick="showTab('gameRules')">Intro</a>
+                                </li>
+                                <li>
+                                    <a href="#" onclick="showTab('lore')">Lore</a>
+                                </li>
+                                <li>
+                                    <a href="#" onclick="showTab('faq')">Help</a>
+                                </li>
+                                <li>
+                                    <a href="/">Play</a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div id="section">
+                            <div id="gameRules" class="intro" style="display: none">
+                                <ul>
+                                    <li class="bs">Alphabounce, the web game!</li>
+                                    <li><img alt="" src="/img/icons/small_pad.gif"> Travel across the universe inside your upgradable <strong>envelope</strong></li>
+                                    <li><img alt="" src="/img/icons/small_mission.gif"> Enter an improbable <strong>adventure</strong></li>
+                                    <li><img alt="" src="/img/icons/small_search.gif"> Explore <strong>thousands</strong> of levels</li>
+                                    <li><img alt="" src="/img/icons/small_bricks.gif"> <strong>50</strong> kinds of <strong>blocks</strong></li>
+                                    <li><img alt="" src="/img/icons/small_options.gif"> <strong>26 game options</strong></li>
+                                    <li><img alt="" src="/img/icons/small_fuel_free.gif"> <strong>3 free plays</strong> every day</li>
+                                    <li class="bs">Special Effects worthy of Hollywood !</li>
+                                </ul>
+                                <br><br>
+                                <div class="clear"></div>
+                            </div>
+                            <div id="lore" class="intro" style="display: none">
+                                <h2>Introduction</h2>
+                                <div class="help">
+                                    <p>Year 16536, the intergalactic empire prisons are full of <strong>prisoners serving life sentences</strong>.</p>
+                                    <p>This sophisticated incarceration system requires the use of so many resources that prisoners are obligated to work for the prison and those who complain are eliminated.</p>
+                                    <p>Among the different jobs sourced to the prisoners, the single most dangerous and unwanted job allows the prisoner to obtain <strong>freedom</strong>.</p>
+                                    <p>This job is called <strong>galactic miner</strong>.</p>
+                                    <p>These volunteers are chained to <strong>mining envelopes</strong>, inter-stellar spaceships containing enough technology to destroy space parasites and to extract rare minerals.</p>
+                                    <p>These envelopes are then launched through the infinite vacuum of space where prisoners find themselves completely isolated to perform their mining tasks with only the rare encounter with <strong>E.T. sellers</strong> and the noise of the <strong>inter-prisoner communication channels</strong> to keep them company.</p>
+                                </div>
+                                <div class="clear"></div>
+                            </div>
+                            <div id="faq" class="faq">
+                                <div class="help chs">
+                                    <h2>Hydrogen capsules (plays)</h2>
+                                    <p>
+                                        To play a level on AlphaBounce you will need <strong>a hydrogen capsule</strong>:
+                                    </p>
+                                    <p>
+                                        <img class="art" alt="" src="/img/icons/small_fuel_free.gif">
+                                        <strong>Liquid</strong> Hydrogen Capsules are only available during the day on which you receive them.
+                                        <!--You will get <strong>3 of them free every day</strong>!-->
+                                        In this alpha, you won't need to worry about capsules since they are for now unlimited.
+                                    </p>
+
+                                    <p>
+                                        <img class="art" alt="" src="/img/icons/small_fuel.gif">
+                                        <strong>Solid</strong> Hydrogen Capsules are accumulated even if you don't use them.
+                                        You can buy some of them on merchants or win them in the game.
+                                    </p>
+                                </div>
+
+                                <div class="help coord">
+                                    <h2>What are coordinates?</h2>
+                                    <p>
+                                        <img class="art" alt="" src="/img/icons/faq_pad.gif">
+                                        Some missions will ask you to reach some coordinates in space, for example
+                                        <span class="coord">[5][-4]</span>. The first number marks the horizontal position (<span class="coord">5</span>),
+                                        the second indicates the vertical position (<span class="coord">-4</span>).
+                                    </p>
+                                    <p>
+                                        To <strong>find coordinates on the map</strong>, just move your mouse over the grid and
+                                        <strong>the coordinates will appear under the cursor</strong>!
+                                    </p>
+                                </div>
+
+                                <div class="help shop">
+                                    <h2>Merchants</h2>
+                                    <p>
+                                        <img class="art" alt="" src="/img/icons/faq_shop.gif">
+                                        <strong>Shops</strong> are indicated on the map by big stars.
+                                        These stars are the Merchant Guild's symbols.
+                                        These shops contain many options that will help you improve your envelope.
+                                    </p>
+                                    <p>
+                                        <img class="art" alt="" src="/img/icons/faq_shop_act.gif">
+                                        If you finish the <strong>level at these coordinates</strong>, a merchant icon will appear
+                                        at the bottom of your map.<br> Click on it to enter the shop.
+                                    </p>
+                                </div>
+
+                                <a href="https://eternaltwin.org/support" class="button">Ask for Support</a>
+                                <a href="https://eternaltwin.org/forum" class="button">Ask a question</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer" style="padding: 20px">
+                Tous droits reservés -
+                <a href="https://github.com/motion-twin/WebGamesArchives">Motion Twin</a>
+                - Rejoignez nous sur <a href="https://discord.com/invite/ERc3svy/">Discord</a>
+            </div>
+        </div>
+    </body>
+</html>

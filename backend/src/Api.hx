@@ -398,6 +398,12 @@ class Api implements IJSAsync {
 		res.redirect("/");
 	}
 
+	@:jsasync static function help(req:ExpressRequest, res:ExpressResponse, next:?Dynamic->Void) {
+		var helpTemplatePath = Path.join(Config.GLOBAL.frontendRoot, 'help.html');
+		var helpTemplate:String = Fs.readFileSync(helpTemplatePath, {encoding: "utf-8"});
+		res.end(helpTemplate);
+	}
+
 	@:jsasync static function fakeLoginET(req:ExpressRequest, res:ExpressResponse, next:?Dynamic->Void) {
 		var username = req.query.username;
 		var user_id = req.query.uid;
@@ -508,6 +514,7 @@ class Api implements IJSAsync {
 		trace("starting server");
 		var registerHtmlPath = Path.join(Config.GLOBAL.frontendRoot, 'register.html');
 		var indexTemplatePath = Path.join(Config.GLOBAL.frontendRoot, 'index.html');
+
 		var registerHtml:String = Fs.readFileSync(registerHtmlPath, {encoding: "utf-8"});
 		var indexTemplate:String = Fs.readFileSync(indexTemplatePath, {encoding: "utf-8"});
 
@@ -522,6 +529,7 @@ class Api implements IJSAsync {
 		app.use(new ExpressCookieParser());
 		app.use(Express.urlencoded({extended: false}));
 		app.get("/logout", logout);
+		app.get("/help", help);
 		app.post("/register", registerPlayer);
 		app.use("/play/", loadPlayer);
 
