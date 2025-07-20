@@ -218,6 +218,7 @@ class Api implements IJSAsync {
 			}
 			pi.missions = missions;
 			pi.missionLog = [];
+			pi.pid = uid;
 
 			// change planet exploration data to count explored zones
 			pi.comp = [];
