@@ -543,6 +543,7 @@ class Api implements IJSAsync {
 				if (!Config.GLOBAL.ssrCacheTemplate) {
 					registerHtml = Fs.readFileSync(registerHtmlPath, {encoding: "utf-8"});
 				}
+				registerHtml = registerHtml.replace("{{ET_URL}}", ET_URI).replace("{{OAUTH_CALLBACK}}", REDIRECT_URI).replace('{{CLIENT_ID}}', CLIENT_ID);
 				res.end(registerHtml);
 				return;
 			}
