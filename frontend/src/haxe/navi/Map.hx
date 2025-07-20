@@ -1106,8 +1106,8 @@ class Map { // }
 		visitedTilesG.filters = [
 			Type.createInstance(GlowFilter, [
 				{
-					distance: 4,
-					outerStrength: 1,
+					distance: 6,
+					outerStrength: 3,
 					color: 0xAA00FF,
 					knockout: true,
 				}
