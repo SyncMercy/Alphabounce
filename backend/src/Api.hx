@@ -290,6 +290,12 @@ class Api implements IJSAsync {
 		var uid = req.locals.uid;
 		var player = req.locals.player;
 
+		if (player == null) {
+			trace('Player not loaded while trying to run intercom');
+			res.end('<r>${Serializer.run(null)}</r>');
+			return;
+		}
+
 		var body = req.body;
 		var cmd:_ServerRequest = Unserializer.run(body.cmd);
 		var response:Dynamic = switch (cmd) {
