@@ -1,3 +1,4 @@
+import haxe.PosInfos;
 import RedisClient;
 import express.Express;
 import js.node.Crypto;
@@ -183,6 +184,7 @@ class Api implements IJSAsync {
 		}
 
 		var pi = getUserInfos(uid).jsawait();
+		pi.pid = uid;
 		// save version check
 		if (pi.version == null) {
 			var levels:StringMap<Int> = getLevelMap(uid).jsawait();
@@ -508,7 +510,12 @@ class Api implements IJSAsync {
 		res.redirect("/");
 	}
 
+	static public function traceWithDatetime(data:Dynamic, ?pos:PosInfos) {
+		Node.console.log('[${DateTools.format(Date.now(), "%F %T")}]', '${pos.fileName}:${pos.lineNumber}:', data);
+	}
+
 	static function main() {
+		haxe.Log.trace = traceWithDatetime;
 		trace("loading config");
 		Config.GLOBAL.trace();
 
@@ -570,6 +577,7 @@ class Api implements IJSAsync {
 
 extern class FetchResponse {
 	public function json():Promise<Dynamic>;
+
 	public function text():Promise<String>;
 }
 
