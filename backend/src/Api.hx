@@ -479,10 +479,11 @@ class Api implements IJSAsync {
 			writeUserInfos(pi).jsawait();
 			trace('New player succesfully registered: $username - $user_id');
 		} else if (pi.nick != username) {
-			pi.nick = user_id;
+			pi.nick = username;
 			writeUserInfos(pi).jsawait();
 		}
 
+		trace('Player login: $username - $user_id');
 		var token = JWTProms.sign({user_id: j.user.id}, JWT_KEY).jsawait();
 
 		var cookie_age = 3600 * 24 * 365 * 5; // 5 years
