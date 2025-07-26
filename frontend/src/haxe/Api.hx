@@ -58,6 +58,8 @@ class Api { // }
 			Api.confirmMove(x, y, true, lvl);
 		}, Std.random(LATENCE));
 		#end
+
+		untyped js.App.enterPlay();
 	}
 
 	/*
@@ -108,6 +110,8 @@ class Api { // }
 		}
 		Cs.pi.saveCache();
 		#end
+
+		untyped js.App.endPlay();
 	}
 
 	//

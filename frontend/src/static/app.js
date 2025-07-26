@@ -2688,6 +2688,14 @@ js.App.initMouse = function () {
     body.mouseMoved(evt, false);
   });
 };
+js.App.enterPlay = function() {
+  let game = document.querySelector("#swf_game");
+  game.style.cursor = "none";
+}
+js.App.endPlay = function() {
+  let game = document.querySelector("#swf_game");
+  game.style.cursor = "unset";
+}
 js.App.log = function (str) {
   js.Lib.document.getElementById("log").innerHTML = str;
 };
