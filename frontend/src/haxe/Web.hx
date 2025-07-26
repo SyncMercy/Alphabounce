@@ -18,17 +18,18 @@ class Web {
 	}
 
 	static public function createMissionList() {
-		var list:Array<_LogData> = [];
+		var currentMissionsList:Array<_LogData> = [];
+		var missionLogsList:Array<_LogData> = [];
 		var pi = Cs.pi;
 		
-		// compile list with data
+		// compile currentMissionsList with data
 		for (i in 0...MissionInfo.LIST.length) if (pi.missions[i].status == 0 && MissionInfo.LIST[i].desc != null) {
 			var m:_LogData = {
 				_id: i,
 				_status: 0,
 				_timestamp: pi.missions[i].timestamp,
 			}
-			list.push(m);
+			currentMissionsList.push(m);
 		}
 		for (p in pi.travel) {
 			var m:_LogData = {
@@ -41,13 +42,24 @@ class Web {
 					"y" => Std.string(p._ey),
 				],
 			};
-			list.push(m);
+			currentMissionsList.push(m);
+		}
+		//compile missionLogs with data
+		for (i in 0...pi.missionLog.length) {
+			var m:_LogData = {
+				_id: pi.missionLog[i]._id,
+				_status: pi.missionLog[i]._status,
+				_timestamp: pi.missionLog[i]._timestamp,
+				_data: pi.missionLog[i]._data,
+			}
+			missionLogsList.push(m);
 		}
 		
-		if (list.length > 1) list.sort((a, b) -> Std.int(b._timestamp - a._timestamp));
+		if (currentMissionsList.length > 1) currentMissionsList.sort((a, b) -> Std.int(b._timestamp - a._timestamp));
+		if (missionLogsList.length > 1) missionLogsList.sort((a, b) -> b._timestamp == a._timestamp ? a._status - b._status : Std.int(b._timestamp - a._timestamp));
 		
 		// add level mission at the top
-		var str = "";
+		var currentMissionsString = "";
 		if (pi.levelMission != null) {
 			var m:_LogData = {
 				_id: pi.faction == 1 ? 1000 : 1001,
@@ -63,11 +75,16 @@ class Web {
 				m._data.set("xmax", Std.string(pi.levelMission.x + pi.levelMission.size - 1));
 				m._data.set("ymax", Std.string(pi.levelMission.y + pi.levelMission.size - 1));
 			}
-			str += createMissionHtml(m);
+			currentMissionsString += createMissionHtml(m);
 		}
-		for (m in list) str += createMissionHtml(m);
-		document.getElementById("section").innerHTML = str;
-		
+		for (m in currentMissionsList) currentMissionsString += createMissionHtml(m);
+
+		var missionsLogString = "";
+		for (m in missionLogsList) missionsLogString += createMissionHtml(m);
+
+		document.getElementById("currentMissions").innerHTML = currentMissionsString;
+		document.getElementById("finishedMissions").innerHTML = missionsLogString;
+
 		checkTasks();
 	}
 

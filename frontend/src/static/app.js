@@ -3279,3 +3279,17 @@ mt.js.Tip.tooltipContentId = "tooltipContent";
 mt.js.Tip.minOffsetY = 23;
 mt.js.Tip.tipZIndex = 10;
 js.App.main();
+
+var Alphabounce = ($hxClasses["Alphabounce"] = function () {});
+Alphabounce.__name__ = ["Alphabounce"];
+Alphabounce.showTab = function(name) {
+    let section = document.getElementById('section');
+
+    for (let i = 0; i < section.childElementCount; i++) {
+        let currentTab = section.children[i];
+        currentTab.style.display = "none";
+    }
+
+    let activeTab = document.getElementById(name);
+    activeTab.style.display = "block";
+}

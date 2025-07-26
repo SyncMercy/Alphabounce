@@ -38,7 +38,20 @@
                                     <li class="active"><a>Missions</a></li>
                                 </ul>
                             </div>
-                            <div id="section">{{missions}}</div>
+                            <div id="section">
+                                <div id="currentMissionsTab">
+                                    <div id="currentMissions">
+                                        {{missions}}
+                                    </div>
+                                    <a onClick="Alphabounce.showTab('missionsHistoryTab')" class="button">Historique</a>
+                                </div>
+                                <div id="missionsHistoryTab" style="display: none;">
+                                    <div id="finishedMissions">
+                                        {{finishedMissions}}
+                                    </div>
+                                    <a onClick="Alphabounce.showTab('currentMissionsTab')" class="button">Missions en cours</a>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div onclick="document.location = '/';" id="banner"></div>

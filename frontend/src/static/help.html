@@ -7,19 +7,7 @@
         <link href="/favicon.ico" rel="SHORTCUT ICON" />
         <link href="style.min.css" type="text/css" rel="stylesheet" />
         <link href="style.css?v=2" rel="stylesheet" />
-        <script>
-            function showTab(name) {
-                let section = document.getElementById('section');
-
-                for (let i = 0; i < section.childElementCount; i++) {
-                    let currentTab = section.children[i];
-                    currentTab.style.display = "none";
-                }
-
-                let activeTab = document.getElementById(name);
-                activeTab.style.display = "block";
-            }
-        </script>
+        <script src="app.js?v=5"></script>
     </head>
     <body id="global">
         <div id="siteBg">
@@ -47,13 +35,13 @@
                         <div id="menu">
                             <ul>
                                 <li>
-                                    <a href="#" onclick="showTab('gameRules')">Intro</a>
+                                    <a href="#" onclick="Alphabounce.showTab('gameRules')">Intro</a>
                                 </li>
                                 <li>
-                                    <a href="#" onclick="showTab('lore')">Lore</a>
+                                    <a href="#" onclick="Alphabounce.showTab('lore')">Lore</a>
                                 </li>
                                 <li>
-                                    <a href="#" onclick="showTab('faq')">Help</a>
+                                    <a href="#" onclick="Alphabounce.showTab('faq')">Help</a>
                                 </li>
                                 <li>
                                     <a href="/">Play</a>
