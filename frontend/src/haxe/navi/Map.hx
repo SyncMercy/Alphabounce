@@ -1575,7 +1575,8 @@ class Map { // }
 			game = null;
 		}
 		init();
-		Web.createMissionList();
+
+		Web.initCurrentPage();
 	}
 
 	// DEBUG KEY

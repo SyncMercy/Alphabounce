@@ -413,6 +413,17 @@ class Api implements IJSAsync {
 		res.end(helpTemplate);
 	}
 
+	@:jsasync static function userPage(req:ExpressRequest, res:ExpressResponse, next:?Dynamic->Void) {
+		var player = req.locals.player;
+		var userTemplatePath = Path.join(Config.GLOBAL.frontendRoot, 'user.html');
+		var userTemplate:String = Fs.readFileSync(userTemplatePath, {encoding: "utf-8"});
+
+		var rendered:String = userTemplate.replace("{{minerals}}", Std.string(player.minerai))
+			.replace("{{playerId}}", Std.string(player.pid))
+			.replace("{{playerNick}}", Std.string(player.nick));
+		res.end(rendered);
+	}
+
 	@:jsasync static function fakeLoginET(req:ExpressRequest, res:ExpressResponse, next:?Dynamic->Void) {
 		var username = req.query.username;
 		var user_id = req.query.uid;
@@ -545,6 +556,7 @@ class Api implements IJSAsync {
 		app.use(Express.urlencoded({extended: false}));
 		app.get("/logout", logout);
 		app.get("/help", help);
+		app.get("/user", loadPlayer, userPage);
 		app.post("/register", registerPlayer);
 		app.use("/play/", loadPlayer);
 

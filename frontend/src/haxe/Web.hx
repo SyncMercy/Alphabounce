@@ -1,23 +1,53 @@
 import haxe.ds.IntMap;
 import haxe.ds.StringMap;
 import js.Browser.document;
+import js.Browser.location;
+import js.html.ImageElement;
 import mt.bumdum.Lib;
 import Protocol;
 
 using Lambda;
 
 class Web {
+	static public function initCurrentPage() {
+		if (location.pathname.contains("user")) {
+			initUserPage();
+		} else {
+			initMissionsPage();
+		}
+
+		checkTasks();
+	}
+
+	static private function initMissionsPage() {
+		createMissionList();
+	}
+
+	static private function initUserPage() {
+		var playerInfo = Cs.pi;
+
+		var imgRank = cast(document.getElementById("userRankImg"), ImageElement);
+		var imgPrefix = playerInfo.faction == 1 ? "img/icons/rank_" : "img/icons/furi_rank_";
+		imgRank.src = imgPrefix + playerInfo.rank + ".gif";
+
+		var coordinates = document.getElementById("userCoords");
+		coordinates.innerHTML = "["+ playerInfo.x + "][" + playerInfo.y + "]";
+
+		var plays = document.getElementById("userPlays");
+		plays.innerHTML = Std.string(playerInfo.plays);
+	}
+
 	static public function checkTasks() {
 		// checks mission popups
 		if (Cs.pi.tasks.length > 0) createMissionEndNotification(Cs.pi.tasks.pop());
 	}
 
-	static public function createMissionEndNotification(data:_LogData) {
+	static private function createMissionEndNotification(data:_LogData) {
 		document.getElementById("inner").innerHTML = createMissionHtml(data);
 		document.getElementById("pop").style.display = "block";
 	}
 
-	static public function createMissionList() {
+	static private function createMissionList() {
 		var currentMissionsList:Array<_LogData> = [];
 		var missionLogsList:Array<_LogData> = [];
 		var pi = Cs.pi;
@@ -84,11 +114,9 @@ class Web {
 
 		document.getElementById("currentMissions").innerHTML = currentMissionsString;
 		document.getElementById("finishedMissions").innerHTML = missionsLogString;
-
-		checkTasks();
 	}
 
-	static public function createMissionHtml(data:_LogData) {
+	static private function createMissionHtml(data:_LogData) {
 		var name = Texts.texts.get('mission_name_${data._id}');
 		var date = DateTools.format(Date.fromTime(data._timestamp), Texts.texts.get("date_fmt"));
 		var desc = Texts.texts.get(data._status == 1 ?  'mission_end_${data._id}' : 'mission_desc_${data._id}');

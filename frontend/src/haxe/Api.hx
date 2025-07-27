@@ -347,7 +347,7 @@ class Api { // }
 				switch (r) {
 					case _Confirm():
 						Api.confirm();
-						if (Cs.pi.checkMission()) Web.createMissionList();
+						if (Cs.pi.checkMission()) Web.initCurrentPage();
 					case _ConfirmMove(x, y, m, l):
 						trace('Confirm move: $m $l');
 						Api.confirmMove(x, y, m, l);
