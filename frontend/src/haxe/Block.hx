@@ -350,8 +350,11 @@ class Block { // }
 		}
 
 		// DEATH
-		if (type == DEATH)
-			ball.destroy();
+		if (type == DEATH) {
+			if (Std.isOfType(ball, el.Ball)) {
+				ball.destroy();
+			}
+		}
 
 		// STANDARD DAMAGE
 		var n = ball.damage;
