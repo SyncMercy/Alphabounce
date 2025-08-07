@@ -15,26 +15,24 @@ RUN apk add --no-cache git nodejs yarn
 
 WORKDIR "/alphabounce/"
 
+RUN mkdir --parents ".haxelib/"
+COPY ["../../haxelib.json", "./"]
+RUN haxelib install haxelib.json --always
+
+COPY ["../../yarn.lock", "./"]
+COPY ["../../package.json", "./"]
+COPY ["../../backend/package.json", "./backend/"]
+COPY ["../../frontend/package.json", "./frontend/"]
 COPY ["../../.yarn/", "./.yarn/"]
+COPY ["../../.yarnrc.yml", "./"]
+RUN yarn install --immutable
+
 COPY ["../../backend/", "./backend/"]
 COPY ["../../common/", "./common/"]
 COPY ["../../frontend/", "./frontend/"]
 COPY ["../../.gitignore", "./"]
-COPY ["../../.yarnrc.yml", "./"]
-COPY ["../../haxelib.json", "./"]
 COPY ["../../LICENSE.md", "./"]
 COPY ["../../README.md", "./"]
-COPY ["../../package.json", "./"]
-COPY ["../../yarn.lock", "./"]
-RUN mkdir --parents ".haxelib/"
-
-RUN haxe --version
-RUN haxelib version
-RUN node --version
-RUN yarn --version
-
-RUN haxelib install haxelib.json --always
-RUN yarn install --immutable
 RUN yarn run build
 
 FROM docker.io/library/node:20.15.1-alpine3.20 AS alphabounce
