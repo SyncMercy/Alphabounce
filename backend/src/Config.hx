@@ -79,7 +79,11 @@ class Config {
 	private function new(isProd:Bool) {
 		var backendRoot:String = js.Node.__dirname;
 		var frontendRoot:String = Fs.realpathSync(Path.join(backendRoot, "../../frontend/build"));
-		this.frontendStaticLocal = Fs.realpathSync(Path.join(backendRoot, "../../frontend/src/static"));
+		try {
+			this.frontendStaticLocal = Fs.realpathSync(Path.join(backendRoot, "../../frontend/src/static"));
+		} catch (e:Dynamic) {
+			this.frontendStaticLocal = null;
+		}
 		var port:Int = 8001;
 		var redisHost:String = "redis";
 		var redisPort:Int = 6379;

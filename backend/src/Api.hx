@@ -588,7 +588,8 @@ class Api implements IJSAsync {
 		app.use(Express.staticServe(Config.GLOBAL.frontendRoot));
 		if (Node.process.env.exists('LOCAL')) {
 			app.get("/oauth/fake", fakeLoginET); // Debug only
-			app.use(Express.staticServe(Config.GLOBAL.frontendStaticLocal));
+			if (Config.GLOBAL.frontendStaticLocal != null)
+				app.use(Express.staticServe(Config.GLOBAL.frontendStaticLocal));
 		}
 		app.post('/play/intercom', intercom);
 
