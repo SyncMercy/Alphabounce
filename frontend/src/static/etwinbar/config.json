@@ -1,0 +1,11 @@
+{
+    "design": {
+        "backgroundColor": "#1b1e39",
+        "borderColor": "rgba(136,166,254,0.3)",
+        "textColor": "white",
+        "linkColor": "#f5a245",
+        "logoColor": "black"
+    },
+    "staff": ["blue112", "3+4i", "Bibni"],
+    "thanks": []
+}
