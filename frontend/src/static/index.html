@@ -129,11 +129,8 @@
                 </div>
             </div>
             <div class="footer" style="padding: 20px">
-                Tous droits reservés -
-                <a href="https://github.com/motion-twin/WebGamesArchives">Motion Twin</a>
-                -
-                <span style="color: #696969">ID du joueur connecté : {{playerId}} - {{playerNick}}</span>
-                - <a href="/logout">Déconnexion</a> - Rejoignez nous sur <a href="https://discord.com/invite/ERc3svy/">Discord</a>
+                <span style="color: #696969">ID du joueur connecté : {{playerId}} - Pseudo: {{playerNick}}</span>
+                - <a href="/logout">Déconnexion</a>
             </div>
         </div>
         <script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js"></script>
@@ -146,5 +143,10 @@
             WebFont.load(WebFontConfig);
         </script>
         <script src="frontend.js?v=5"></script>
+        <script type="module">
+            import EtwinBar from "/etwinbar/js/etwinBar.js";
+            const footer = new EtwinBar();
+            footer.init();
+        </script>
     </body>
 </html>

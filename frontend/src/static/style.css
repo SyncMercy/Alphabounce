@@ -177,3 +177,21 @@ a.et-login img {
 
     text-align: center;
 }
+
+#site,
+#siteBg {
+    height: auto;
+}
+
+.versionId {
+    display: none;
+}
+
+body #etwinFooter .staff ul {
+    list-style-type: circle;
+}
+
+body #etwinFooter {
+    padding-top: 0;
+    padding-bottom: 0;
+}
