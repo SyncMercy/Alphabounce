@@ -415,6 +415,10 @@ class Api implements IJSAsync {
 
 	@:jsasync static function userPage(req:ExpressRequest, res:ExpressResponse, next:?Dynamic->Void) {
 		var player = req.locals.player;
+		if (player == null) {
+			res.redirect("/");
+			return;
+		}
 		var userTemplatePath = Path.join(Config.GLOBAL.frontendRoot, 'user.html');
 		var userTemplate:String = Fs.readFileSync(userTemplatePath, {encoding: "utf-8"});
 
