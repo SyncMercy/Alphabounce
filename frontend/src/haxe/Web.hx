@@ -26,9 +26,12 @@ class Web {
 	static private function initUserPage() {
 		var playerInfo = Cs.pi;
 
+		var userRank = document.getElementById("userRank");
+		userRank.setAttribute('tooltipContent', getUserRankTooltip(playerInfo.rank, playerInfo.faction));
+
 		var imgRank = cast(document.getElementById("userRankImg"), ImageElement);
 		var imgPrefix = playerInfo.faction == 1 ? "img/icons/rank_" : "img/icons/furi_rank_";
-		imgRank.src = imgPrefix + playerInfo.rank + ".gif";
+		imgRank.src = imgPrefix + playerInfo.getPlayerRank() + ".gif";
 
 		var coordinates = document.getElementById("userCoords");
 		coordinates.innerHTML = "["+ playerInfo.x + "][" + playerInfo.y + "]";
@@ -131,5 +134,16 @@ class Web {
 
 	static public function updateMinerals() {
 		document.getElementById("mineral").innerHTML = Std.string(Cs.pi.minerai);
+	}
+
+	static private function getUserRankTooltip(completedMission:Int, faction:Int) {
+		var isESCorp = faction == 1;
+		var factionName = isESCorp ? 'ESCorp' : 'FURI';
+		var tooltipString = '<strong>Mission ' + factionName + '</strong> ';
+		tooltipString += completedMission;
+		tooltipString += isESCorp ?
+		'<em>Ce grade au sein de l\'ESCorp est déterminé en fonction du nombre de mission de nettoyage effectuées</em>' :
+		'<em>Ce grade FURI est déterminé en fonction du nombre de prisonniers libérés</em>';
+		return tooltipString;
 	}
 }

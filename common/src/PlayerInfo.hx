@@ -5,13 +5,12 @@ import Protocol;
 import mt.OldRandom;
 
 class PlayerInfo {
+	//> Original data from PlayerInfo.hx
 	static public var FL_RESET = true;
 
 	public var flAdmin:Bool;
 	public var flEditor:Bool;
-	public var version:Int;
 
-	public var nick:String;
 	public var pid:String;
 
 	public var ox:Int;
@@ -20,25 +19,15 @@ class PlayerInfo {
 	public var x:Int;
 	public var y:Int;
 
-	public var chl:Int;
-	public var chs:Int;
+	public var chl:Int; // liquid hydrogen capsule
+	public var chs:Int; // solid hydrogen capsule
 	public var minerai:Int;
-	public var missions:Array<{status:Int, timestamp:Float}>;
-	public var missionLog:Array<_LogData>;
-	public var levelMission:Null<{
-		x:Int,
-		y:Int,
-		size:Int,
-		timestamp:Float
-	}>; // clean-up/liberation mission
-	public var rank:Int; // completed clean-up/liberation missions
-	public var faction:Int; // 0 => fugitive; 1 => ESCorp; 2 => FURI
+	public var missions:Array<{status:Int, timestamp:Float}>; // Modified by ET, we store the timestamp when we obtained the mission.
+	//public var square:Array<Int>; // Removed for non obvious reason
 	public var missile:Int;
 	public var missileMax:Int;
-	public var plays:Int;
 
 	var life:Int;
-
 	public var engine:Int;
 	public var radar:Int;
 	public var drone:Int;
@@ -53,10 +42,33 @@ class PlayerInfo {
 	public var travel:Array<_Travel>;
 	public var houseDone:Array<Array<Int>>;
 
-	public var tasks:Array<_LogData>;
-
 	public static var DEFAULT_X = 0;
 	public static var DEFAULT_Y = 0;
+	//< Original data from PlayerInfo.hx
+
+	//> Data added by Eternaltwin dev team
+ 	// Version of the PlayerInfo.hx (i guess it is used for retrocompatibility)
+	public var version:Int;
+
+	public var nick:String;
+
+	public var plays:Int; // Number of exploration started (even if not completed)
+
+	public var faction:Int; // 0 => fugitive; 1 => ESCorp; 2 => FURI
+	// (TODO In fact the rank is calculated from this count)
+	public var rank:Int; // count of completed clean-up/liberation missions
+
+	// Mission logic
+	public var missionLog:Array<_LogData>;
+	public var levelMission:Null<{
+		x:Int,
+		y:Int,
+		size:Int,
+		timestamp:Float
+	}>; // clean-up/liberation mission
+	
+	public var tasks:Array<_LogData>;
+	//< Data added by Eternaltwin dev team
 
 	public function new() {}
 
@@ -259,6 +271,20 @@ class PlayerInfo {
 	public function gotItem(n) {
 		var n = items[n];
 		return n == MissionInfo.COLLECTED || n == MissionInfo.COLLECTED_INV;
+	}
+
+	public function getPlayerRank() {
+		var requiredCompletedMissionPerRank = [0, 1, 3, 6, 10, 20, 40, 70, 100, 200, 500, 1000, 1500];
+		var foundRank = 0;
+		var i = requiredCompletedMissionPerRank.length - 1;
+		while (i >= 0) {
+			if (rank >= requiredCompletedMissionPerRank[i]) {
+				foundRank = i;
+				break;
+			}
+			i--;
+		}
+		return foundRank;
 	}
 
 	public function loadCache() {

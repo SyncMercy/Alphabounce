@@ -42,7 +42,9 @@
                             <div id="section">
                                 <div class="user">
                                     <div class="card">
-                                        <div class="name">
+                                        <div class="name" id="userRank"
+                                        onmouseover="mt.js.Tip.show(this, this.getAttribute('tooltipContent'), null)"
+                                        onmouseout="mt.js.Tip.hide()">
                                             <img id="userRankImg" src="img/icons/rank_0.gif">
                                             <a id="userName">{{playerNick}}</a>
                                         </div>
@@ -70,7 +72,7 @@
                     <div id="statusBar">
                         <div
                             class="fuel"
-                            onmouseover="mt.js.Tip.show(this,'2403 capsules d\'&lt;strong&gt;hydrogène&lt;/strong&gt; (parties)&lt;em&gt;&lt;img src=\'/img/icons/small_fuel_free.gif\' alt=\'\'/&gt;x3 (quotidiennes) &lt;img src=\'/img/icons/small_fuel.gif\' alt=\'\'/&gt;x2400 (permanentes)&lt;/em&gt;',null)"
+                            onmouseover="mt.js.Tip.show(this,'2403 capsules d\'<strong>hydrogène</strong> (parties)<em><img src=\'/img/icons/small_fuel_free.gif\' alt=\'\'/>x3 (quotidiennes) <img src=\'/img/icons/small_fuel.gif\' alt=\'\'/>x2400 (permanentes)</em>',null)"
                             onmouseout="mt.js.Tip.hide()"
                         >
                             <div class="bg">
@@ -120,7 +122,7 @@
                         </div>
                         <div
                             class="money"
-                            onmouseover="mt.js.Tip.show(this,'&lt;strong&gt;Minerai&lt;/strong&gt; récolté&lt;em&gt;Utilisez-le chez les marchands&lt;/em&gt;',null)"
+                            onmouseover="mt.js.Tip.show(this,'<strong>Minerai</strong> récolté<em>Utilisez-le chez les marchands</em>',null)"
                             onmouseout="mt.js.Tip.hide()"
                         >
                             <span id="mineral">{{minerals}}</span>
