@@ -482,6 +482,11 @@ class Api implements IJSAsync {
 			}
 		}).jsawait().json().jsawait();
 
+		if (j.user == null) {
+			res.redirect("/");
+			return;
+		}
+
 		var username = j.user.display_name.current.value;
 		var user_id = j.user.id;
 
