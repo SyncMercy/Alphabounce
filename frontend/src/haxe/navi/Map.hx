@@ -1,19 +1,20 @@
 package navi;
 
-import pixi.filters.extras.GlowFilter;
+import Game;
 import ImageDataUtils.ColorMatrix;
 import js.Browser;
-import pixi.core.math.shapes.Rectangle;
 import js.lib.Promise;
-import pixi.core.sprites.Sprite;
-import pixi.core.math.Matrix;
-import pixi.core.graphics.Graphics;
 import haxe.ds.StringMap;
 import pixi.core.Pixi.RendererType;
 import pixi.core.Pixi.BlendModes;
+import pixi.core.graphics.Graphics;
+import pixi.core.sprites.Sprite;
+import pixi.core.math.Matrix;
+import pixi.core.math.shapes.Rectangle;
+import pixi.filters.extras.GlowFilter;
+import pixi.filters.displacement.DisplacementFilter;
 import mt.bumdum.Lib;
 import mt.bumdum.Phys;
-import Game;
 
 typedef Zone = {
 	id:Int,
@@ -22,8 +23,8 @@ typedef Zone = {
 }
 
 class AnonSprite11130252 extends display.ASprite {
-	public var bmp:Texture;
-	public var map:Texture;
+	public var bmp:PixelHelper;
+	public var map:RenderTexture;
 	public var mdl:Texture;
 	public var dm:mt.DepthManager;
 	public var pad:display.ASprite;
@@ -529,8 +530,9 @@ class Map { // }
 			mc.dx = Math.cos(a) * dist;
 			mc.dy = Math.sin(a) * dist;
 			mc.fonce = 25 + Math.pow(Math.random(), 2) * 250;
-			// mc.blendMode = pixi.core.Pixi.BlendModes.ADD;
-			// mc._xscale = mc._yscale = 300;
+			mc.blendMode = pixi.core.Pixi.BlendModes.ADD;
+			mc.set__xscale(300);
+			mc.set__yscale(300);
 			stars.push(mc);
 		}
 	}
@@ -558,34 +560,27 @@ class Map { // }
 		}
 	}
 
-	// HOLE
+	// WORMHOLE
 	function initHole() {
 		zoomCoef = 0;
 		zoomSpeed = 0;
 
 		// PREPARE LAYER
 		layer = cast dm.empty(DP_LAYER);
-		layer.bmp = bmpBg.clone();
+		layer.bmp = bmpBg.extract();
 		layer.map = RenderTexture.create(Cs.mcw, Cs.mch);
-		layer.mdl = bmpBg.clone();
+		layer.mdl = cast bmpBg.clone();
 		layer.onPress = function() {};
 
 		var mc = dm.attach("mapBlackHole", 0);
-		// layer.map.draw(mc, new Matrix());
-		trace("FIXME");
+		PixelHelper.draw(layer.map, mc, new Matrix());
 		mc.removeMovieClip();
-		layer.attachBitmap(layer.bmp, 0);
+		layer.attachBitmap(layer.mdl, 0);
 
 		layer.dm = new mt.DepthManager(layer);
 		layer.pad = layer.dm.attach("mcMiniPad", 1);
-		layer.pad._x = (hx + 0.5) * BW;
+		layer.pad._x = hx * BW;
 		layer.pad._y = (hy + 0.5) * BH;
-
-		var m:ASprite = layer.dm.attach("holeMask", 1);
-		m.x = layer.pad._x;
-		m.y = layer.pad._y;
-
-		layer.mask = m;
 
 		// SEND INFO
 		initConnexion();
@@ -601,9 +596,6 @@ class Map { // }
 					this.step = Hole(1);
 
 				layer.pad._y = Cs.mch * 0.5 + zoomCoef * 70;
-				// layer.mask._y = Cs.mch * 0.5 + zoomCoef * 40;
-				trace("FIXME");
-
 			case 1:
 				zoomSpeed += -zoomCoef * 0.25;
 				zoomSpeed *= 0.9;
@@ -611,7 +603,6 @@ class Map { // }
 				if (Math.abs(zoomSpeed) + Math.abs(zoomCoef) < 0.1) {
 					layer._alpha -= 10;
 					if (layer._alpha <= 0) {
-						layer.bmp.destroy();
 						layer.mdl.destroy();
 						layer.map.destroy();
 						layer.removeMovieClip();
@@ -624,14 +615,42 @@ class Map { // }
 				layer.pad._rotation += 20;
 		}
 
-		/*var fl = new flash.filters.DisplacementMapFilter();
-			fl.mapBitmap = layer.map;
-			fl.componentX = 0;
-			fl.componentY = 1;
-			fl.scaleX = zoomCoef * 100;
-			fl.scaleY = -zoomCoef * 300;
-			layer.bmp.applyFilter(layer.mdl, layer.mdl.rectangle, new flash.geom.Point(0, 0), fl); */
 		trace("FIXME");
+		// The Goal here is to update the layer that handle the map/grid
+
+		//Original Code:
+		/*
+		var fl = new flash.filters.DisplacementMapFilter();
+		fl.mapBitmap = layer.map;
+		fl.componentX = 0;
+		fl.componentY = 1;
+		fl.scaleX = zoomCoef*100;
+		fl.scaleY = -zoomCoef*300;
+		layer.bmp.applyFilter( layer.mdl, layer.mdl.rectangle, new flash.geom.Point(0,0), fl );
+		*/
+
+		//Tentative:
+		// var deplacementSprite:ASprite = new ASprite();
+		// deplacementSprite.load(cast layer.pad.mask);
+		// deplacementSprite.set__x(0);
+		// deplacementSprite.set__y(0);
+		// deplacementSprite.set__xscale(zoomCoef*100);
+		// deplacementSprite.set__yscale(-zoomCoef*300);
+
+		// var wormHoleFilter = new DisplacementFilter(deplacementSprite);
+		// var deplacementGraphic:ASprite = new ASprite();
+		// deplacementGraphic.load(layer.mdl);
+		// deplacementGraphic.filters = [wormHoleFilter];
+		
+		// var distorcedBmp = RenderTexture.create(WW, HH);
+		// distorcedBmp.draw(new Sprite(layer.mdl), new Matrix());
+		// distorcedBmp.draw(deplacementGraphic, new Matrix());
+		// distorcedBmp.draw(layer.pad, new Matrix());
+		
+		// 3 known possible solutions (none works):
+		// 1: layer.bmp.copyPixels(distorcedBmp.extract(), new Rectangle(0, 0, WW, HH), new pixi.core.math.Point(0, 0));
+		// 2: layer.map or mdl = cast distorcedBmp.clone();
+		// 3: PixelHelper.applyFilter(cast layer.mdl, wormHoleFilter);
 	}
 
 	// LAND

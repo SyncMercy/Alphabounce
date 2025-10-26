@@ -393,6 +393,20 @@ class Api implements IJSAsync {
 				}
 
 				_ServerResponse._SetInfos(getEncodedUserInfos(player).jsawait(), null, 0);
+			case _Wrap:
+				if(ZoneInfo.isWormhole(player.x, player.y)) {
+					for (a in ZoneInfo.holes) {
+						if(a[0][0] == player.x && a[0][1] == player.y) {
+							setPlayerPosition(player, a[1][0], a[1][1]).jsawait();
+							player = getUserInfos(uid).jsawait();
+						} else if(a[1][0] == player.x && a[1][1] == player.y) {
+							setPlayerPosition(player, a[0][0], a[0][1]).jsawait();
+							player = getUserInfos(uid).jsawait();
+						}
+					}
+				}
+
+				_ServerResponse._SetInfos(getEncodedUserInfos(player).jsawait(), null, 0);
 			default:
 				"?";
 		}

@@ -264,6 +264,17 @@ class ZoneInfo { // }
 		return Math.sqrt(dx * dx + dy * dy) <= rad + TOLERANCE;
 	}
 
+	public static function isWormhole(x:Int, y:Int):Bool {
+		for (a in ZoneInfo.holes) {
+			for (p in a) {
+				if(x == p[0] && y == p[1]) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
 	// ???
 	static function main() {
 		for (id in 0...list.length)
