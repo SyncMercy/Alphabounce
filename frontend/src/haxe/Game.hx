@@ -147,7 +147,7 @@ class Game extends Module { // }
 
 	public var mcInter:AnonSprite16009671;
 	public var mcFlash:AnonSprite1466497;
-	public var mcCursor:AnonSprite15069626;
+	public var mcCursor:display.ASprite;
 	public var mcWarning:McText;
 	public var bmpBg:RenderTexture;
 
@@ -400,12 +400,9 @@ class Game extends Module { // }
 	function initCursor() {
 		if (Cs.DEMO)
 			return;
-		mcCursor = cast Manager.dm.attach("mcCursor", 11);
+		mcCursor = Manager.dm.attach("mcCursor", 11);
 		mcCursor.anchor.set(0.5, 0.5);
-		mcCursor.smc = mcCursor.createEmptyMovieClip('smc', 0);
 		mcCursor._alpha = 50;
-
-		trace("FIXME (cursor loader)");
 	}
 
 	function updateCursor() {
@@ -571,9 +568,9 @@ class Game extends Module { // }
 		var timer = 200 + block * 40 - inactiveTimer;
 		if (timer < 200) {
 			var c = 1 - timer / 200;
-			mcCursor.smc.gotoAndStop(Std.int(c * 160) + 1);
+			mcCursor.gotoAndStop(Std.int(c * 160) + 1);
 		} else {
-			mcCursor.smc.gotoAndStop(1);
+			mcCursor.gotoAndStop(1);
 		}
 		if (timer < 0) {
 			if (pad != null) pad.initCharge();

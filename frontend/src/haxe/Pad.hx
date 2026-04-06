@@ -45,7 +45,6 @@ class Pad extends PadSkin { // }
 	public var power:Float;
 	public var recovery:Float;
 	public var chargeTimer:Float;
-	private var chargeAttractorsCount:Int;
 
 	var selectedBlocks:Array<Block>;
 	var trg:Block;
@@ -464,7 +463,8 @@ class Pad extends PadSkin { // }
 			mcCharge._x = 0;
 			mcCharge._xscale = ray * 2;
 			mcCharge._yscale = 0;
-			chargeAttractorsCount = 0;
+			mcCharge.loop = true;
+			mcCharge.play();
 		}
 	}
 
@@ -475,29 +475,25 @@ class Pad extends PadSkin { // }
 		mcCharge._yscale = chargeTimer * 0.5;
 		var ma = 30;
 
-		// limit how much particles are created during Charge preparation!
-		if (chargeAttractorsCount < 30) {
-			for (i in 0...2) {
-				chargeAttractorsCount++;
-				var line = Game.me.dm.attach("partLine", Game.DP_PARTS);
-				line.anchor.set(1, 0.5);
-				var p = new fx.Attract(line);
-				var ec = 12;
-				var cx = (Math.random() * 2 - 1);
-				var cy = Math.random();
-				if (i == 1)
-					cx *= 0.25;
+		for (i in 0...2) {
+			var line = Game.me.dm.attach("partLine", Game.DP_PARTS);
+			line.anchor.set(1, 0.5);
+			var p = new fx.Attract(line);
+			var ec = 12;
+			var cx = (Math.random() * 2 - 1);
+			var cy = Math.random();
+			if (i == 1)
+				cx *= 0.25;
 
-				p.x = x + cx * (ray + ma);
-				p.y = y + cy * (10 + 2 * ma) - ma;
-				p.dx = cx * ray;
-				p.dy = cy * 10;
-				Filt.glow(p.root, 8, 2, 0xFFFFFF);
+			p.x = x + cx * (ray + ma);
+			p.y = y + cy * (10 + 2 * ma) - ma;
+			p.dx = cx * ray;
+			p.dy = cy * 10;
+			Filt.glow(p.root, 8, 2, 0xFFFFFF);
 
-				if (i == 1) {
-					p.y -= (1 - cx * 4) * chargeTimer;
-				};
-			}
+			if (i == 1) {
+				p.y -= (1 - cx * 4) * chargeTimer;
+			};
 		}
 
 		if (chargeTimer > 120)

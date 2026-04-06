@@ -71,7 +71,7 @@ class SpriteData {
 		"mcCoord" => [1102, 1102],
 		"mcCrystal" => [24, 33],
 		"mcZone" => [223, 144],
-		"mcCursor" => [51, 31],
+		"mcCursor" => [26, 26, 160],
 		"mcDarkScreen" => [995, 995],
 		"mcDebugSquare" => [101, 101],
 		"mcDifStar" => [92, 83],
