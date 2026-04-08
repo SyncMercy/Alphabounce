@@ -161,7 +161,9 @@ class Game extends Module { // }
 		// BG
 		bg = cast dm.attach("bgLander", DP_BG);
 		var bmpBg = getBmpBg(col);
-		bg.attachBitmap(bmpBg, 0);
+		var s = bg.attachBitmap(bmpBg, 0);
+		s.x = -Module.Margin;
+		s.y = -Module.Margin;
 
 		// PLANS
 		initPlans();

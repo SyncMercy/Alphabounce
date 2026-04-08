@@ -70,7 +70,7 @@ class SpriteData {
 		"mcChoice" => [401, 133],
 		"mcCoord" => [1102, 1102],
 		"mcCrystal" => [24, 33],
-		"mcZone" => [223, 144],
+		"mcZone" => [606, 546, 24],
 		"mcCursor" => [26, 26, 160],
 		"mcDarkScreen" => [995, 995],
 		"mcDebugSquare" => [101, 101],

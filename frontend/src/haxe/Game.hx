@@ -227,7 +227,9 @@ class Game extends Module { // }
 		if (zid != null)
 			drawPlanet(zid, BmpTextureHelper.getASprite("mcZone"));
 
-		bg.attachBitmap(bmpBg, 0);
+		var s = bg.attachBitmap(bmpBg, 0);
+		s.x = -Module.Margin;
+		s.y = -Module.Margin;
 
 		// SUNGLASSES
 		if (Cs.pi.shopItems[ShopInfo.SUNGLASSES] == 1) {
@@ -248,27 +250,21 @@ class Game extends Module { // }
 		var zi = ZoneInfo.list[zid];
 
 		var m = new Matrix();
-		var scx = zi.pos[2] * 2 * Cs.mcw * 0.01;
-		var scy = zi.pos[2] * 2 * Cs.mch * 0.01;
-		var m = new Matrix();
-		m.scale(scx, scy);
-		m.translate((zi.pos[0] - wx) * Cs.mcw, (zi.pos[1] - wy) * Cs.mch);
+		m.scale(20, 20);
+		m.translate((zi.pos[0] - wx) * Cs.mcw + Module.Margin, (zi.pos[1] - wy) * Cs.mch + Module.Margin);
 		var c = 1;
 
-		Col.setColor(mc, spaceColor);
+		//Col.setColor(mc, spaceColor);
 		bmpBg.draw(mc, m);
 
 		// BASE
-		var bmp = RenderTexture.create(Cs.mcw, Cs.mch);
-		bmp.draw(mc, m);
-
-		// BLUR
 		var fl = new BlurFilter();
-		fl.blurX = 8;
-		fl.blurY = 8;
-		// bmp. // bmp.applyFilter(bmp, bmp.rectangle, new flash.geom.Point(0, 0), fl);
+		fl.blurX = 0.4;
+		fl.blurY = 0.4;
+		mc.filters = [fl];
+		// fl.apply(##, bmp, bmp, PIXI.CLEAR_MODES.AUTO); // bmp.applyFilter(bmp, bmp.rectangle, new flash.geom.Point(0, 0), fl);
 
-		// TEXTURE
+		/*// TEXTURE
 		var text = RenderTexture.create(Cs.mcw, Cs.mch);
 		var seed = new mt.OldRandom(level.wx * 10000 + level.wy);
 		// text.perlinNoise(Cs.mcw, Cs.mch, 4, seed.random(1000), false, false, null, true);
@@ -278,10 +274,9 @@ class Game extends Module { // }
 
 		// DRAW
 		var inc = -30;
-		// var ct = new flash.geom.ColorTransform(1, 1, 1, 1, inc, inc, inc, 0);
-		bmpBg.draw(new pixi.core.sprites.Sprite(bmp), new Matrix());
-		bmp.destroy();
-		text.destroy();
+		// var ct = new flash.geom.ColorTransform(1, 1, 1, 1, inc, inc, inc, 0);*/
+		bmpBg.draw(mc, m);
+		//text.destroy();
 	}
 
 	// INTER

@@ -57,6 +57,8 @@ class Module { // }
 	public var ml:Dynamic;
 	public var kl:Dynamic;
 
+	public static var Margin = 10;
+
 	public function new(mc) {
 		root = mc;
 		dm = new mt.DepthManager(root);
@@ -90,7 +92,7 @@ class Module { // }
 
 	// TOOLS
 	function getBmpBg(col) {
-		var bmpBg = RenderTexture.create(Cs.mcw, Cs.mch);
+		var bmpBg = RenderTexture.create(Cs.mcw + 2 * Margin, Cs.mch + 2 * Margin);
 		bmpBg.fill(col);
 
 		// CLOUDS
@@ -100,7 +102,7 @@ class Module { // }
 		for (i in 0...6) {
 			var m = new Matrix();
 			m.scale((0.5 + seed.rand()) * sc, (0.5 + seed.rand()) * sc);
-			m.translate(seed.random(Cs.mcw), seed.random(Cs.mch));
+			m.translate(seed.random(Cs.mcw) + Margin, seed.random(Cs.mch) + Margin);
 			var bi = 5;
 			var ri = 50;
 			var o = {
@@ -126,7 +128,7 @@ class Module { // }
 			var m = new Matrix();
 			var sc = 0.2 + seed.rand() * 0.3;
 			m.scale(sc, sc);
-			m.translate(seed.rand() * Cs.mcw, seed.rand() * Cs.mch);
+			m.translate(seed.rand() * Cs.mcw + Margin, seed.rand() * Cs.mch + Margin);
 			bmpBg.draw(brushStar, m);
 		}
 

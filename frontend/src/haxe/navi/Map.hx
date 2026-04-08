@@ -1035,11 +1035,8 @@ class Map { // }
 		for (zone in zones) {
 			var zi = ZoneInfo.list[zone.id];
 			brush.gotoAndStop(zone.id + 1);
-			var scx = zi.pos[2] * 2 * BW * 0.01;
-			var scy = zi.pos[2] * 2 * BH * 0.01;
 
 			var m = new Matrix();
-			m.scale(scx, scy);
 			m.translate((zi.pos[0] - SX) * BW, (zi.pos[1] - SY) * BH);
 
 			bmpBg.draw(brush, m);
