@@ -58,7 +58,7 @@ class SpriteData {
 		"landerPlan9" => [777, 698],
 		"mapBlackHole" => [401, 361],
 		"mcBadShot" => [38, 38],
-		"mcBall" => [32, 26],
+		"mcBall" => [36, 36],
 		"mcBg" => [401, 361],
 		"mcBgCaps" => [400, 120],
 		"mcBlink" => [29, 15],
@@ -77,7 +77,7 @@ class SpriteData {
 		"mcDifStar" => [92, 83],
 		"mcDragon" => [118, 18],
 		"mcDrone" => [15, 15],
-		"ballMain" => [16, 16],
+		"ballMain" => [18, 18],
 		"mcPadMid" => [100, 12],
 		"mcPadMidSmc" => [100, 2],
 		"mcPadSide" => [11, 16],
@@ -230,5 +230,7 @@ class SpriteData {
 		"landerDecor/6" => [110, 58],
 		"landerDecor/8" => [216, 223],
 		"landerDecor/9" => [247, 171],
+		"mcVolt" => [24, 26],
+		"mcFire" => [30, 16],
 	];
 }

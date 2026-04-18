@@ -198,6 +198,7 @@ class Option extends Phys { // }
 			newRay();
 		var icon = sdm.attach("mcMapIconSmc", 1);
 		icon.gotoAndStop(id + 1);
+		icon.anchor.set(0.5, 0.5);
 
 		Game.me.dm.over(root);
 		Filt.glow(root.smc, 10, 2, 0xFFFFFF);

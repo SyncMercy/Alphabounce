@@ -47,9 +47,6 @@ class Ball extends Element { // }
 
 		flReady = true;
 
-		root.smc = root.attachMovie("ballMain", "smc", 0);
-		root.smc.anchor.set(0.5, 0.5);
-
 		//
 		initFamily();
 		//
@@ -138,7 +135,7 @@ class Ball extends Element { // }
 		switch (type) {
 			case Cs.BALL_FIRE:
 				var a = Math.atan2(vy, vx);
-				root._rotation = a / 0.0174;
+				root.smc._rotation = a / 0.0174;
 				genSparks(1, 20);
 
 			case Cs.BALL_ICE:
@@ -293,8 +290,9 @@ class Ball extends Element { // }
 		}
 
 		if (flPierce) {
-			root.smc.smc._xscale = root.smc.smc._yscale = 100;
 			pierceDamage = damage;
+			if (type == Cs.BALL_STANDARD)
+				root.smc.gotoAndStop(1 + fam);
 		}
 	}
 
@@ -308,8 +306,29 @@ class Ball extends Element { // }
 
 	//
 	public function setType(n) {
-		if (type != n && type != null)
-			fxPowerUp();
+		if (type != n) {
+			if (type != null)
+				fxPowerUp();
+			if (root.smc != null)
+				root.smc.removeMovieClip();
+
+			switch (n) {
+				case Cs.BALL_STANDARD:
+					root.smc = root.attachMovie("ballMain", "smc", 0);
+					root.smc.anchor.set(0.5, 0.5);
+					root.smc.gotoAndStop(1 + fam);
+				case Cs.BALL_FIRE:
+					root.smc = root.attachMovie("mcFire", "smc", 0);
+					root.smc.anchor.set(2/3, 0.5);
+					root.smc.loop = true;
+					root.smc.play();
+				case Cs.BALL_VOLT:
+					root.smc = root.attachMovie("mcVolt", "smc", 0);
+					root.smc.anchor.set(0.5, 6/13);
+					root.smc.loop = true;
+					root.smc.play();
+			}
+		}
 		if (type == Cs.BALL_SHADE)
 			return;
 
@@ -317,9 +336,6 @@ class Ball extends Element { // }
 		type = n;
 		root.gotoAndStop(type + 1);
 		damage = baseDamage;
-
-		if (type == 0)
-			root.smc.gotoAndStop(1 + fam);
 
 		//
 		switch (type) {
@@ -363,13 +379,13 @@ class Ball extends Element { // }
 		if (flPierce) {
 			if (pierceDamage > 0) {
 				var bl = Game.me.grid.get('${px},${py}');
-				if (bl.life != null) {
+				if (bl != null && bl.life != null) {
 					pierceDamage -= bl.life;
 					if (pierceDamage > 0 && type != Cs.BALL_ICE)
 						flBounce = false;
 				}
-			} else {
-				root.smc.smc._xscale = root.smc.smc._yscale = 60;
+			} else if (type == Cs.BALL_STANDARD) {
+				root.smc.gotoAndStop(fam + 2);
 			}
 		}
 
@@ -549,7 +565,10 @@ class Ball extends Element { // }
 	}
 
 	public function fxPowerUp() {
-		new mt.DepthManager(root).attach("fxBallPowerUp", 0);
+		var mc = new mt.DepthManager(root).attach("fxBallPowerUp", 0);
+		mc.anchor.set(0.5, 0.5);
+		mc.play();
+		mc.removeOnFrame = 8;
 	}
 
 	//
