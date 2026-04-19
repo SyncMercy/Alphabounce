@@ -344,7 +344,7 @@ class Api implements IJSAsync {
 					changed = true;
 				}
 				changed = player.checkMission() || changed;
-				if (player.levelMission != null && checkLevelMission(player, x, y).jsawait()) {
+				if (victory && player.levelMission != null && checkLevelMission(player, x, y).jsawait()) {
 					var faction = player.faction;
 					var r = faction == 1 ? (player.levelMission.size * player.levelMission.size * 10) : 75;
 					player.minerai += r;
