@@ -396,12 +396,22 @@ class Api implements IJSAsync {
 			case _Wrap:
 				if(ZoneInfo.isWormhole(player.x, player.y)) {
 					for (a in ZoneInfo.holes) {
-						if(a[0][0] == player.x && a[0][1] == player.y) {
-							setPlayerPosition(player, a[1][0], a[1][1]).jsawait();
-							player = getUserInfos(uid).jsawait();
-						} else if(a[1][0] == player.x && a[1][1] == player.y) {
-							setPlayerPosition(player, a[0][0], a[0][1]).jsawait();
-							player = getUserInfos(uid).jsawait();
+						var id = 0;
+						for (p in a) {
+							if (p[0] == player.x && p[1] == player.y) {
+								var np = a[(id + 1) % 2];
+								trace('Warp to ${np[0]} ${np[1]}');
+								setPlayerPosition(player, np[0], np[1]).jsawait();
+								player = getUserInfos(uid).jsawait();
+								var levelInfos:StringMap<Int> = getLevelMap(uid).jsawait();
+								if (levelInfos.get('${np[0]},${np[1]}') == null) {
+									levelInfos.set('${np[0]},${np[1]}', 1);
+									var key = 'alphabounce:level:user:$uid';
+									RedisClient.set(key, Serializer.run(levelInfos)).jsawait();
+								}
+								break;
+							}
+							id++;
 						}
 					}
 				}

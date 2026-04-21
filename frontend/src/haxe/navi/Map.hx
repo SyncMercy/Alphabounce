@@ -578,8 +578,9 @@ class Map { // }
 		layer.attachBitmap(layer.mdl, 0);
 
 		layer.dm = new mt.DepthManager(layer);
-		layer.pad = layer.dm.attach("mcMiniPad", 1);
-		layer.pad._x = hx * BW;
+		layer.pad = layer.dm.attach("mcMapIcon", 1);
+		layer.pad.anchor.set(0.5, 0.5);
+		layer.pad._x = (hx + 0.5) * BW;
 		layer.pad._y = (hy + 0.5) * BH;
 
 		// SEND INFO
@@ -656,7 +657,8 @@ class Map { // }
 	// LAND
 	function updateLand() {
 		if (miniPad == null) {
-			miniPad = cast dm.attach("mcMiniPad", DP_INTER);
+			miniPad = cast dm.attach("mcMapIcon", DP_INTER);
+			miniPad.anchor.set(0.5, 0.5);
 			miniPad._x = (hx + 0.5) * BW;
 			miniPad._y = -(20 + Cs.mch * 0.5);
 			miniPad.vy = 15;
