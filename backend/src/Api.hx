@@ -394,7 +394,7 @@ class Api implements IJSAsync {
 
 				_ServerResponse._SetInfos(getEncodedUserInfos(player).jsawait(), null, 0);
 			case _Wrap:
-				if(ZoneInfo.isWormhole(player.x, player.y)) {
+				if (ZoneInfo.isWormhole(player.x, player.y)) {
 					for (a in ZoneInfo.holes) {
 						var id = 0;
 						for (p in a) {
@@ -538,6 +538,11 @@ class Api implements IJSAsync {
 
 	@:jsasync static function registerPlayer(req:ExpressRequest, res:ExpressResponse, next:?Dynamic->Void) {
 		var body = req.body;
+		if (body.nick == null) {
+			res.redirect("/");
+			return;
+		}
+
 		var uid = ("0x" + Md5.encode(body.nick).substr(0, 8)).parseInt();
 		if (uid > MAX_PLAYER_UID) { // Prevent overflow on mt.persistcodec
 			uid = ("0x" + Md5.encode(body.nick).substr(0, 7)).parseInt();
