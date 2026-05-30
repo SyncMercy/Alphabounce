@@ -41,16 +41,16 @@ class Generator extends Event { // }
 					}
 				}
 
-				bl.root.smc._xscale = bl.root.smc._yscale = 100 * (1 - timer / lim);
+				bl.extras[0]._xscale = bl.extras[0]._yscale = 50 * (1 - timer / lim);
 			}
 			if (timer <= 0) {
 				timer = CYCLE;
-				bl.root.smc._xscale = bl.root.smc._yscale = 0;
+				bl.extras[0]._xscale = bl.extras[0]._yscale = 0;
 				bl.genMolecule();
 				bl.fxSparks(14);
 			}
 		} else {
-			bl.root.smc._xscale = bl.root.smc._yscale = 0;
+			bl.extras[0]._xscale = bl.extras[0]._yscale = 0;
 		}
 	}
 

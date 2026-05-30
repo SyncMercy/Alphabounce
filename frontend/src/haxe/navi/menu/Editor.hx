@@ -135,7 +135,7 @@ class Editor extends navi.Menu { // }
 
 		if (bl.type != brush.bl.type) {
 			if (bl == null) {
-				bl = new Block(mx, my, brush.bl.type, cast dm.attach("mcBlock", 2), true);
+				bl = new Block(mx, my, brush.bl.type, dm.empty(2), true);
 				grid.set('${mx},${my}', bl);
 			} else {
 				incBrush(brushes[bl.type], 1);

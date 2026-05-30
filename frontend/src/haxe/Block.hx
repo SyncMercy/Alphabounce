@@ -3,12 +3,6 @@ import mt.bumdum.Phys;
 import mt.bumdum.Sprite;
 import mt.bumdum.Lib;
 
-class BlockASprite extends ASprite {
-	var _mc0:ASprite;
-	var _mc1:ASprite;
-	var _mc2:ASprite;
-}
-
 class Block { // }
 	public static inline var MIN_GREEN = 1;
 	public static inline var MIN_BLUE = 5;
@@ -51,9 +45,14 @@ class Block { // }
 	var flStandard:Bool;
 	var flEdit:Bool;
 
+	public var root:ASprite;
+	public var baseMc:ASprite;
+	public var mainMc:ASprite;
+	public var extras:Array<ASprite>;
+	public var hpSmc:ASprite;
+
 	public var flIce:Bool;
 	public var flDeath:Bool;
-	public var root:BlockASprite;
 	public var x:Int;
 	public var y:Int;
 	public var molType:Int;
@@ -82,13 +81,19 @@ class Block { // }
 
 		flIce = false;
 		transform = 0;
+		extras = [];
 
 		//
-		root = mc;
-		if (root == null) {
-			root = cast Game.me.bdm.attach("mcBlock", 0);
-			root.smc = root.attachMovie('mcBlockSmc', "smc", 0);
-		}
+		if (mc == null)
+			root = Game.me.bdm.empty(0);
+		else
+			root = mc;
+
+		dm = new mt.DepthManager(root);
+		mainMc = dm.attach("mcBlockSmc", 1);
+		baseMc = dm.attach("mcBlock", 2);
+
+		baseMc._x = baseMc._y = -1;
 		if (px != null)
 			root._x = Cs.getX(x);
 		if (py != null)
@@ -115,6 +120,7 @@ class Block { // }
 		if (type < BONUS) {
 			if (type == 0)
 				setStandard();
+			hpSmc = mainMc;
 			life = Math.min(type, 5);
 			color = [Game.me.level.bmpPaint.getPixel(x, y)];
 			if (life >= 1)
@@ -129,17 +135,24 @@ class Block { // }
 			molType = type - GENERATOR;
 			event = new ev.Generator(this);
 			color = [0x663399, 0x950DD0, 0xFF55EE];
+
 			if (flEdit) {
-				var dm = new mt.DepthManager(root);
 				for (i in 0...3) {
-					var mc = dm.attach("mcSpeederBall", 1);
+					var mc = dm.attach("mcSpeederBall", 5 - i);
 					mc._x = i * 3 + 10;
 					mc._y = Cs.BH - 2;
 					mc.gotoAndStop(el.Molecule.INFOS[molType].mols[i] + 1);
-					mc._xscale = mc._yscale = 75;
+					mc._xscale = mc._yscale = 18.75;
 					if (i == 1)
 						mc._y -= 2;
 				}
+			} else {
+				var mc = dm.attach("mcGenerator", 3);
+				mc.anchor.set(0.5, 0.5);
+				mc._x = Cs.BW * 0.5;
+				mc._y = Cs.BH * 0.5;
+				mc._xscale = mc._yscale = 0;
+				extras.push(mc);
 			}
 		}
 
@@ -161,10 +174,14 @@ class Block { // }
 				color = [0x78D816, 0xFF0000];
 				life = 6;
 				onDamage = shootGenerator;
+				hpSmc = dm.attach("mcPusher", 3);
+				extras.push(hpSmc);
 			case JUMPER:
 				color = [0xFFCC00, 0xFF0000];
 				life = 3;
 				onDamage = shootJumper;
+				hpSmc = dm.attach("mcJumperBlock", 3);
+				extras.push(hpSmc);
 			case STORM:
 				color = [0x759BA4, 0x759BA4, 0xFFFF00];
 				life = null;
@@ -180,14 +197,13 @@ class Block { // }
 				color = [0x376617, 0x5EAC28];
 			case INSECT:
 				color = [Game.me.level.bmpPaint.getPixel(x, y)];
-				dm = new mt.DepthManager(root);
 				var ma = 2;
 				for (i in 0...8) {
-					var mc = dm.attach("mcInsectBlock", 0);
+					var mc = dm.attach("mcInsectBlock", 3);
 					mc._x = ma + Math.random() * (Cs.BW - 2 * ma);
 					mc._y = ma + Math.random() * (Cs.BH - 2 * ma);
-					mc.stop();
-					mc.smc.stop();
+					mc.anchor.set(0.5, 0.5);
+					extras.push(mc);
 				}
 			case SWAP:
 				color = [0xCCFFCC, 0x0C7C2D];
@@ -203,6 +219,8 @@ class Block { // }
 			case NUT:
 				color = [0xF1D89E, 0xFAE8C0];
 				life = 1;
+				hpSmc = dm.attach("mcNutBlock", 3);
+				extras.push(hpSmc);
 			case KILL:
 				color = [0x759BA4, 0x759BA4, 0xFF0000];
 				life = null;
@@ -219,12 +237,17 @@ class Block { // }
 				color = [0x996699, 0x6B476B, 0xFF9122];
 			case MINE:
 				color = [Game.me.level.bmpPaint.getPixel(x, y)];
+				var mc = dm.attach("mcMine", 3);
+				mc._y = -1;
+				mc.loop = true;
+				mc.play();
+				extras.push(mc);
 		}
 
 		if (life != null)
 			life += 0.9;
 
-		setSkin(root);
+		setSkin();
 	}
 
 	public function setStandard() {
@@ -251,49 +274,43 @@ class Block { // }
 
 	public function setLife(n) {
 		life = n;
-		if (root.smc != null)
-			root.smc.gotoAndStop(Std.int(life) + 1);
+		if (hpSmc != null)
+			hpSmc.gotoAndStop(Std.int(life) + 1);
 		if (color != null)
-			setColor(color);
+			Col.setColor(mainMc, color[0]);
 	}
 
-	public function setSkin(mc:BlockASprite) {
-		if (mc.smc != null)
-			mc.smc.visible = false;
-		if (type <= 5) {
-			mc.gotoAndStop(1);
-			if (mc.smc != null)
-				mc.smc.visible = true;
-		} else if (type <= 12) {
-			var id = type - 10;
-			mc.gotoAndStop(id + 2);
+	public function setSkin() {
+		if (type < 10) {
+			baseMc.gotoAndStop(1);
+			mainMc.visible = true;
 		} else {
-			mc.gotoAndStop(type - 8);
+			baseMc.gotoAndStop(type - 8);
+			mainMc.visible = false;
+			if (type == INSECT || type == MINE)
+				mainMc.visible = true;
 		}
-		if (mc.smc != null) {
-			mc.smc.gotoAndStop(Std.int(life) + 1);
+		if (hpSmc != null) {
+			hpSmc.gotoAndStop(Std.int(life) + 1);
 
 			if (color != null) {
-				Col.setColor(mc.smc, color[0]);
+				Col.setColor(mainMc, color[0]);
 			}
 		}
 
-		if (molType != null) {
+		if (molType != null && type < GENERATOR) {
 			var o = el.Molecule.INFOS[molType];
 			var id = 0;
 
 			var coords = [{x: 212, y: 157}, {x: 278, y: 101}, {x: 325, y: 157}];
 
 			for (n in o.mols) {
-				var name = "_mc" + id;
-				var submc = Reflect.field(root, name);
-				if (submc == null) {
-					submc = root.attachMovie('mcSpeederBall', name, 3 - id);
-					submc.anchor.set(0.5, 0.5);
-					submc.position.set(coords[id].x / 20, coords[id].y / 20);
-					Reflect.setField(root, name, submc);
-				}
-				submc.gotoAndStop(n + 1);
+				var mc = dm.attach('mcSpeederBall', 5 - id);
+				mc.anchor.set(0.5, 0.5);
+				mc._xscale = mc._yscale = 25;
+				mc.position.set(coords[id].x / 20, coords[id].y / 20);
+				mc.gotoAndStop(n + 1);
+				extras.push(mc);
 				id++;
 			}
 		}
@@ -311,8 +328,9 @@ class Block { // }
 			if (isBonus(type)) {
 				explode();
 			} else {
-				if (dm != null)
-					dm.clear(0);
+				hpSmc = mainMc;
+				while (extras.length > 0)
+					extras.pop().removeMovieClip();
 
 				onDamage = null;
 				setType(nt);
@@ -370,14 +388,14 @@ class Block { // }
 	function iceIt() {
 		type = 0;
 		flIce = true;
-		var mc = new mt.DepthManager(root).attach("mcIce", 0);
+		var mc = dm.attach("mcIce", 6);
 		mc.gotoAndStop(Std.random(mc._totalframes) + 1);
 		var nx = Std.random(2);
 		var ny = Std.random(2);
 		mc._xscale = (nx * 2 - 1) * 100;
 		mc._yscale = (ny * 2 - 1) * 100;
-		mc._x = (1 - nx) * Cs.BW;
-		mc._y = (1 - ny) * Cs.BH;
+		mc._x = (1 - nx) * (Cs.BW + 6) - 3;
+		mc._y = (1 - ny) * (Cs.BH + 6) - 3;
 	}
 
 	public function explode() {
@@ -465,7 +483,7 @@ class Block { // }
 				for (i in 0...10) {
 					var a = Math.random() * 6.28;
 					var speed = 0.5 + Math.random() * 6;
-					var sp = new fx.Fly(null);
+					var sp = new fx.Fly(null); //TODO sprite
 					sp.x = Cs.getX(x + Math.random());
 					sp.y = Cs.getY(y + Math.random());
 					sp.vx = Math.cos(a) * speed;
@@ -609,7 +627,7 @@ class Block { // }
 		sp.x = Cs.getX(x + 0.5);
 		sp.y = Cs.getY(y + 0.5);
 		sp.bl = this;
-		sp.root.gotoAndStop(life);
+		sp.root.gotoAndStop(Std.int(life));
 		sp.seekTrg();
 	}
 

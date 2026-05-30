@@ -1046,13 +1046,13 @@ class Level { // }
 		var ww = Std.int(Cs.mcw * sc);
 		var hh = Std.int(Cs.mch * sc);
 		var bmp = RenderTexture.create(ww, hh);
-		var mc = navi.Map.me.dm.attach("mcBlock", 0);
+		var mc = navi.Map.me.dm.empty(0);
 
 		for (x in 0...Cs.XMAX) {
 			for (y in 0...Cs.YMAX) {
 				var type = model.get('${x},${y}');
 				if (type != null) {
-					var bl = new Block(0, 0, type, cast mc, true);
+					var bl = new Block(0, 0, type, mc, true);
 					bl.dm.clear(0);
 					if (bl.type == 0 && defaultColor != null)
 						bl.setColor([defaultColor]);

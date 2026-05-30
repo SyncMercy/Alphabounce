@@ -52,13 +52,50 @@ class Quasar extends Event { // }
 
 						// PARTS
 						var mc = Game.me.dm.empty(Game.DP_UNDERPARTS);
-						var mc2 = new mt.DepthManager(mc).attach("mcBlock", 0);
-						mc2._x = -Cs.BW * 0.5;
-						mc2._y = -Cs.BH * 0.5;
+						if (bl.type < 10) {
+							var mcb = mc.attachMovie("mcBlockSmc", "base", 0);
+							mcb.gotoAndStop(Std.int(bl.life) + 1);
+							if (bl.color != null)
+								Col.setColor(mcb, bl.color[0]);
+						} else {
+							if (bl.type == Block.INSECT || bl.type == Block.MINE) {
+								var mcb = mc.attachMovie("mcBlockSmc", "base", 0);
+								if (bl.color != null)
+									Col.setColor(mcb, bl.color[0]);
+							}
+							var mcm = mc.attachMovie("mcBlock", "main", 1);
+							mcm._x = mcm._y = -1;
+							mcm.gotoAndStop(bl.type - 8);
+
+							switch (bl.type) {
+								case Block.PUSHER:
+									var mce = mc.attachMovie("mcPusher", "extra", 2);
+									mce.gotoAndStop(Std.int(bl.life) + 1);
+								case Block.JUMPER:
+									var mce = mc.attachMovie("mcJumperBlock", "extra", 2);
+									mce.gotoAndStop(Std.int(bl.life) + 1);
+								case Block.INSECT:
+									for (i in 0...bl.extras.length) {
+										var mce = mc.attachMovie("mcInsectBlock", "extra$i", 2);
+										mce._x = bl.extras[i]._x;
+										mce._y = bl.extras[i]._y;
+										mce.anchor.set(0.5, 0.5);
+									}
+								case Block.NUT:
+									var mce = mc.attachMovie("mcNutBlock", "extra", 2);
+									mce.gotoAndStop(Std.int(bl.life) + 1);
+								case Block.MINE:
+									var mce = mc.attachMovie("mcMine", "extra", 2);
+									mce._y = -1;
+									mce.loop = true;
+									mce.gotoAndPlay(bl.extras[0]._currentframe);
+							}
+						}
+						mc._x = -Cs.BW * 0.5;
+						mc._y = -Cs.BH * 0.5;
 
 						var p = newPart(mc, blx, bly);
 						p.flBlock = true;
-						bl.setSkin(cast mc2);
 						bl.kill();
 					}
 				}

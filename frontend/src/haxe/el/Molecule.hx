@@ -75,6 +75,7 @@ class Molecule extends Element { // }
 		for (n in mols) {
 			var sp:Mol = cast new Sprite(dm.attach("mcSpeederBall", 0));
 			sp.root.gotoAndStop(n + 1);
+			sp.root._xscale = sp.root._yscale = 25;
 			newTrg(sp);
 			list.push(sp);
 		}
