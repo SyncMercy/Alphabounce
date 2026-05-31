@@ -1279,12 +1279,9 @@ class Map { // }
 			var mc:Icon = cast mdm.attach("mcMineZone", DP_ICONS);
 			mc.anchor.set(0, 1);
 			mc.smc = mc.attachMovie("mcMineZoneSquare", "smc", 0);
-			var x = Cs.pi.levelMission.x - SX;
-			var y = Cs.pi.levelMission.y - SY;
-			mc._x = x * BW;
-			mc._y = y * BH;
-			mc.smc._xscale = Cs.pi.levelMission.size * BW;
-			mc.smc._yscale = Cs.pi.levelMission.size * BH;
+			mc.smc.gotoAndStop(Cs.pi.levelMission.size);
+			mc._x = (Cs.pi.levelMission.x - SX) * BW;
+			mc._y = (Cs.pi.levelMission.y - SY) * BH;
 			mc.flBlink = true;
 			icons.push(mc);
 
@@ -1293,7 +1290,6 @@ class Map { // }
 			if (Cs.pi.gotItem(MissionInfo.EVASION))
 				frame = 2;
 			mc.gotoAndStop(frame);
-			mc.smc.gotoAndStop(frame);
 			Filt.glow(mc, 10, 1, [0x00FF00, 0xFF0000][frame - 1]);
 		}
 	}

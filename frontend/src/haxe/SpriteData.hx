@@ -82,7 +82,7 @@ class SpriteData {
 		"mcPadMidSmc" => [100, 2],
 		"mcPadSide" => [11, 16],
 		"mcPadSide2" => [16, 18],
-		"mcMineZoneSquare" => [102, 102],
+		"mcMineZoneSquare" => [120, 108],
 		"mcEditorBrush" => [30, 22],
 		"mcEnding" => [400, 60],
 		"sparkFire" => [5, 5],
