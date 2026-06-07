@@ -9,7 +9,7 @@
     "Eternaltwin"
   ],
   "dependencies": {
-    "alphabounce-common": "git:https://gitlab.com/eternaltwin/alphabounce/common.git#v1.0.0",
+    "alphabounce-common": "git:https://gitlab.com/eternaltwin/alphabounce/common.git#v1.0.1",
     "alphabounce-libs-haxe": "git:https://gitlab.com/eternaltwin/alphabounce/libs-haxe.git#v1.0.0",
     "hxnodejs": "12.2.0",
     "jsasync": "1.3.1",
