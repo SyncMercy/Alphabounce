@@ -206,7 +206,9 @@ export default class EtwinBar {
                 // Add the texts in the blocks (Games, Staff, Thanks)
                 this.populateGamesBlock();
                 this.populateList("#etwinFooter .staff ul", configs.staff);
-                this.populateBlock("#etwinFooter .thanks p", configs.thanks.join(", "));
+                if(!(configs.thanks.length===0)){
+                    this.populateBlock("#etwinFooter .thanks p", configs.thanks.join(", "));
+                }
                 // Apply the customized styles
                 this.applyCustomStyles(configs.design);
             }
