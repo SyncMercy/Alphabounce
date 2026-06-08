@@ -30,7 +30,7 @@ class Web {
 		userRank.setAttribute('tooltipContent', getUserRankTooltip(playerInfo.rank, playerInfo.faction));
 
 		var imgRank = cast(document.getElementById("userRankImg"), ImageElement);
-		var imgPrefix = playerInfo.faction == 1 ? "img/icons/rank_" : "img/icons/furi_rank_";
+		var imgPrefix = playerInfo.faction == 1 ? "img/icons/rank_" : "img/icons/rank_furi_";
 		imgRank.src = imgPrefix + playerInfo.getPlayerRank() + ".gif";
 
 		var coordinates = document.getElementById("userCoords");
