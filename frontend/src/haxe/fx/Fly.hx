@@ -17,6 +17,10 @@ class Fly extends Phys{//}
 	public function new(mc){
 		mc = Game.me.dm.attach("mcInsect",Game.DP_BALL);
 		super(mc);
+		root.anchor.set(0.5, 0.5);
+		root.smc = root.attachMovie("mcInsectP", "smc", 0);
+		root.smc.visible = false;
+
 		angle = Math.random()*6.28;
 		//speed = 3+Math.random()*0.7;
 		frict = 0.95;
@@ -24,6 +28,8 @@ class Fly extends Phys{//}
 
 		x = Math.random()*Cs.mcw;
 		y = Cs.mch + 10;
+		root._xscale = root._yscale = 50;
+		root.loop = true;
 		life = Std.random(1000);
 
 		step = 0;
@@ -36,6 +42,11 @@ class Fly extends Phys{//}
 
 
 		var pad = Game.me.pad;
+
+		if( pad == null ) {
+			kill();
+			return;
+		}
 
 		switch(step){
 			case 0:
@@ -101,11 +112,9 @@ class Fly extends Phys{//}
 		}
 		super.update();
 
-		root.smc.gotoAndStop(2);
-		Game.me.plasmaDraw(root);
-		root.smc.gotoAndStop(1);
-
-		if( pad == null )kill();
+		root.smc.visible = true;
+		Game.me.plasmaDraw(root.smc); //TODO
+		root.smc.visible = false;
 
 	}
 

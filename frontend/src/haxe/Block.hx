@@ -205,6 +205,7 @@ class Block { // }
 					mc.anchor.set(0.5, 0.5);
 					extras.push(mc);
 				}
+				hpSmc = mainMc;
 			case SWAP:
 				color = [0xCCFFCC, 0x0C7C2D];
 				life = null;
@@ -242,6 +243,7 @@ class Block { // }
 				mc.loop = true;
 				mc.play();
 				extras.push(mc);
+				hpSmc = mainMc;
 		}
 
 		if (life != null)
@@ -483,13 +485,11 @@ class Block { // }
 				for (i in 0...10) {
 					var a = Math.random() * 6.28;
 					var speed = 0.5 + Math.random() * 6;
-					var sp = new fx.Fly(null); //TODO sprite
+					var sp = new fx.Fly(null);
 					sp.x = Cs.getX(x + Math.random());
 					sp.y = Cs.getY(y + Math.random());
 					sp.vx = Math.cos(a) * speed;
 					sp.vy = Math.sin(a) * speed;
-					if (i > 1)
-						sp.timer = 10 + Math.random() * 20;
 				}
 
 			case MISSILE:
