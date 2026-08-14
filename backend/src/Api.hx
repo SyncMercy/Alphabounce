@@ -536,36 +536,6 @@ class Api implements IJSAsync {
 		res.redirect("/");
 	}
 
-	@:jsasync static function registerPlayer(req:ExpressRequest, res:ExpressResponse, next:?Dynamic->Void) {
-		var body = req.body;
-		if (body.nick == null) {
-			res.redirect("/");
-			return;
-		}
-
-		var uid = ("0x" + Md5.encode(body.nick).substr(0, 8)).parseInt();
-		if (uid > MAX_PLAYER_UID) { // Prevent overflow on mt.persistcodec
-			uid = ("0x" + Md5.encode(body.nick).substr(0, 7)).parseInt();
-		}
-
-		var pi = getUserInfos(uid).jsawait();
-		if (pi == null) {
-			pi = new PlayerInfo();
-			pi.setToDefault();
-			pi.pid = uid.string();
-			pi.nick = body.nick;
-			writeUserInfos(pi).jsawait();
-		} else if (pi.nick == null) {
-			pi.nick = body.nick;
-			writeUserInfos(pi).jsawait();
-		}
-
-		var cookie_age = 3600 * 24 * 365 * 5; // 5 years
-		res.set({'set-cookie': 'abuid=$uid; Max-Age=$cookie_age'});
-		res.set({'content-type': 'text/html'});
-		res.redirect("/");
-	}
-
 	static public function traceWithDatetime(data:Dynamic, ?pos:PosInfos) {
 		Node.console.log('[${DateTools.format(Date.now(), "%F %T")}]', '${pos.fileName}:${pos.lineNumber}:', data);
 	}
@@ -595,7 +565,6 @@ class Api implements IJSAsync {
 		app.get("/logout", logout);
 		app.get("/help", help);
 		app.get("/user", loadPlayer, userPage);
-		app.post("/register", registerPlayer);
 		app.use("/play/", loadPlayer);
 
 		if (Node.process.env.exists('LOCAL'))

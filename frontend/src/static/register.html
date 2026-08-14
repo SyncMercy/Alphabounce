@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
@@ -17,26 +17,30 @@
                 <div id="center">
                     <div class="alphabounce">
                         <div id="content">
-                            <div id="section">
-                                <h3>Connexion/Inscription</h3>
-                                <h4>Via Eternal-Twin</h4>
-                                <a
-                                    class="et-login"
-                                    href="{{ET_URL}}/oauth/authorize?access_type=offline&response_type=code&redirect_uri={{OAUTH_CALLBACK}}&client_id={{CLIENT_ID}}&scope=base&state=authenticate"
-                                    ><img src="img/et.png" /> Connexion via Eternal-Twin</a
-                                ><br /><br />
-                                <h4>Ancienne méthode</h4>
-                                <form method="POST" action="/register">
-                                    <input type="text" name="nick" placeholder="Pseudo" />
-                                    <input type="submit" value="Choisir" />
-                                </form>
+                            <div id="section" class="register">
+                                <h3>Connexion / Inscription</h3>
+                                <div class="content">
+                                    <p>
+                                        Alphabounce est un jeu gratuit qui sauvegarde votre progression. Une connexion via un compte Eternal-Twin
+                                        est obligatoire pour pouvoir jouer.
+                                    </p>
+                                    <a
+                                        class="et-login"
+                                        href="{{ET_URL}}/oauth/authorize?access_type=offline&response_type=code&redirect_uri={{OAUTH_CALLBACK}}&client_id={{CLIENT_ID}}&scope=base&state=authenticate"
+                                        ><img src="img/et.png" /> Connexion via Eternal-Twin</a
+                                    >
+                                    <p class="en">
+                                        The alphabounce game saves your progress. You need to login using an Eternal-Twin account in order to
+                                        play. The game is only available in french for now.
+                                    </p>
+                                </div>
                             </div>
                         </div>
                     </div>
-                    <div onclick="document.location = '/';" id="banner"></div>
+                    <div onclick="document.location = '/'" id="banner"></div>
                 </div>
             </div>
-            <div class="footer" style="padding: 20px">
+            <div class="footer">
                 Tous droits reservés -
                 <a href="https://github.com/motion-twin/WebGamesArchives">Motion Twin</a>
             </div>
