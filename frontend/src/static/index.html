@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
@@ -21,7 +21,11 @@
                             <a
                                 href="#"
                                 class="button"
-                                onclick="document.getElementById('pop').style.display='none'; Manager._main.continueTasks(); return false;"
+                                onclick="
+                                    document.getElementById('pop').style.display = 'none';
+                                    Manager._main.continueTasks();
+                                    return false;
+                                "
                                 title="Cliquez pour fermer"
                                 >Valider</a
                             >
@@ -35,31 +39,25 @@
                         <div id="content">
                             <div id="menu">
                                 <ul>
-                                    <li class="active"><a href="/">Missions</a></li>
-                                    <li><a href="/user">My page</a></li>
+                                    <li class="active missions-link"><a>Missions</a></li>
+                                    <li><a href="/user">Ma page</a></li>
+                                    <li class="leaderboard"><a>Classement</a></li>
                                 </ul>
                             </div>
-                            <div id="section">
-                                <div id="currentMissionsTab">
-                                    <div id="currentMissions">
-                                        {{missions}}
-                                    </div>
-                                    <a onClick="Alphabounce.showTab('missionsHistoryTab')" class="button">Historique</a>
-                                </div>
-                                <div id="missionsHistoryTab" style="display: none;">
-                                    <div id="finishedMissions">
-                                        {{finishedMissions}}
-                                    </div>
-                                    <a onClick="Alphabounce.showTab('currentMissionsTab')" class="button">Missions en cours</a>
-                                </div>
-                            </div>
+                            <div id="section"><h2>Chargement...</h2></div>
                         </div>
                     </div>
-                    <div onclick="document.location = '/';" id="banner"></div>
+                    <div onclick="document.location = '/'" id="banner"></div>
                     <div id="statusBar">
                         <div
                             class="fuel"
-                            onmouseover="mt.js.Tip.show(this,'2403 capsules d\'&lt;strong&gt;hydrogène&lt;/strong&gt; (parties)&lt;em&gt;&lt;img src=\'/img/icons/small_fuel_free.gif\' alt=\'\'/&gt;x3 (quotidiennes) &lt;img src=\'/img/icons/small_fuel.gif\' alt=\'\'/&gt;x2400 (permanentes)&lt;/em&gt;',null)"
+                            onmouseover="
+                                mt.js.Tip.show(
+                                    this,
+                                    '2403 capsules d\'&lt;strong&gt;hydrogène&lt;/strong&gt; (parties)&lt;em&gt;&lt;img src=\'/img/icons/small_fuel_free.gif\' alt=\'\'/&gt;x3 (quotidiennes) &lt;img src=\'/img/icons/small_fuel.gif\' alt=\'\'/&gt;x2400 (permanentes)&lt;/em&gt;',
+                                    null,
+                                )
+                            "
                             onmouseout="mt.js.Tip.hide()"
                         >
                             <div class="bg">
@@ -109,13 +107,19 @@
                         </div>
                         <div
                             class="money"
-                            onmouseover="mt.js.Tip.show(this,'&lt;strong&gt;Minerai&lt;/strong&gt; récolté&lt;em&gt;Utilisez-le chez les marchands&lt;/em&gt;',null)"
+                            onmouseover="
+                                mt.js.Tip.show(
+                                    this,
+                                    '&lt;strong&gt;Minerai&lt;/strong&gt; récolté&lt;em&gt;Utilisez-le chez les marchands&lt;/em&gt;',
+                                    null,
+                                )
+                            "
                             onmouseout="mt.js.Tip.hide()"
                         >
                             <span id="mineral">{{minerals}}</span>
                         </div>
                     </div>
-                    <div onclick="document.getElementById('iframe').src='/help'" id="help">
+                    <div onclick="document.getElementById('iframe').src = '/help'" id="help">
                         <div class="use">Utiliser une option en jeu</div>
                         <div class="missile">Missile</div>
                         <div class="pause">Pause<em>(+ Options)</em></div>

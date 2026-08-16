@@ -1,11 +1,22 @@
+import haxe.Unserializer;
+import haxe.ds.StringMap;
+#if SERVER
+import jsasync.Nothing;
+import js.lib.Promise;
+import jsasync.IJSAsync;
+
+using jsasync.JSAsyncTools;
+#end
+
 import js.Browser;
 import haxe.Json;
 import MissionInfo;
 import Protocol;
 import mt.OldRandom;
 
-class PlayerInfo {
-	//> Original data from PlayerInfo.hx
+class PlayerInfo #if SERVER implements IJSAsync #end {
+	// > Original data from PlayerInfo.hx
+	static public inline var LATEST_VERSION = 2;
 	static public var FL_RESET = true;
 
 	public var flAdmin:Bool;
@@ -23,11 +34,12 @@ class PlayerInfo {
 	public var chs:Int; // solid hydrogen capsule
 	public var minerai:Int;
 	public var missions:Array<{status:Int, timestamp:Float}>; // Modified by ET, we store the timestamp when we obtained the mission.
-	//public var square:Array<Int>; // Removed for non obvious reason
+	// public var square:Array<Int>; // Removed for non obvious reason
 	public var missile:Int;
 	public var missileMax:Int;
 
 	var life:Int;
+
 	public var engine:Int;
 	public var radar:Int;
 	public var drone:Int;
@@ -44,15 +56,16 @@ class PlayerInfo {
 
 	public static var DEFAULT_X = 0;
 	public static var DEFAULT_Y = 0;
-	//< Original data from PlayerInfo.hx
 
-	//> Data added by Eternaltwin dev team
- 	// Version of the PlayerInfo.hx (i guess it is used for retrocompatibility)
+	// < Original data from PlayerInfo.hx
+	// > Data added by Eternaltwin dev team
+	// Version of the PlayerInfo.hx (used for retrocompatibility/migration)
 	public var version:Int;
 
 	public var nick:String;
 
 	public var plays:Int; // Number of exploration started (even if not completed)
+	public var explo:Int; // Number of exploration completed
 
 	public var faction:Int; // 0 => fugitive; 1 => ESCorp; 2 => FURI
 	// (TODO In fact the rank is calculated from this count)
@@ -66,9 +79,10 @@ class PlayerInfo {
 		size:Int,
 		timestamp:Float
 	}>; // clean-up/liberation mission
-	
+
 	public var tasks:Array<_LogData>;
-	//< Data added by Eternaltwin dev team
+
+	// < Data added by Eternaltwin dev team
 
 	public function new() {}
 
@@ -106,6 +120,7 @@ class PlayerInfo {
 			_shopItems: shopItems,
 			_fog: fog,
 			_comp: comp,
+			_explo: explo,
 			_travel: travel,
 			_tasks: tasks,
 		};
@@ -115,7 +130,7 @@ class PlayerInfo {
 
 	public function parseInfo(str) {
 		var pc = new mt.PersistCodec();
-		pc.crc = true;
+		pc.crc = false;
 		var info:_PlayerData = pc.decode(str);
 
 		flAdmin = info._flAdmin;
@@ -153,6 +168,7 @@ class PlayerInfo {
 		shopItems = info._shopItems;
 		fog = info._fog;
 		comp = info._comp;
+		explo = info._explo;
 
 		if (fog.length == 0 && items[0] == MissionInfo.COLLECTED_INV) {
 			var size = 20 * 20;
@@ -181,7 +197,7 @@ class PlayerInfo {
 
 		flAdmin = false;
 		flEditor = false;
-		version = 1;
+		version = LATEST_VERSION;
 
 		nick = null;
 		pid = Std.string(Std.random(200));
@@ -216,9 +232,26 @@ class PlayerInfo {
 		travel = [];
 		houseDone = [];
 		tasks = [];
+		explo = 0;
 
 		checkMission();
 	}
+
+	#if SERVER
+	@:jsasync public function migrate():Promise<Nothing> {
+		if (version < 2) { // Explo field created
+
+			var key = 'alphabounce:level:user:$pid';
+			var levelInfosR:String = RedisClient.get(key).jsawait();
+
+			var result = if (levelInfosR == null) new StringMap() else Unserializer.run(levelInfosR);
+			explo = [for (i in result) i].filter(n -> n > 0).length; // Count how many levels already winned
+			trace(' -> Set explo to ${explo}');
+		}
+
+		version = LATEST_VERSION;
+	}
+	#end
 
 	// TOOLS
 	public function getLife() {
@@ -285,153 +318,6 @@ class PlayerInfo {
 			i--;
 		}
 		return foundRank;
-	}
-
-	public function loadCache() {
-		var so = JSSharedObject.getLocal("info");
-		if (so.data.x == null || FL_RESET || so.data.missions.length == 0) {
-			saveCache();
-			return;
-		}
-
-		flAdmin = true;
-		flEditor = false;
-		version = so.data.version;
-
-		nick = so.data.nick;
-		pid = so.data.pid;
-		x = so.data.x;
-		y = so.data.y;
-		ox = x;
-		oy = y;
-
-		chl = so.data.chl;
-		chs = so.data.chs;
-		minerai = so.data.minerai;
-		missions = so.data.missions;
-		missionLog = so.data.missionLog;
-
-		missile = so.data.missile;
-		missileMax = so.data.missileMax;
-
-		engine = so.data.engine;
-		radar = so.data.radar;
-		life = so.data.life;
-		drone = so.data.drone;
-		levelMission = so.data.levelMission;
-		rank = so.data.rank;
-		faction = so.data.faction;
-
-		items = so.data.items;
-		shopItems = so.data.shopItems;
-		comp = so.data.comp;
-
-		travel = so.data.travel;
-		houseDone = so.data.houseDone;
-		tasks = [];
-
-		// shopItems[ShopInfo.SUNGLASSES] = null ;
-		// items[MissionInfo.MODE_DIF] = 2 ;
-
-		items[MissionInfo.MINES] = null;
-
-		/*
-			if(flAdmin){
-				for( i in 0...130) items[i] = 2;
-				for( i in 0...50) shopItems[i] = 1;
-				missile = 50;
-				missileMax = 50;
-
-
-			}
-			// */
-		/*
-			items[MissionInfo.MINES] = 	2;
-			shopItems[ShopInfo.MINE_0] = 	0;
-			shopItems[ShopInfo.MINE_1] = 	0;
-			shopItems[ShopInfo.MINE_2] = 	0;
-			/ */
-		/*
-			var so = JSSharedObject.getLocal("pendingLevels");
-			var px = x+Api.CACHE_GRID_MARGIN;
-			var py = y+Api.CACHE_GRID_MARGIN;
-			pendingLevels = so.data.grid.get('${px},${py}').length;
-			if( pendingLevels == 0 ){
-				var so2 = JSSharedObject.getLocal("baseNiveaux");
-				if( so2.data.grid.get('${px},${py}')!=null ){
-					pendingLevels = -1;
-				}
-			}
-		 */
-		/* HACK
-			shopItems[ShopInfo.SUNGLASSES] = 	1;
-			shopItems[ShopInfo.PODS] = 		1;
-
-			shopItems[ShopInfo.LANDER_REACTOR_0] =	0;
-
-			shopItems[ShopInfo.PODS_EXTEND_0] =	0;
-			shopItems[ShopInfo.PODS_EXTEND_1] =	0;
-			shopItems[ShopInfo.PODS_EXTEND_2] =	0;
-
-
-			items[MissionInfo.LANDER_REACTOR] = 	2;
-
-
-			items[MissionInfo.EXTENSION] = 		2;
-			items[MissionInfo.COMBINAISON] = 	2;
-			items[MissionInfo.MISSILE_BLACK] = 	2;
-			// */
-	}
-
-	public function saveCache(?so:Dynamic) {
-		if (so == null)
-			so = JSSharedObject.getLocal("info");
-
-		// trace(saveCache)
-
-		// if(minerai<=0)minerai=1000;
-		// shopItems=[];*
-		// items[MissionInfo.MAP_SHOP] = MissionInfo.COLLECTED_INV;
-		// Cs.log("save--->"+items);
-
-		so.data.flAdmin = flAdmin;
-		so.data.flEditor = flEditor;
-		so.data.version = version;
-
-		so.data.nick = nick;
-		so.data.pid = pid;
-		so.data.x = x;
-		so.data.y = y;
-
-		so.data.chl = chl;
-		so.data.chs = chs;
-		so.data.minerai = minerai;
-
-		so.data.missions = missions;
-		so.data.missionLog = missionLog;
-		so.data.missile = missile;
-		so.data.missileMax = missileMax;
-
-		so.data.engine = engine;
-		so.data.radar = radar;
-		so.data.life = life;
-		so.data.drone = drone;
-		so.data.levelMission = levelMission;
-		so.data.rank = rank;
-		so.data.faction = faction;
-
-		so.data.items = items;
-		so.data.shopItems = shopItems;
-		so.data.comp = comp;
-
-		so.data.travel = travel;
-		so.data.houseDone = houseDone;
-
-		// trace( (so.data.x==null)+" || "+(FL_RESET)+" || "+(so.data.missions.length==0) );
-
-		so.flush();
-
-		// trace( (so.data.x==null)+" || "+(FL_RESET)+" || "+(so.data.missions.length==0) );
 	}
 
 	// EMULATION SERVEUR

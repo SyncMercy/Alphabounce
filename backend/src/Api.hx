@@ -1,3 +1,5 @@
+import Protocol.PlayerRanking;
+import haxe.ds.IntMap;
 import haxe.PosInfos;
 import RedisClient;
 import express.Express;
@@ -6,7 +8,6 @@ import js.Node;
 import haxe.io.Bytes;
 import haxe.crypto.Base64;
 import haxe.Json;
-import haxe.crypto.Md5;
 import haxe.ds.StringMap;
 import haxe.Serializer;
 import haxe.Unserializer;
@@ -72,12 +73,22 @@ class Api implements IJSAsync {
 	}
 
 	@:jsasync static function setVictory(pi:PlayerInfo, x:Int, y:Int, victory:Bool):Promise<Dynamic> {
+		var changed = false;
 		var levelInfos:StringMap<Int> = getLevelMap(pi.pid).jsawait();
 		var status = levelInfos.get('$x,$y');
 
 		var planet = ZoneInfo.getPlanet(x, y);
-		if (victory && planet != null && (status == null || status < 1) && planet != ZoneInfo.ASTEROBELT)
+		if (victory && planet != null && (status == null || status < 1) && planet != ZoneInfo.ASTEROBELT) {
 			pi.comp[planet]++;
+			changed = true;
+		}
+
+		if (victory && status == null) // First victory, increase exploration
+		{
+			pi.explo++;
+			RedisClient.hset("alphabounce:leaderboard", pi.pid, pi.explo).jsawait();
+			changed = true;
+		}
 
 		var dif = if (status > 0) {
 			pi.plays - status;
@@ -96,9 +107,9 @@ class Api implements IJSAsync {
 		}
 
 		var key = 'alphabounce:level:user:${pi.pid}';
-		return RedisClient.set(key, Serializer.run(levelInfos)).jsawait();
+		RedisClient.set(key, Serializer.run(levelInfos)).jsawait();
 
-		return null;
+		return changed;
 	}
 
 	@:jsasync static function getUserInfos(uid:Dynamic):Promise<PlayerInfo> {
@@ -110,10 +121,6 @@ class Api implements IJSAsync {
 		var pi = new PlayerInfo();
 		pi.pid = uid;
 		pi.parseInfo(playerInfosR);
-		if (uid == 2138045094) {
-			setPlayerPosition(pi, -36, -10);
-			pi.addItem(MissionInfo.LANDER_REACTOR);
-		}
 		return pi;
 	}
 
@@ -168,82 +175,26 @@ class Api implements IJSAsync {
 				next();
 				return;
 			}
-		} else if (req.cookies.abuid != null) {
-			var uid = req.cookies.abuid.parseInt();
-			if (uid > MAX_PLAYER_UID) {
-				next();
-				return;
-			}
-
-			req.locals = {};
-			req.locals.uid = uid;
-			uid.string();
 		} else {
 			next();
 			return;
 		}
 
 		var pi = getUserInfos(uid).jsawait();
-		pi.pid = uid;
-		// save version check
-		if (pi.version == null) {
-			var levels:StringMap<Int> = getLevelMap(uid).jsawait();
-			var newLevels = new StringMap();
-			var plays = 0;
-
-			// change exploration data to add play counter, for mineral regeneration
-			// and estimate number of plays
-			for (key in levels.keys()) {
-				if (levels.get(key) == 1) {
-					newLevels.set(key, 1);
-					plays++;
-				} else if (levels.get(key) == 0)
-					newLevels.set(key, -1);
-			}
-			pi.plays = plays;
-
-			// add current faction
-			pi.faction = if (pi.gotItem(94)) 2 else if (pi.gotItem(86)) 0 else 1;
-			pi.rank = 0;
-
-			// change mission list format, to add timestamps
-			var missions:Array<{status:Int, timestamp:Float}> = [];
-			for (i in 0...MissionInfo.LIST.length) {
-				missions[i] = switch (untyped pi.missions[i]) {
-					case 0:
-						{status: 0, timestamp: Date.now().getTime()};
-					case 1:
-						{status: 1, timestamp: -1};
-					default:
-						{status: -1, timestamp: -1};
-				}
-			}
-			pi.missions = missions;
-			pi.missionLog = [];
-			pi.pid = uid;
-
-			// change planet exploration data to count explored zones
-			pi.comp = [];
-			for (i in 0...ZoneInfo.list.length) {
-				var count:Int = 0;
-
-				if (i != ZoneInfo.ASTEROBELT && i != ZoneInfo.KARBONIS && i != ZoneInfo.EARTH) {
-					for (zone in ZoneInfo.getSquares(i))
-						if (newLevels.get('${zone[0]},${zone[1]}') > 0)
-							count++;
-				}
-				pi.comp.push(count);
-			}
-
-			pi.items[MissionInfo.EXTENSION_2] = null;
-
-			pi.version = 1;
-
-			var key = 'alphabounce:level:user:$uid';
-			RedisClient.set(key, Serializer.run(newLevels)).jsawait();
-			writeUserInfos(pi).jsawait();
+		if (pi == null) { // Player info cannot be loaded, force logout
+			logout(req, res, next);
+			return;
 		}
 
+		if (pi.version < PlayerInfo.LATEST_VERSION) {
+			trace('Starting player version migration for user ${pi.pid}');
+			var old_version = pi.version;
+			pi.migrate().jsawait();
+			writeUserInfos(pi).jsawait();
+			trace('User ${pi.pid} migrated from version $old_version to version ${pi.version}');
+		}
+
+		pi.pid = uid;
 		req.locals.player = pi;
 		next();
 	}
@@ -320,14 +271,13 @@ class Api implements IJSAsync {
 				// send error response if failed? TODO
 				_Confirm();
 			case _EndGame(x, y, victory, mineral, missiles, itemId, shopItems):
-				if (uid == "2138045094") {
-					victory = true;
-				}
-
 				trace('End game $x $y: victory=$victory minerals=$mineral');
-				setVictory(player, x, y, victory).jsawait();
+				if (Node.process.env.exists('FORCE_VICTORY_LOCAL')) {
+					victory = true;
+					trace('DEBUG: force victory=true');
+				}
+				var changed = setVictory(player, x, y, victory).jsawait();
 				player.tasks = [];
-				var changed = false;
 				if (victory)
 					setPlayerPosition(player, x, y).jsawait();
 				if (mineral > 0) {
@@ -424,10 +374,7 @@ class Api implements IJSAsync {
 	}
 
 	@:jsasync static function logout(req:ExpressRequest, res:ExpressResponse, next:?Dynamic->Void) {
-		res.setHeader('set-cookie', [
-			'abuid=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/',
-			'abtoken=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'
-		]);
+		res.setHeader('set-cookie', ['abtoken=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/']);
 		res.redirect("/");
 	}
 
@@ -450,6 +397,57 @@ class Api implements IJSAsync {
 			.replace("{{playerId}}", Std.string(player.pid))
 			.replace("{{playerNick}}", Std.string(player.nick));
 		res.end(rendered);
+	}
+
+	@:jsasync static function leaderboardApi(req:ExpressRequest, res:ExpressResponse, next:?Dynamic->Void) {
+		var player = req.locals.player;
+		if (player == null) {
+			res.json({error: "Not logged in"});
+			return;
+		}
+
+		var cached = RedisClient.get("alphabounce:cache:leaderboard").jsawait();
+		if (cached != null) {
+			res.json(Unserializer.run(cached));
+			return;
+		}
+
+		// Create ranking
+		var rankingRaw:Dynamic<String> = RedisClient.hgetall("alphabounce:leaderboard").jsawait();
+		var map = new StringMap<Int>();
+		for (i in Reflect.fields(rankingRaw)) {
+			map.set(i, Std.parseInt(Reflect.field(rankingRaw, i)));
+		}
+
+		// Let's get nicknames
+		var ranking:Array<PlayerRanking> = [];
+		for (i in map.keys()) {
+			var player = getUserInfos(i).jsawait();
+			ranking.push({nick: player.nick, exploration: map.get(i)});
+		}
+
+		ranking = ranking.filter(n -> n.exploration >= 5);
+		ranking.sort((a, b) -> b.exploration - a.exploration);
+
+		RedisClient.setWithTimeout("alphabounce:cache:leaderboard", Serializer.run(ranking), 60 * 3).jsawait(); // 3 minutes cache
+
+		res.json(ranking);
+	}
+
+	@:jsasync static function adminForceMigrate(req:ExpressRequest, res:ExpressResponse, next:?Dynamic->Void) {
+		var users = RedisClient.keys("alphabounce:user:*").jsawait();
+		for (i in users) {
+			var uid = i.split(":").pop();
+			var user = getUserInfos(uid).jsawait();
+			if (user != null && user.version < PlayerInfo.LATEST_VERSION) {
+				user.migrate().jsawait();
+				RedisClient.hset("alphabounce:leaderboard", user.pid, user.explo).jsawait();
+				writeUserInfos(user).jsawait();
+				trace('Migrated ${user.pid}, new version is ${user.version}');
+			}
+		}
+
+		res.json({status: "Ok"});
 	}
 
 	@:jsasync static function fakeLoginET(req:ExpressRequest, res:ExpressResponse, next:?Dynamic->Void) {
@@ -553,7 +551,10 @@ class Api implements IJSAsync {
 		var indexTemplate:String = Fs.readFileSync(indexTemplatePath, {encoding: "utf-8"});
 
 		CLIENT_SECRET = Node.process.env.get("client_secret");
-		JWT_KEY = Crypto.randomBytes(32).toString('hex');
+		JWT_KEY = Node.process.env.get("JWT_KEY");
+		if (JWT_KEY == null) {
+			JWT_KEY = Crypto.randomBytes(32).toString('hex');
+		}
 
 		var port = 8001;
 		var app = new Express();
@@ -565,10 +566,9 @@ class Api implements IJSAsync {
 		app.get("/logout", logout);
 		app.get("/help", help);
 		app.get("/user", loadPlayer, userPage);
+		app.get("/api/leaderboard", loadPlayer, leaderboardApi);
+		app.get("/api/forceMigrateAll", adminForceMigrate);
 		app.use("/play/", loadPlayer);
-
-		if (Node.process.env.exists('LOCAL'))
-			app.get("/oauth/fake", fakeLoginET); // Debug only
 
 		app.get("/oauth/callback", loginPlayerET);
 		app.get("/", loadPlayer, (req:ExpressRequest, res:ExpressResponse, next:?Dynamic->Void) -> {
@@ -594,6 +594,7 @@ class Api implements IJSAsync {
 		});
 		app.use(Express.staticServe(Config.GLOBAL.frontendRoot));
 		if (Node.process.env.exists('LOCAL')) {
+			trace('[DEBUG] Using local config');
 			app.get("/oauth/fake", fakeLoginET); // Debug only
 			if (Config.GLOBAL.frontendStaticLocal != null)
 				app.use(Express.staticServe(Config.GLOBAL.frontendStaticLocal));

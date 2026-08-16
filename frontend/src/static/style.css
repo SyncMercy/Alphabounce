@@ -127,3 +127,55 @@ body #etwinFooter {
     padding-top: 0;
     padding-bottom: 0;
 }
+
+#menu li a {
+    cursor: pointer;
+}
+
+#section ol.ranking li {
+    display: flex;
+}
+
+#section.ranking {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#section.ranking h3 {
+    font-size: 10px;
+    font-style: italic;
+    color: #cccccc;
+    margin-bottom: 10px;
+}
+
+#section ol.ranking li * {
+    margin: 2px 5px;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#section ol.ranking li strong {
+    border: 2px solid rgb(107, 107, 107);
+    width: 20px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+#section ol.ranking li:first-child strong {
+    border-color: #ffd500;
+}
+
+#section ol.ranking li span.nick {
+    width: 100px;
+    overflow: hidden;
+}
+
+#section ol.ranking li span.explo {
+    color: white;
+    border: 1px dashed #60ccc8;
+    width: 40px;
+    text-align: center;
+}

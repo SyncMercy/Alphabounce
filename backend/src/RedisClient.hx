@@ -18,9 +18,9 @@ class RedisClient {
 	 *
 	 * If helthy, this function returns `Void`.
 	 * If an error is detected, it throws the error as an exception.
-     */
-	static public function check(): Void {
-	    connect();
+	 */
+	static public function check():Void {
+		connect();
 	}
 
 	static public function setWithTimeout(key:String, value:String, timeout_sec:Int):Promise<Bool> {
@@ -43,10 +43,32 @@ class RedisClient {
 		});
 	}
 
+	static public function hgetall(key:String):Promise<Dynamic<String>> {
+		return new Promise(function(resolve, reject) {
+			connect();
+			client.hgetall(key, function(err, keys) {
+				if (err != null) {
+					trace("Error listing keys: " + err);
+				}
+
+				resolve(keys);
+			});
+		});
+	}
+
 	static public function set(key:String, value:String):Promise<Bool> {
 		return new Promise(function(resolve, reject) {
 			connect();
 			client.set(key, value, function(err) {
+				resolve(err == null);
+			});
+		});
+	}
+
+	static public function hset(key:String, hkey:String, value:Dynamic):Promise<Bool> {
+		return new Promise(function(resolve, reject) {
+			connect();
+			client.hset(key, hkey, value, function(err) {
 				resolve(err == null);
 			});
 		});

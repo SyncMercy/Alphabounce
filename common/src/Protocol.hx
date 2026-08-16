@@ -76,6 +76,7 @@ typedef _PlayerData = {
 	public var _travel:Array<_Travel>;
 	public var _pendingLevels:Int; // nombres de niveaux en attente ( -1 si niveau deja validé );
 	public var _tasks:Array<_LogData>;
+	public var _explo:Int;
 }
 
 typedef _LogData = {
@@ -83,4 +84,9 @@ typedef _LogData = {
 	public var _status:Int;
 	public var _timestamp:Float;
 	@:optional public var _data:haxe.ds.StringMap<String>;
+}
+
+typedef PlayerRanking = {
+	var nick:String;
+	var exploration:Int;
 }

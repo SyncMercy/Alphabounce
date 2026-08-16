@@ -5,5 +5,6 @@
 --class-path ../common/src/
 --class-path ./src/
 --main Api
+-D SERVER=1
 --debug
 --js ./build/backend.js
