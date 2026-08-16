@@ -21,9 +21,6 @@ class Web {
 
 		checkTasks();
 		bindMenu();
-
-		// Debug
-		initRanking();
 	}
 
 	@:jsasync static private function loadSection(section:String, li:LIElement) {
