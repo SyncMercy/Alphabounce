@@ -119,8 +119,14 @@ class Api implements IJSAsync {
 			return null;
 
 		var pi = new PlayerInfo();
-		pi.pid = uid;
 		pi.parseInfo(playerInfosR);
+
+		// Re-assert pid just in case the one in the serialized data differs from
+		// the real key (e.g. after a raw Redis COPY), which would cause a write
+		// to the wrong key.
+		// Note: this will update the pid in the serialized data on the next write!
+		pi.pid = uid;
+
 		return pi;
 	}
 
