@@ -13,11 +13,7 @@ using Lambda;
 
 class Web {
 	static public function initCurrentPage() {
-		if (location.pathname.contains("user")) {
-			initUserPage();
-		} else {
-			initMissionsPage();
-		}
+		initMissionsPage();
 
 		checkTasks();
 		bindMenu();
@@ -40,6 +36,8 @@ class Web {
 			initMissionsPage();
 		} else if (section == "leaderboard") {
 			initRanking();
+		} else if (section == "user") {
+			initUserSection();
 		}
 	}
 
@@ -79,6 +77,7 @@ class Web {
 		var menu = document.querySelector("#menu");
 		menu.querySelector("li.leaderboard").addEventListener('click', loadSection.bind("leaderboard", cast menu.querySelector("li.leaderboard")));
 		menu.querySelector("li.missions-link").addEventListener('click', loadSection.bind("missions", cast menu.querySelector("li.missions-link")));
+		menu.querySelector("li.user-link").addEventListener('click', loadSection.bind("user", cast menu.querySelector("li.user-link")));
 	}
 
 	static private function initMissionsPage() {
@@ -94,6 +93,32 @@ class Web {
 		</div>';
 
 		createMissionList();
+	}
+
+	static private function initUserSection() {
+		var content = document.getElementById("section");
+		content.classList.add("user");
+		content.innerHTML = '
+		<div class="card">
+			<div class="name" id="userRank"
+			onmouseover="mt.js.Tip.show(this, this.getAttribute(\'tooltipContent\'), null)"
+			onmouseout="mt.js.Tip.hide()">
+				<img id="userRankImg" src="img/icons/rank_0.gif">
+				<a id="userName">${Cs.pi.nick.htmlEscape()}</a>
+			</div>
+			<div class="coord">
+				<em>Position :</em>
+				<span id="userCoords" class="coord"></span>
+			</div>
+			<div class="score">
+				<em>Exploration :</em>
+				<span id="userPlays"></span>
+			</div>
+		</div>
+		<img src="img/design/inventaire_vide.png" style="width: 462px; filter:grayscale(100%)">
+		<p>PlayerInventory.swf is not yet implemented</p>';
+
+		initUserPage();
 	}
 
 	static private function initUserPage() {
