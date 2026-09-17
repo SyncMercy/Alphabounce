@@ -1,0 +1,6 @@
+# Local development overrides
+
+services:
+  alphabounce:
+    environment:
+      LOCAL: "1"
