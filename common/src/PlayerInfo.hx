@@ -16,7 +16,7 @@ import mt.OldRandom;
 
 class PlayerInfo #if SERVER implements IJSAsync #end {
 	// > Original data from PlayerInfo.hx
-	static public inline var LATEST_VERSION = 2;
+	static public inline var LATEST_VERSION = 3;
 	static public var FL_RESET = true;
 
 	public var flAdmin:Bool;
@@ -82,6 +82,8 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 
 	public var tasks:Array<_LogData>;
 
+	public var createdAt:Float;
+
 	// < Data added by Eternaltwin dev team
 
 	public function new() {}
@@ -123,6 +125,7 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 			_explo: explo,
 			_travel: travel,
 			_tasks: tasks,
+			_createdAt: createdAt,
 		};
 
 		return pc.encode(outObj);
@@ -186,6 +189,7 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 
 		travel = info._travel;
 		tasks = info._tasks;
+		createdAt = info._createdAt;
 	}
 
 	public function setToDefault() {
@@ -233,6 +237,7 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 		houseDone = [];
 		tasks = [];
 		explo = 0;
+		createdAt = Date.now().getTime();
 
 		checkMission();
 	}
@@ -247,6 +252,11 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 			var result = if (levelInfosR == null) new StringMap() else Unserializer.run(levelInfosR);
 			explo = [for (i in result) i].filter(n -> n > 0).length; // Count how many levels already winned
 			trace(' -> Set explo to ${explo}');
+		}
+
+		if (version < 3) { // createdAt field created
+			// Real creation date is unknown for pre-existing accounts, best effort: use migration time.
+			createdAt = Date.now().getTime();
 		}
 
 		version = LATEST_VERSION;

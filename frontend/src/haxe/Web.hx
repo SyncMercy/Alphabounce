@@ -110,6 +110,10 @@ class Web {
 				<em>Position :</em>
 				<span id="userCoords" class="coord"></span>
 			</div>
+			<div class="date">
+				<em>Détenu depuis :</em>
+				<span id="userDays"></span>
+			</div>
 			<div class="score">
 				<em>Exploration :</em>
 				<span id="userPlays"></span>
@@ -133,6 +137,10 @@ class Web {
 
 		var coordinates = document.getElementById("userCoords");
 		coordinates.innerHTML = "[" + playerInfo.x + "][" + playerInfo.y + "]";
+
+		var days = document.getElementById("userDays");
+		var daysOwned = Math.floor((Date.now().getTime() - playerInfo.createdAt) / (1000 * 60 * 60 * 24));
+		days.innerHTML = Std.string(daysOwned) + (daysOwned > 1 ? " jours" : " jour");
 
 		var plays = document.getElementById("userPlays");
 		plays.innerHTML = Std.string(playerInfo.plays);

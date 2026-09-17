@@ -77,6 +77,7 @@ typedef _PlayerData = {
 	public var _pendingLevels:Int; // nombres de niveaux en attente ( -1 si niveau deja validé );
 	public var _tasks:Array<_LogData>;
 	public var _explo:Int;
+	public var _createdAt:Float;
 }
 
 typedef _LogData = {
