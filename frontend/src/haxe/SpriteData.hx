@@ -238,5 +238,10 @@ class SpriteData {
 		"mcNutBlock" => [28, 14],
 		"mcPusher" => [28, 14],
 		"mcGenerator" => [26, 26],
+
+		// "My page" inventory sprites
+		"invMcBg" => [460, 340],
+		"invCadres" => [456, 221],
+		"invMcShade" => [286, 140],
 	];
 }

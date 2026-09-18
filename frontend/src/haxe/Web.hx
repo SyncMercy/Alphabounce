@@ -119,10 +119,10 @@ class Web {
 				<span id="userPlays"></span>
 			</div>
 		</div>
-		<img src="img/design/inventaire_vide.png" style="width: 462px; filter:grayscale(100%)">
-		<p>PlayerInventory.swf is not yet implemented</p>';
+		<canvas id="inventory" width="460" height="320" style="width: 460px; height: 320px; display: block; margin-top: 4px;"></canvas>';
 
 		initUserPage();
+		Inventory.init();
 	}
 
 	static private function initUserPage() {
