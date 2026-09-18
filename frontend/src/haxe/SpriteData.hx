@@ -243,5 +243,8 @@ class SpriteData {
 		"invMcBg" => [460, 340],
 		"invCadres" => [456, 221],
 		"invMcShade" => [286, 140],
+		"invMcPadSide" => [12, 12],
+		"invMcPadMid" => [100, 12],
+		"invMcMiniPad" => [22, 7],
 	];
 }
