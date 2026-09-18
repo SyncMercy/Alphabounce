@@ -474,6 +474,28 @@ class Api implements IJSAsync {
 		res.end('Username = $username, user_id = $user_id');
 	}
 
+	@:jsasync static function debugSetItems(req:ExpressRequest, res:ExpressResponse, next:?Dynamic->Void) {
+		var uid = req.query.uid;
+		var ids:String = req.query.ids;
+
+		var pi = getUserInfos(uid).jsawait();
+		if (pi == null) {
+			res.json({status: "Error", message: "Unknown user"});
+			return;
+		}
+
+		if (ids != null && ids.length > 0) {
+			for (idStr in ids.split(",")) {
+				var id = Std.parseInt(idStr);
+				if (id != null)
+					pi.items[id] = MissionInfo.COLLECTED;
+			}
+		}
+
+		writeUserInfos(pi).jsawait();
+		res.json({status: "Ok", items: pi.items});
+	}
+
 	@:jsasync static function hxFetch(url, options:Dynamic):Promise<FetchResponse> {
 		return untyped fetch(url, options);
 	}
@@ -596,6 +618,7 @@ class Api implements IJSAsync {
 		if (Node.process.env.exists('LOCAL')) {
 			trace('[DEBUG] Using local config');
 			app.get("/oauth/fake", fakeLoginET); // Debug only
+			app.get("/debug/setItems", debugSetItems); // Debug only
 			if (Config.GLOBAL.frontendStaticLocal != null)
 				app.use(Express.staticServe(Config.GLOBAL.frontendStaticLocal));
 		}
