@@ -5,6 +5,7 @@ import display.ASprite;
 class Inventory {
 	static public var app:Application;
 	static var root:ASprite;
+	static var viewEl:Dynamic;
 
 	static public function init() {
 		if (app != null) {
@@ -12,7 +13,8 @@ class Inventory {
 			app = null;
 		}
 
-		var view = cast js.Browser.document.getElementById("inventory");
+		viewEl = js.Browser.document.getElementById("inventory");
+		var view = cast viewEl;
 		app = new pixi.core.Application({width: 460, height: 320, view: view});
 
 		root = new ASprite();
@@ -49,10 +51,18 @@ class Inventory {
 		var miniPadPitch = 25.0;
 
 		var life = Cs.pi.getLife();
+		var lifeHint = life + (life == 1 ? Texts.texts.get("inv_extra_life") : Texts.texts.get("inv_extra_lifes"));
 		for (i in 0...4) {
 			var frame = i < life ? "1" : "slot";
-			attach("mcMiniPad", frame, "invMcMiniPad", 'miniPad$i', 6 + i, miniPadStartX + i * miniPadPitch, miniPadY);
+			var mc = attach("mcMiniPad", frame, "invMcMiniPad", 'miniPad$i', 6 + i, miniPadStartX + i * miniPadPitch, miniPadY);
+			if (i < life)
+				setHint(mc, lifeHint);
 		}
+	}
+
+	static function setHint(sprite:ASprite, html:String) {
+		sprite.onRollOver = () -> mt.js.Tip.show(viewEl, html, null);
+		sprite.onRollOut = () -> mt.js.Tip.hide();
 	}
 
 	static function attach(folder:String, frame:String, sizeKey:String, instanceName:String, depth:Int, x:Float = 0, y:Float = 0):ASprite {

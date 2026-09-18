@@ -321,5 +321,9 @@ class Texts {
 		"La réalisation du projet Beridim-7VX réclame beaucoup plus de ressources que prévu, L'ESCorp est sollicitée de toute part et doit accélérer sa production de minerai. Nous promettons donc au premier détenu ayant atteint les 200 unités de minerai une prime exceptionnelle de 24 capsules d'hydrogène solide.",
 		"mission_end_X" =>
 		"Félicitations,  Les 200 unités de minerai viennent d'être transférées vers le compte de l'ESCorp. Nous avons envoyé les 24 CHS vers votre enveloppe.",
+
+		// inventory tooltips
+		"inv_extra_life" => " vie supplémentaire",
+		"inv_extra_lifes" => " vies supplémentaires",
 	];
 }
