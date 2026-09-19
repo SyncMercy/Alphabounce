@@ -12,21 +12,32 @@ import Protocol;
 using Lambda;
 
 class Web {
+	static var currentSection:String = "missions";
+
 	static public function initCurrentPage() {
-		initMissionsPage();
+		showSection(currentSection);
 
 		checkTasks();
 		bindMenu();
 	}
 
-	@:jsasync static private function loadSection(section:String, li:LIElement) {
-		// Mark other links as inactive
+	static private function activateMenuTab(li:LIElement) {
 		var menu = document.querySelector("#menu");
 		var active = menu.querySelector("li.active");
 		if (active != null)
 			active.classList.remove("active");
 
-		li.classList.add("active");
+		if (li != null)
+			li.classList.add("active");
+	}
+
+	@:jsasync static private function loadSection(section:String, li:LIElement) {
+		activateMenuTab(li);
+		showSection(section);
+	}
+
+	static private function showSection(section:String) {
+		currentSection = section;
 
 		var content = document.getElementById("section");
 		content.className = "";
