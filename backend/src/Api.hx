@@ -480,6 +480,7 @@ class Api implements IJSAsync {
 		var shopIds:String = req.query.shopIds;
 		var missileMax:String = req.query.missileMax;
 		var missile:String = req.query.missile;
+		var engine:String = req.query.engine;
 
 		var pi = getUserInfos(uid).jsawait();
 		if (pi == null) {
@@ -507,9 +508,18 @@ class Api implements IJSAsync {
 			pi.missileMax = Std.parseInt(missileMax);
 		if (missile != null)
 			pi.missile = Std.parseInt(missile);
+		if (engine != null)
+			pi.engine = Std.parseInt(engine);
 
 		writeUserInfos(pi).jsawait();
-		res.json({status: "Ok", items: pi.items, shopItems: pi.shopItems, missileMax: pi.missileMax, missile: pi.missile});
+		res.json({
+			status: "Ok",
+			items: pi.items,
+			shopItems: pi.shopItems,
+			missileMax: pi.missileMax,
+			missile: pi.missile,
+			engine: pi.engine
+		});
 	}
 
 	@:jsasync static function hxFetch(url, options:Dynamic):Promise<FetchResponse> {

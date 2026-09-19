@@ -339,5 +339,7 @@ class Texts {
 		"inv_missile_opt_1_desc" => "L'enveloppe peut tirer des missiles plus rapidement.",
 		"inv_missile_opt_2_title" => "Moteur de synthèse perpétuel",
 		"inv_missile_opt_2_desc" => "L'enveloppe génère un missile a chaque nouveau secteur.",
+		"inv_generator_title" => "Générateur de l'enveloppe",
+		"inv_generator_desc" => "Permet de parcourir ::n:: cases par capsule d'hydrogène.",
 	];
 }

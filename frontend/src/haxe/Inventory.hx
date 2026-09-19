@@ -2,6 +2,7 @@ import pixi.core.Application;
 import pixi.core.textures.Texture;
 import display.ASprite;
 import navi.menu.Shop.PixiGlowFilter;
+import StringTools;
 
 class Inventory {
 	static public var app:Application;
@@ -26,6 +27,7 @@ class Inventory {
 		attach("mcShade", "1", "invMcShade", "shade", 5, 2.5);
 
 		initPad();
+		initGenerator();
 		initMissiles();
 	}
 
@@ -59,6 +61,25 @@ class Inventory {
 			var mc = attach("mcMiniPad", frame, "invMcMiniPad", 'miniPad$i', miniPadStartX + i * miniPadPitch, miniPadY);
 			if (i < life)
 				setHint(mc, lifeHint);
+		}
+	}
+
+	static function initGenerator() {
+		var genX = 113.0;
+		var genY = 3.0;
+
+		var textOffsetX = 3;
+		var textOffsetY = 18;
+
+		var unlocked = Cs.pi.engine > 1;
+		var mc = attach("mcGenerator", unlocked ? "1" : "slot", "invMcGenerator", "generator", genX, genY);
+
+		if (unlocked) {
+			var field = mc.initTextField("field", {x: textOffsetX, y: textOffsetY, size: 10, color: 0xf7f700, bold: true});
+			field.text = Std.string(Cs.pi.engine - 1);
+
+			var desc = StringTools.replace(Texts.texts.get("inv_generator_desc"), "::n::", Std.string(Cs.pi.engine));
+			setHintTip(mc, Texts.texts.get("inv_generator_title"), desc);
 		}
 	}
 

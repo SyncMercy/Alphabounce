@@ -249,5 +249,6 @@ class SpriteData {
 		"invMcMisHead" => [40, 52],
 		"invMcMissileOpt" => [46, 40],
 		"invMcMissile" => [12, 15],
+		"invMcGenerator" => [31, 33],
 	];
 }
