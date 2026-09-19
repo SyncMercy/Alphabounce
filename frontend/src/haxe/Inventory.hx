@@ -28,6 +28,7 @@ class Inventory {
 		attach("mcShade", "1", "invMcShade", "shade", 5, 2.5);
 
 		initPad();
+		initBalls();
 		initGenerator();
 		initMissiles();
 		initPlanets();
@@ -63,6 +64,49 @@ class Inventory {
 			var mc = attach("mcMiniPad", frame, "invMcMiniPad", 'miniPad$i', miniPadStartX + i * miniPadPitch, miniPadY);
 			if (i < life)
 				setHint(mc, lifeHint);
+		}
+	}
+
+	static var BALL_GLOW_COLORS = [0xffcc00, 0x68f906, 0x9933ff, 0x33ffff];
+	static var BALL_GLOW_STRENGTHS = [1.3, 3.0, 5.0, 4.0];
+	static var BALL_GLOW_DISTANCES = [8.0, 8.0, 8.0, 10.0];
+
+	static function initBalls() {
+		var max = 0;
+		if (Cs.pi.gotItem(MissionInfo.BALL_DRILL))
+			max = 1;
+		if (Cs.pi.gotItem(MissionInfo.BALL_SOLDAT))
+			max = 2;
+		if (Cs.pi.gotItem(MissionInfo.BALL_POWER))
+			max = 3;
+		if (Cs.pi.gotItem(MissionInfo.BALL_BLACK))
+			max = 4;
+
+		var startX = 6.0;
+		var startY = 46.0;
+		var line = 2;
+		var pitch = 15.0;
+
+		for (i in 0...4) {
+			var x = startX + pitch * (i % line);
+			var y = startY + pitch * Std.int(i / line);
+			var owned = i < max;
+			var frame = owned ? (i == 3 ? "core_dark" : "core") : "slot";
+
+			var mc = attach("mcBall", frame, "invMcBall", 'ball$i', x, y);
+			mc.scale.set(0.85);
+			if (owned) {
+				mc.filters = [
+					new PixiGlowFilter({
+						distance: BALL_GLOW_DISTANCES[i],
+						outerStrength: BALL_GLOW_STRENGTHS[i],
+						innerStrength: 0,
+						color: BALL_GLOW_COLORS[i],
+						quality: 0.5
+					})
+				];
+				setHintTip(mc, Texts.texts.get('inv_ball_${i}_title'), Texts.texts.get('inv_ball_${i}_desc'));
+			}
 		}
 	}
 

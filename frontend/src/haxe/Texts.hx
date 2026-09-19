@@ -341,6 +341,14 @@ class Texts {
 		"inv_missile_opt_2_desc" => "L'enveloppe génère un missile a chaque nouveau secteur.",
 		"inv_generator_title" => "Générateur de l'enveloppe",
 		"inv_generator_desc" => "Permet de parcourir ::n:: cases par capsule d'hydrogène.",
+		"inv_ball_0_title" => "Balle de forage RCD-20",
+		"inv_ball_0_desc" => "Elle peut détruire les conglomérats ferreux.",
+		"inv_ball_1_title" => "Balle OX-Soldat",
+		"inv_ball_1_desc" => "Elle peut détruire les molécules parasites.",
+		"inv_ball_2_title" => "Balle OX-Delta",
+		"inv_ball_2_desc" => "Sa puissance de forage est multipliée par deux.",
+		"inv_ball_3_title" => "Balle secrète :<br>Asphalt-project",
+		"inv_ball_3_desc" => "Balle aux effets inconnus.",
 
 		// planets tooltips
 		"inv_exploring" => "Planète en cours d'exploration.",

@@ -251,5 +251,6 @@ class SpriteData {
 		"invMcMissile" => [12, 15],
 		"invMcGenerator" => [31, 33],
 		"invMcZone" => [115, 115],
+		"invMcBall" => [12, 12],
 	];
 }
