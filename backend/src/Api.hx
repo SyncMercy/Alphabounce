@@ -481,6 +481,7 @@ class Api implements IJSAsync {
 		var missileMax:String = req.query.missileMax;
 		var missile:String = req.query.missile;
 		var engine:String = req.query.engine;
+		var radar:String = req.query.radar;
 		var comp:String = req.query.comp;
 
 		var pi = getUserInfos(uid).jsawait();
@@ -511,6 +512,8 @@ class Api implements IJSAsync {
 			pi.missile = Std.parseInt(missile);
 		if (engine != null)
 			pi.engine = Std.parseInt(engine);
+		if (radar != null)
+			pi.radar = Std.parseInt(radar);
 
 		if (comp != null && comp.length > 0) {
 			for (pair in comp.split(",")) {
@@ -530,6 +533,7 @@ class Api implements IJSAsync {
 			missileMax: pi.missileMax,
 			missile: pi.missile,
 			engine: pi.engine,
+			radar: pi.radar,
 			comp: pi.comp
 		});
 	}

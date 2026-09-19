@@ -30,6 +30,7 @@ class Inventory {
 		initPad();
 		initBalls();
 		initGenerator();
+		initRadar();
 		initMissiles();
 		initPlanets();
 	}
@@ -126,6 +127,28 @@ class Inventory {
 
 			var desc = StringTools.replace(Texts.texts.get("inv_generator_desc"), "::n::", Std.string(Cs.pi.engine));
 			setHintTip(mc, Texts.texts.get("inv_generator_title"), desc);
+		}
+	}
+
+	static function initRadar() {
+		var radarX = 43.0;
+		var radarY = 42.0;
+
+		var textOffsetX = 3.5;
+		var textOffsetY = 18;
+
+		var unlocked = Cs.pi.radar > 1;
+		var mc = attach("mcGenerator", unlocked ? "radar" : "radar_slot", "invMcRadar", "radar", radarX, radarY);
+
+		if (unlocked) {
+			mc.filters = [new PixiGlowFilter({distance: 2, outerStrength: 1.5, innerStrength: 0, color: 0x384561, quality: 0.5})];
+
+			var field = root.initTextField("radarField",
+				{x: Std.int(radarX + textOffsetX), y: Std.int(radarY + textOffsetY), size: 10, color: 0xf7f700, bold: true});
+			field.text = Std.string(Cs.pi.radar - 1);
+
+			var desc = StringTools.replace(Texts.texts.get("inv_radar_desc"), "::n::", Std.string(Cs.pi.radar));
+			setHintTip(mc, Texts.texts.get("inv_radar_title"), desc);
 		}
 	}
 

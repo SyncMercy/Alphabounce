@@ -349,6 +349,8 @@ class Texts {
 		"inv_ball_2_desc" => "Sa puissance de forage est multipliée par deux.",
 		"inv_ball_3_title" => "Balle secrète :<br>Asphalt-project",
 		"inv_ball_3_desc" => "Balle aux effets inconnus.",
+		"inv_radar_title" => "Radar",
+		"inv_radar_desc" => "Le signal radar vous permet d'atteindre des positions inconnues situés a ::n:: cases de votre zone explorée.",
 
 		// planets tooltips
 		"inv_exploring" => "Planète en cours d'exploration.",
