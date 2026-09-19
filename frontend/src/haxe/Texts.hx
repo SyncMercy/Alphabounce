@@ -325,5 +325,19 @@ class Texts {
 		// inventory tooltips
 		"inv_extra_life" => " vie supplémentaire",
 		"inv_extra_lifes" => " vies supplémentaires",
+		"inv_missile_head_0_title" => "Missile standard",
+		"inv_missile_head_0_desc" => "Laisser appuyer sur la barre espace pour envoyer un missile destructeur.",
+		"inv_missile_head_1_title" => "Missile AR-57",
+		"inv_missile_head_1_desc" => "Sa puissance explosive lui permet de détruire jusqu'à 9 briques en un seul tir.",
+		"inv_missile_head_2_title" => "Missile MAS-Z",
+		"inv_missile_head_2_desc" => "Peut détruire n'importe quel conglomérat.",
+		"inv_missile_head_3_title" => "Missile AR-SRX",
+		"inv_missile_head_3_desc" => "Dégât de zone considérablement amélioré. Ce missile peut détruire jusqu'à 25 conglomérats.",
+		"inv_missile_opt_0_title" => "Réacteurs latéraux",
+		"inv_missile_opt_0_desc" => "Votre enveloppe peut pivoter plus rapidement pour lancer des missiles.",
+		"inv_missile_opt_1_title" => "Refroidissement liquide",
+		"inv_missile_opt_1_desc" => "L'enveloppe peut tirer des missiles plus rapidement.",
+		"inv_missile_opt_2_title" => "Moteur de synthèse perpétuel",
+		"inv_missile_opt_2_desc" => "L'enveloppe génère un missile a chaque nouveau secteur.",
 	];
 }

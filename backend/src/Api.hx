@@ -477,6 +477,9 @@ class Api implements IJSAsync {
 	@:jsasync static function debugSetItems(req:ExpressRequest, res:ExpressResponse, next:?Dynamic->Void) {
 		var uid = req.query.uid;
 		var ids:String = req.query.ids;
+		var shopIds:String = req.query.shopIds;
+		var missileMax:String = req.query.missileMax;
+		var missile:String = req.query.missile;
 
 		var pi = getUserInfos(uid).jsawait();
 		if (pi == null) {
@@ -492,8 +495,21 @@ class Api implements IJSAsync {
 			}
 		}
 
+		if (shopIds != null && shopIds.length > 0) {
+			for (idStr in shopIds.split(",")) {
+				var id = Std.parseInt(idStr);
+				if (id != null)
+					pi.shopItems[id] = 1;
+			}
+		}
+
+		if (missileMax != null)
+			pi.missileMax = Std.parseInt(missileMax);
+		if (missile != null)
+			pi.missile = Std.parseInt(missile);
+
 		writeUserInfos(pi).jsawait();
-		res.json({status: "Ok", items: pi.items});
+		res.json({status: "Ok", items: pi.items, shopItems: pi.shopItems, missileMax: pi.missileMax, missile: pi.missile});
 	}
 
 	@:jsasync static function hxFetch(url, options:Dynamic):Promise<FetchResponse> {

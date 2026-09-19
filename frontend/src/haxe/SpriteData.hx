@@ -246,5 +246,8 @@ class SpriteData {
 		"invMcPadSide" => [12, 12],
 		"invMcPadMid" => [100, 12],
 		"invMcMiniPad" => [22, 7],
+		"invMcMisHead" => [40, 52],
+		"invMcMissileOpt" => [46, 40],
+		"invMcMissile" => [12, 15],
 	];
 }
