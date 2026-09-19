@@ -1,5 +1,6 @@
 import pixi.core.Application;
 import pixi.core.textures.Texture;
+import pixi.core.graphics.Graphics;
 import display.ASprite;
 import navi.menu.Shop.PixiGlowFilter;
 import StringTools;
@@ -17,7 +18,7 @@ class Inventory {
 
 		viewEl = js.Browser.document.getElementById("inventory");
 		var view = cast viewEl;
-		app = new pixi.core.Application({width: 460, height: 320, view: view, preserveDrawingBuffer: true});
+		app = new pixi.core.Application({width: 460, height: 320, view: view, preserveDrawingBuffer: true, antialias: true});
 
 		root = new ASprite();
 		app.stage.addChild(root);
@@ -29,6 +30,7 @@ class Inventory {
 		initPad();
 		initGenerator();
 		initMissiles();
+		initPlanets();
 	}
 
 	static function initPad() {
@@ -125,6 +127,71 @@ class Inventory {
 				mc.filters = [new PixiGlowFilter({distance: 2, outerStrength: 2, color: 0x000044, quality: 0.3})];
 				if (i >= Cs.pi.missile)
 					mc.alpha = 0.2;
+			}
+		}
+	}
+
+	static var PLANET_RADIUS = 19.0;
+	static var UNEXPLORED_COLOR = 0x1f2a4a;
+
+	static function initPlanets() {
+		var startX = 36.0;
+		var startY = 244.0;
+		var colPitch = 59.5;
+		var rowPitch = 27.5;
+
+		var xi = 0;
+		var y = startY;
+		var sens = -1;
+
+		for (i in 0...ZoneInfo.list.length) {
+			if (i == ZoneInfo.ASTEROBELT)
+				continue;
+
+			var cx = startX + sens * 14.5 + xi * colPitch;
+			var cy = y;
+			xi++;
+			if (i == 7 || i == 15) {
+				y += rowPitch;
+				sens *= -1;
+				xi = 0;
+			}
+
+			var squares = ZoneInfo.getSquares(i).length;
+			var explored = Cs.pi.comp[i] != null ? Cs.pi.comp[i] : 0;
+			var comp = squares > 0 ? Math.round(explored / squares * 100) : 0;
+
+			var zone = attach("mcZone", '$i', "invMcZone", 'zone$i', cx, cy);
+			zone.anchor.set(0.5, 0.5);
+			zone.scale.set(0.35);
+
+			// Unexplored portion of the planet
+			var startAngle = -Math.PI / 2 + (comp / 100) * Math.PI * 2;
+			var endAngle = -Math.PI / 2 + Math.PI * 2;
+
+			var fog = new Graphics();
+			fog.beginFill(UNEXPLORED_COLOR);
+			fog.moveTo(cx, cy);
+			fog.arc(cx, cy, PLANET_RADIUS, startAngle, endAngle);
+			fog.lineTo(cx, cy);
+			fog.endFill();
+			root.addChild(fog);
+
+			if (comp > 0 && comp < 100) {
+				var field = root.initTextField('planetField$i',
+					{x: Std.int(cx), y: Std.int(cy - 10), size: 15, color: 0xffffff, bold: true, align: "center", font: "Impact"});
+				field.style.stroke = 0x000000;
+				field.style.strokeThickness = 2;
+				field.style.lineJoin = "round";
+				field.resolution = 2;
+				field.text = '$comp%';
+			}
+
+			if (comp > 0) {
+				var desc = comp == 100 ? Texts.texts.get('inv_planet_lore_$i') : Texts.texts.get("inv_exploring");
+				if (desc == null)
+					desc = "";
+				setHintTip(zone, ZoneInfo.list[i].name, desc);
 			}
 		}
 	}
