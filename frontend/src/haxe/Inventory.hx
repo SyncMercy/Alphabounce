@@ -31,6 +31,8 @@ class Inventory {
 		initBalls();
 		initGenerator();
 		initRadar();
+		initLandingPods();
+		initSurfaceReactor();
 		initMissiles();
 		initPlanets();
 	}
@@ -149,6 +151,50 @@ class Inventory {
 
 			var desc = StringTools.replace(Texts.texts.get("inv_radar_desc"), "::n::", Std.string(Cs.pi.radar));
 			setHintTip(mc, Texts.texts.get("inv_radar_title"), desc);
+		}
+	}
+
+	static function initLandingPods() {
+		var podX = 85.0;
+		var podY = 45.0;
+
+		var owned = Cs.pi.shopItems[ShopInfo.PODS] == 1;
+		var n = 1;
+		if (owned)
+			for (i in 0...3)
+				if (Cs.pi.shopItems[ShopInfo.PODS_EXTEND_0 + i] == 1)
+					n++;
+
+		var mc = attach("mcPod", owned ? '$n' : "slot", "invMcPod", "pod", podX, podY);
+
+		if (owned) {
+			var desc = StringTools.replace(Texts.texts.get("inv_pod_desc"), "::n::", Std.string(n * 2));
+			setHintTip(mc, Texts.texts.get("inv_pod_title"), desc);
+		}
+	}
+
+	static function initSurfaceReactor() {
+		var reactorX = 114.0;
+		var reactorY = 42.0;
+
+		var textOffsetX = 3;
+		var textOffsetY = 18;
+
+		var unlocked = Cs.pi.gotItem(MissionInfo.LANDER_REACTOR);
+		var mc = attach("mcGenerator", unlocked ? "reactor" : "reactor_slot", "invMcReactor", "reactor", reactorX, reactorY);
+
+		if (unlocked) {
+			var reactor = 1;
+			for (i in 0...3)
+				if (Cs.pi.shopItems[ShopInfo.LANDER_REACTOR_0 + i] == 1)
+					reactor++;
+
+			var field = root.initTextField("reactorField",
+				{x: Std.int(reactorX + textOffsetX), y: Std.int(reactorY + textOffsetY), size: 10, color: 0xf7f700, bold: true});
+			field.text = Std.string(reactor);
+
+			var desc = StringTools.replace(Texts.texts.get("inv_reactor_desc"), "::n::", Std.string(reactor));
+			setHintTip(mc, Texts.texts.get("inv_reactor_title"), desc);
 		}
 	}
 

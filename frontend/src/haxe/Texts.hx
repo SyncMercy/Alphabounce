@@ -351,6 +351,10 @@ class Texts {
 		"inv_ball_3_desc" => "Balle aux effets inconnus.",
 		"inv_radar_title" => "Radar",
 		"inv_radar_desc" => "Le signal radar vous permet d'atteindre des positions inconnues situés a ::n:: cases de votre zone explorée.",
+		"inv_pod_title" => "Pods d'atterrissage",
+		"inv_pod_desc" => "Ces pods retractiles de ::n:: mètres de de long vous permettent d'atterrir sur un sol suffisament plat.",
+		"inv_reactor_title" => "Réacteur de surface",
+		"inv_reactor_desc" => "Il vous permet de survoler les planètes sa puissance est de ::n:: unité(s).",
 
 		// planets tooltips
 		"inv_exploring" => "Planète en cours d'exploration.",
