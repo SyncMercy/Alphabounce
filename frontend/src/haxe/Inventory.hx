@@ -36,6 +36,7 @@ class Inventory {
 		initMaps();
 		initDrones();
 		initCenter();
+		initEarthMap();
 		initMissiles();
 		initPlanets();
 	}
@@ -281,6 +282,106 @@ class Inventory {
 				setHintTip(mc, Texts.texts.get("inv_tablet_title"), Texts.texts.get("inv_tablet_desc"));
 			}
 		}
+	}
+
+	static function initEarthMap() {
+		var mapX = 159.0;
+		var mapY = 167.0;
+		var xmax = 7;
+		var ymax = 6;
+		var cs = 8;
+
+		attach("mcEarthMap", "1", "invMcEarthMap", "earthMapBg", mapX, mapY);
+
+		var n = 0;
+		var grid = [for (x in 0...xmax) [for (y in 0...ymax) false]];
+		for (i in 0...xmax * ymax) {
+			var flag = Cs.pi.gotItem(MissionInfo.EMAP_0 + i);
+			grid[i % xmax][Std.int(i / xmax)] = flag;
+			if (flag)
+				n++;
+		}
+
+		if (n == 0)
+			return;
+
+		var max = xmax * ymax;
+		var flCoord = n == max;
+
+		// Shuffle parts display
+		var seed = new mt.Rand(456);
+		for (i in 0...100) {
+			var ax = seed.random(xmax);
+			var ay = seed.random(ymax);
+			var bx = seed.random(xmax);
+			var by = seed.random(ymax);
+			var aval = grid[ax][ay];
+			var bval = grid[bx][by];
+			grid[ax][ay] = bval;
+			grid[bx][by] = aval;
+		}
+
+		var ghost = attach("mcEarthMap", "2", "invMcEarthMap", "earthMapGhost", mapX, mapY);
+		ghost.alpha = 0.2;
+
+		var revealed = attach("mcEarthMap", "2", "invMcEarthMap", "earthMapRevealed", mapX, mapY);
+		revealed.filters = [new PixiGlowFilter({distance: 2, outerStrength: 2, innerStrength: 0, color: 0x00ff00, quality: 0.3})];
+
+		var maskG = new Graphics();
+		maskG.beginFill(0xffffff);
+		for (x in 0...xmax)
+			for (y in 0...ymax)
+				if (grid[x][y])
+					maskG.drawRect(mapX + x * cs, mapY + y * cs, cs, cs);
+		maskG.endFill();
+		root.addChild(maskG);
+		revealed.mask = maskG;
+
+		if (!flCoord) {
+			var desc = StringTools.replace(Texts.texts.get("inv_earthmap_desc"), "::n::", Std.string(max - n));
+			setHintTip(revealed, Texts.texts.get("inv_earthmap_title"), desc);
+			return;
+		}
+
+		// Same formula/seed as the real Earth placement in navi/Map.hx's
+		// setInfos()
+		// TODO factor this code into a common function
+		var coordSeed = new mt.Rand(Std.parseInt(Cs.pi.pid));
+		if (Cs.pi.gotItem(MissionInfo.MODE_DIF))
+			coordSeed.random(100);
+		var ray = 1500 + coordSeed.random(500);
+		var ex = coordSeed.random(ray) * (coordSeed.random(2) * 2 - 1);
+		var ey = (ray - Std.int(Math.abs(ex))) * (coordSeed.random(2) * 2 - 1);
+
+		var textOpts = {
+			x: Std.int(mapX + xmax * cs / 2),
+			y: Std.int(mapY + 12),
+			size: 12,
+			font: "monospace",
+			color: 0x000000,
+			bold: true,
+			align: "center"
+		};
+		var field = root.initTextField("earthMapField", textOpts);
+		field.style.stroke = 0x00f900;
+		field.style.strokeThickness = 2;
+		field.text = '[$ex]';
+
+		var textOpts2 = {
+			x: Std.int(mapX + xmax * cs / 2),
+			y: Std.int(mapY + 26),
+			size: 12,
+			font: "monospace",
+			color: 0x000000,
+			bold: true,
+			align: "center"
+		};
+		var field2 = root.initTextField("earthMapField2", textOpts2);
+		field2.style.stroke = 0x00f900;
+		field2.style.strokeThickness = 2;
+		field2.text = '[$ey]';
+
+		setHintTip(revealed, Texts.texts.get("inv_earthmap_complete_title"), Texts.texts.get("inv_earthmap_complete_desc"));
 	}
 
 	static function initMissiles() {

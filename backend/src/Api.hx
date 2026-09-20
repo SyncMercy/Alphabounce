@@ -484,6 +484,8 @@ class Api implements IJSAsync {
 		var radar:String = req.query.radar;
 		var drone:String = req.query.drone;
 		var comp:String = req.query.comp;
+		var x:String = req.query.x;
+		var y:String = req.query.y;
 
 		var pi = getUserInfos(uid).jsawait();
 		if (pi == null) {
@@ -528,6 +530,11 @@ class Api implements IJSAsync {
 			}
 		}
 
+		if (x != null)
+			pi.x = Std.parseInt(x);
+		if (y != null)
+			pi.y = Std.parseInt(y);
+
 		writeUserInfos(pi).jsawait();
 		res.json({
 			status: "Ok",
@@ -538,7 +545,9 @@ class Api implements IJSAsync {
 			engine: pi.engine,
 			radar: pi.radar,
 			drone: pi.drone,
-			comp: pi.comp
+			comp: pi.comp,
+			x: pi.x,
+			y: pi.y
 		});
 	}
 

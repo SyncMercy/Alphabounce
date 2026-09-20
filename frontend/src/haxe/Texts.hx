@@ -377,6 +377,10 @@ class Texts {
 		"inv_pass_desc" => "Un des trois pass vous autorisant a utiliser la balle de forage dans ce système.",
 		"inv_tablet_title" => "Tablette Karbonite",
 		"inv_tablet_desc" => "Effet inconnu",
+		"inv_earthmap_title" => "Carte PID",
+		"inv_earthmap_desc" => "C'est une carte d'origine terrienne. Une fois reconstituée elle vous donnera acces au coordonnées d'une planète. Il vous manque encore ::n:: partie(s).",
+		"inv_earthmap_complete_title" => "Carte PID Complète",
+		"inv_earthmap_complete_desc" => "C'est une carte d'origine terrienne. La planète qui se dessine sous vos yeux vous semble familiaire. Au centre de la carte des coordonnées sont inscrites.",
 
 		// planets tooltips
 		"inv_exploring" => "Planète en cours d'exploration.",
