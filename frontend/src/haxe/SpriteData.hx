@@ -264,5 +264,7 @@ class SpriteData {
 		"invMcEarthMap" => [58, 48],
 		"invMcStar" => [26, 19],
 		"invMcPassenger" => [7, 9],
+		"invMcGadgetSlot" => [26, 22],
+		"invMcGadget" => [26, 25],
 	];
 }

@@ -40,6 +40,7 @@ class Inventory {
 		initStars();
 		initMissiles();
 		initPassengers();
+		initGadgets();
 		initPlanets();
 	}
 
@@ -500,6 +501,151 @@ class Inventory {
 			y++;
 			if (y == 6)
 				return;
+		}
+	}
+
+	// sid==0: always attempt to show (special-cased below); sid>0: ShopInfo id; sid<0: -MissionInfo id
+	static var GADGET_UNLOCK = [
+		ShopInfo.SUNGLASSES, // 0
+		0, // 1 medal
+		ShopInfo.ANTENNA, // 2
+		0, // 3 antimatter
+		-MissionInfo.SUPER_RADAR, // 4
+		-MissionInfo.SYNTROGEN, // 5
+		-MissionInfo.RETROFUSER, // 6
+		-MissionInfo.COMBINAISON, // 7
+		-MissionInfo.MINES, // 8 mine
+		0, // 9 lycans/spignysos/AR57 fusion
+		-MissionInfo.GENERATOR, // 10
+		0, // 11 crystal
+		-MissionInfo.BALL_DOUBLE // 12
+	];
+
+	static var GADGET_POS_ADJUST = [
+		[0, -2], // 0 sunglasses
+		[0, -3], // 1 medal
+		[0, -2], // 2 antenna
+		[0, 0], // 3 antimatter
+		[0, -2], // 4 ambro-x
+		[0, -2], // 5 syntrogen
+		[0, -2], // 6 retrofuser
+		[0, -1], // 7 combinaison
+		[0, 0], // 8 mine
+		[0, -2], // 9 lycans/spignysos/AR57
+		[0, -2], // 10 genemill
+		[0, -3], // 11 crystal
+		[0, -2] // 12 jumeleur
+	];
+
+	static function initGadgets() {
+		var startX = 314.0;
+		var startY = 146.0;
+		var line = 5;
+
+		for (i in 0...15) {
+			var x = startX + (i % line) * 28;
+			var y = startY + Std.int(i / line) * 25;
+			attach("mcGadgetSlot", "1", "invMcGadgetSlot", 'gadgetSlot$i', x, y);
+
+			if (i >= GADGET_UNLOCK.length)
+				continue;
+
+			var sid = GADGET_UNLOCK[i];
+			var unlocked = sid == 0 || (sid > 0 && Cs.pi.shopItems[sid] == 1) || (sid < 0 && Cs.pi.gotItem(-sid));
+			if (!unlocked)
+				continue;
+
+			var frame = '$i';
+			var title = Texts.texts.get('inv_gadget_${i}_title');
+			var desc = Texts.texts.get('inv_gadget_${i}_desc');
+			var visible = true;
+
+			switch (i) {
+				case 1:
+					if (Cs.pi.gotItem(MissionInfo.MEDAL)) {
+						frame = "1_complete";
+						title = Texts.texts.get("inv_gadget_medal_title");
+						desc = Texts.texts.get("inv_gadget_medal_desc");
+					} else {
+						// Each of the 3 medal shards is its own piece, shown independently
+						var pieces = ["1_p0", "1_p1", "1_p2"];
+						var adj = GADGET_POS_ADJUST[i];
+						var hintTarget:ASprite = null;
+						for (k in 0...3) {
+							if (Cs.pi.gotItem(MissionInfo.MEDAL_0 + k)) {
+								var p = attach("mcGadget", pieces[k], "invMcGadget", 'gadget${i}_p$k', x + adj[0], y + adj[1]);
+								p.filters = [new PixiGlowFilter({distance: 2, outerStrength: 2, innerStrength: 0, color: 0xffffff, quality: 0.3})];
+								hintTarget = p;
+							}
+						}
+						if (hintTarget != null)
+							setHintTip(hintTarget, Texts.texts.get("inv_gadget_medal_incomplete_title"), Texts.texts.get("inv_gadget_medal_incomplete_desc"));
+						continue;
+					}
+				case 3:
+					var fr = 0;
+					for (k in 0...4)
+						if (Cs.pi.gotItem(MissionInfo.ANTIMAT_0 + k))
+							fr++;
+					visible = fr > 0;
+					if (visible) {
+						frame = '3_$fr';
+						title = Texts.texts.get("inv_gadget_antimat_title");
+						desc = StringTools.replace(Texts.texts.get("inv_gadget_antimat_desc"), "::n::", Std.string(fr));
+					}
+				case 8:
+					var fr = 1;
+					if (Cs.pi.shopItems[ShopInfo.MINE_0] == 1)
+						fr++;
+					if (Cs.pi.shopItems[ShopInfo.MINE_1] == 1)
+						fr++;
+					if (Cs.pi.shopItems[ShopInfo.MINE_2] == 1)
+						fr++;
+					frame = '8_$fr';
+					title = Texts.texts.get("inv_gadget_mine_title");
+					desc = StringTools.replace(Texts.texts.get("inv_gadget_mine_desc"), "::n::", Std.string(fr));
+				case 9:
+					var fr = 0;
+					if (Cs.pi.gotItem(MissionInfo.STONE_LYCANS))
+						fr += 1;
+					if (Cs.pi.gotItem(MissionInfo.STONE_SPIGNYSOS))
+						fr += 2;
+					visible = fr > 0;
+					if (visible) {
+						frame = '9_$fr';
+						title = Texts.texts.get("inv_gadget_lycans_title");
+						desc = Texts.texts.get("inv_gadget_lycans_desc");
+						if (fr == 2) {
+							title = Texts.texts.get("inv_gadget_spignysos_title");
+							desc = Texts.texts.get("inv_gadget_spignysos_desc");
+						}
+						if (fr == 3) {
+							title = Texts.texts.get("inv_gadget_ar57_title");
+							desc = Texts.texts.get("inv_gadget_ar57_desc");
+						}
+					}
+				case 11:
+					var fr = 0;
+					for (k in 0...5)
+						if (Cs.pi.gotItem(MissionInfo.CRYSTAL_0 + k))
+							fr++;
+					visible = fr > 0;
+					if (visible) {
+						frame = '11_$fr';
+						title = Texts.texts.get("inv_gadget_crystal_title");
+						desc = StringTools.replace(Texts.texts.get("inv_gadget_crystal_desc"), "::n::", Std.string(fr));
+					}
+				default:
+			}
+
+			if (!visible)
+				continue;
+
+			var adj = GADGET_POS_ADJUST[i];
+			var mc = attach("mcGadget", frame, "invMcGadget", 'gadget$i', x + adj[0], y + adj[1]);
+			mc.filters = [new PixiGlowFilter({distance: 2, outerStrength: 2, innerStrength: 0, color: 0xffffff, quality: 0.3})];
+			if (title != null)
+				setHintTip(mc, title, desc);
 		}
 	}
 
