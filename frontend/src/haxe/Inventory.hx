@@ -1,4 +1,5 @@
 import pixi.core.Application;
+import pixi.core.Pixi;
 import pixi.core.textures.Texture;
 import pixi.core.graphics.Graphics;
 import display.ASprite;
@@ -15,6 +16,10 @@ class Inventory {
 			app.destroy(true);
 			app = null;
 		}
+
+		// Lower the max chord length for Graphics arcs/circles: the default (10px)
+		// looks visibly faceted on the small planet fog circles
+		Pixi.GRAPHICS_CURVES.maxLength = 2;
 
 		viewEl = js.Browser.document.getElementById("inventory");
 		var view = cast viewEl;
