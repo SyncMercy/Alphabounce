@@ -474,10 +474,12 @@ class Api implements IJSAsync {
 		res.end('Username = $username, user_id = $user_id');
 	}
 
-	@:jsasync static function debugSetItems(req:ExpressRequest, res:ExpressResponse, next:?Dynamic->Void) {
+	@:jsasync static function debugSetPlayerInfos(req:ExpressRequest, res:ExpressResponse, next:?Dynamic->Void) {
 		var uid = req.query.uid;
 		var ids:String = req.query.ids;
+		var removeIds:String = req.query.removeIds;
 		var shopIds:String = req.query.shopIds;
+		var removeShopIds:String = req.query.removeShopIds;
 		var missileMax:String = req.query.missileMax;
 		var missile:String = req.query.missile;
 		var engine:String = req.query.engine;
@@ -487,6 +489,7 @@ class Api implements IJSAsync {
 		var x:String = req.query.x;
 		var y:String = req.query.y;
 		var travelNames:String = req.query.travelNames;
+		var clearTravel:String = req.query.clearTravel;
 
 		var pi = getUserInfos(uid).jsawait();
 		if (pi == null) {
@@ -502,11 +505,27 @@ class Api implements IJSAsync {
 			}
 		}
 
+		if (removeIds != null && removeIds.length > 0) {
+			for (idStr in removeIds.split(",")) {
+				var id = Std.parseInt(idStr);
+				if (id != null)
+					pi.items[id] = MissionInfo.INVISIBLE;
+			}
+		}
+
 		if (shopIds != null && shopIds.length > 0) {
 			for (idStr in shopIds.split(",")) {
 				var id = Std.parseInt(idStr);
 				if (id != null)
 					pi.shopItems[id] = 1;
+			}
+		}
+
+		if (removeShopIds != null && removeShopIds.length > 0) {
+			for (idStr in removeShopIds.split(",")) {
+				var id = Std.parseInt(idStr);
+				if (id != null)
+					pi.shopItems[id] = null;
 			}
 		}
 
@@ -535,6 +554,9 @@ class Api implements IJSAsync {
 			pi.x = Std.parseInt(x);
 		if (y != null)
 			pi.y = Std.parseInt(y);
+
+		if (clearTravel != null)
+			pi.travel = [];
 
 		if (travelNames != null && travelNames.length > 0) {
 			for (name in travelNames.split(",")) {
@@ -690,7 +712,7 @@ class Api implements IJSAsync {
 		if (Node.process.env.exists('LOCAL')) {
 			trace('[DEBUG] Using local config');
 			app.get("/oauth/fake", fakeLoginET); // Debug only
-			app.get("/debug/setItems", debugSetItems); // Debug only
+			app.get("/debug/setPlayerInfos", debugSetPlayerInfos); // Debug only
 			if (Config.GLOBAL.frontendStaticLocal != null)
 				app.use(Express.staticServe(Config.GLOBAL.frontendStaticLocal));
 		}
