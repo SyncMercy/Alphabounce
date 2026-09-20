@@ -361,6 +361,16 @@ class Texts {
 		"inv_map_1_desc" => "Retrouver la trace de toutes les carcasses de missiles pour améliorer votre capacité de synthèse de missiles.",
 		"inv_map_2_title" => "Carte des trous noirs",
 		"inv_map_2_desc" => "Les trous noirs vous permettront de voyager rapidement d'un bout à l'autre de la galaxie.",
+		"inv_drone_title" => "Drone de soutien",
+		"inv_drone_desc" => "Il peut désamorcer les pièges présents dans certains conglomérats.",
+		"inv_drone_opt_0_title" => "Outils de perforation",
+		"inv_drone_opt_0_desc" => "Vos drones désassemblent plus rapidement les sentinelles.",
+		"inv_drone_opt_1_title" => "Support réacteur",
+		"inv_drone_opt_1_desc" => "Vos drones se déplacent plus rapidement.",
+		"inv_drone_opt_2_title" => "Convertisseur",
+		"inv_drone_opt_2_desc" => "Vos drones convertissent les sentinelles en minerai.",
+		"inv_drone_opt_3_title" => "Collecteur",
+		"inv_drone_opt_3_desc" => "Vos drones peuvent collecter le minerai à votre place.",
 
 		// planets tooltips
 		"inv_exploring" => "Planète en cours d'exploration.",

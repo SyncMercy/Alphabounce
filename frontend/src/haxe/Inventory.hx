@@ -34,6 +34,7 @@ class Inventory {
 		initLandingPods();
 		initSurfaceReactor();
 		initMaps();
+		initDrones();
 		initMissiles();
 		initPlanets();
 	}
@@ -213,6 +214,42 @@ class Inventory {
 
 			if (owned[i])
 				setHintTip(mc, Texts.texts.get('inv_map_${i}_title'), Texts.texts.get('inv_map_${i}_desc'));
+		}
+	}
+
+	static function initDrones() {
+		var droneX = 18.0;
+		var droneY = 138.0;
+
+		var mc = attach("mcDrone", Cs.pi.drone > 0 ? "2" : "1", "invMcDrone", "drone", droneX, droneY);
+		mc.scale.set(0.77);
+		if (Cs.pi.drone > 0)
+			setHintTip(mc, Texts.texts.get("inv_drone_title"), Texts.texts.get("inv_drone_desc"));
+
+		var miniStartX = 6.0;
+		var miniStartY = 189.0;
+		var miniPitchX = 16.0;
+		var miniPitchY = 15.0;
+		var miniCols = 5;
+
+		for (i in 0...10) {
+			var x = miniStartX + miniPitchX * (i % miniCols);
+			var y = miniStartY + miniPitchY * Std.int(i / miniCols);
+			var owned = i < Cs.pi.drone;
+			attach("mcDrone", owned ? "2_mini" : "1_mini", "invMcDroneMini", 'droneMini$i', x, y);
+		}
+
+		var options = [ShopInfo.DRONE_PERFO, ShopInfo.DRONE_SPEED, ShopInfo.DRONE_CONVERTER, ShopInfo.DRONE_COLLECTOR];
+		var capsuleX = 101.0;
+		var capsuleStartY = 134.0;
+		var capsulePitchY = 20.0;
+
+		for (i in 0...options.length) {
+			var owned = Cs.pi.shopItems[options[i]] == 1;
+			var frame = owned ? '${i * 2 + 2}' : '${i * 2 + 1}';
+			var mc3 = attach("mcDroneCapsule", frame, "invMcDroneCapsule", 'droneCapsule$i', capsuleX, capsuleStartY + capsulePitchY * i);
+			if (owned)
+				setHintTip(mc3, Texts.texts.get('inv_drone_opt_${i}_title'), Texts.texts.get('inv_drone_opt_${i}_desc'));
 		}
 	}
 
