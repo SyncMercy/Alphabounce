@@ -381,6 +381,13 @@ class Texts {
 		"inv_earthmap_desc" => "C'est une carte d'origine terrienne. Une fois reconstituée elle vous donnera acces au coordonnées d'une planète. Il vous manque encore ::n:: partie(s).",
 		"inv_earthmap_complete_title" => "Carte PID Complète",
 		"inv_earthmap_complete_desc" => "C'est une carte d'origine terrienne. La planète qui se dessine sous vos yeux vous semble familiaire. Au centre de la carte des coordonnées sont inscrites.",
+		"inv_star_0" => "Etoile rouge",
+		"inv_star_1" => "Etoile orange",
+		"inv_star_2" => "Etoile jaune",
+		"inv_star_3" => "Etoile verte",
+		"inv_star_4" => "Etoile turquoise",
+		"inv_star_5" => "Etoile bleue",
+		"inv_star_6" => "Etoile violette",
 
 		// planets tooltips
 		"inv_exploring" => "Planète en cours d'exploration.",

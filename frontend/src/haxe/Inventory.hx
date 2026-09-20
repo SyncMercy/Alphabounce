@@ -37,6 +37,7 @@ class Inventory {
 		initDrones();
 		initCenter();
 		initEarthMap();
+		initStars();
 		initMissiles();
 		initPlanets();
 	}
@@ -382,6 +383,45 @@ class Inventory {
 		field2.text = '[$ey]';
 
 		setHintTip(revealed, Texts.texts.get("inv_earthmap_complete_title"), Texts.texts.get("inv_earthmap_complete_desc"));
+	}
+
+	static var STARS = [
+		MissionInfo.STAR_RED,
+		MissionInfo.STAR_ORANGE,
+		MissionInfo.STAR_YELLOW,
+		MissionInfo.STAR_GREEN,
+		MissionInfo.STAR_SKY,
+		MissionInfo.STAR_BLUE,
+		MissionInfo.STAR_PURPLE
+	];
+
+	static function initStars() {
+		var cx = 271.0;
+		var cy = 190.0;
+		var w = 26.0;
+		var h = 19.0;
+		var dx = 24.0;
+		var dy = 17.0;
+
+		for (i in 0...7) {
+			var x = cx;
+			var y = cy;
+			if (i < 2) {
+				x += (i * 2 - 1) * dx * 0.5;
+				y -= dy;
+			} else if (i < 5) {
+				x += (i - 3) * dx;
+			} else {
+				x += ((i - 5) * 2 - 1) * dx * 0.5;
+				y += dy;
+			}
+
+			var owned = Cs.pi.gotItem(STARS[i]);
+			var frame = owned ? '${2 + i}' : "1";
+			var mc = attach("mcStar", frame, "invMcStar", 'star$i', x - w / 2, y - h / 2);
+			if (owned)
+				setHint(mc, Texts.texts.get('inv_star_$i'));
+		}
 	}
 
 	static function initMissiles() {
