@@ -486,6 +486,7 @@ class Api implements IJSAsync {
 		var comp:String = req.query.comp;
 		var x:String = req.query.x;
 		var y:String = req.query.y;
+		var travelNames:String = req.query.travelNames;
 
 		var pi = getUserInfos(uid).jsawait();
 		if (pi == null) {
@@ -535,6 +536,21 @@ class Api implements IJSAsync {
 		if (y != null)
 			pi.y = Std.parseInt(y);
 
+		if (travelNames != null && travelNames.length > 0) {
+			for (name in travelNames.split(",")) {
+				pi.travel.push({
+					_name: name,
+					_sx: pi.x,
+					_sy: pi.y,
+					_ex: pi.x,
+					_ey: pi.y,
+					_start: 0,
+					_dest: 0,
+					_timestamp: Date.now().getTime()
+				});
+			}
+		}
+
 		writeUserInfos(pi).jsawait();
 		res.json({
 			status: "Ok",
@@ -547,7 +563,8 @@ class Api implements IJSAsync {
 			drone: pi.drone,
 			comp: pi.comp,
 			x: pi.x,
-			y: pi.y
+			y: pi.y,
+			travel: pi.travel
 		});
 	}
 

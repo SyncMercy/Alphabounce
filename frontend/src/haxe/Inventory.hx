@@ -39,6 +39,7 @@ class Inventory {
 		initEarthMap();
 		initStars();
 		initMissiles();
+		initPassengers();
 		initPlanets();
 	}
 
@@ -467,6 +468,38 @@ class Inventory {
 				if (i >= Cs.pi.missile)
 					mc.alpha = 0.2;
 			}
+		}
+	}
+
+	static function initPassengers() {
+		var list = [];
+		if (Cs.pi.gotItem(MissionInfo.DOUGLAS))
+			list.push("Douglas");
+		if (Cs.pi.gotItem(MissionInfo.SALMEEN))
+			list.push("Salmeen");
+		for (tr in Cs.pi.travel)
+			list.push(tr._name);
+
+		var x = 392.0;
+		var y = 0;
+		for (name in list) {
+			var mc = attach("mcPassenger", "1", "invMcPassenger", 'passenger$y', x, 55 + y * 13);
+			var field = mc.initTextField("field", {x: 9, y: -1, size: 10, color: 0xffffff});
+			field.text = name;
+
+			mc.filters = [
+				new PixiGlowFilter({
+					distance: 2,
+					outerStrength: 2,
+					innerStrength: 0,
+					color: 0x283541,
+					quality: 0.3
+				})
+			];
+
+			y++;
+			if (y == 6)
+				return;
 		}
 	}
 
