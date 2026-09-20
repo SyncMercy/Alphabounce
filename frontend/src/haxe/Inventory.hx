@@ -35,6 +35,7 @@ class Inventory {
 		initSurfaceReactor();
 		initMaps();
 		initDrones();
+		initCenter();
 		initMissiles();
 		initPlanets();
 	}
@@ -250,6 +251,35 @@ class Inventory {
 			var mc3 = attach("mcDroneCapsule", frame, "invMcDroneCapsule", 'droneCapsule$i', capsuleX, capsuleStartY + capsulePitchY * i);
 			if (owned)
 				setHintTip(mc3, Texts.texts.get('inv_drone_opt_${i}_title'), Texts.texts.get('inv_drone_opt_${i}_desc'));
+		}
+	}
+
+	static function initCenter() {
+		var cx = 228.0;
+		var cy = 79.0;
+
+		var passRay = 50.6 * 0.6;
+		for (i in 0...3) {
+			var a = i / 3 * 6.28 - 1.57 + 0.04;
+			var x = cx + Math.cos(a) * passRay;
+			var y = cy + Math.sin(a) * passRay;
+			var owned = Cs.pi.gotItem(MissionInfo.CARD_RED + i);
+			var frame = owned ? '${2 + i}' : "1";
+			var mc = attach("mcCirclePass", frame, "invMcCirclePass", 'circlePass$i', x - 14, y - 12);
+			if (owned)
+				setHintTip(mc, Texts.texts.get('inv_pass_${i}_title'), Texts.texts.get("inv_pass_desc"));
+		}
+
+		var tabletRay = 60.0;
+		for (i in 0...12) {
+			var a = (i - 0.5) / 12 * 6.28;
+			var x = cx + Math.cos(a) * tabletRay;
+			var y = cy + Math.sin(a) * tabletRay;
+			var owned = Cs.pi.gotItem(MissionInfo.TBL_0 + i);
+			var mc = attach("mcTablet", owned ? 'glyph${i + 1}' : "slot", "invMcTablet", 'tablet$i', x - 9, y - 10.5);
+			if (owned) {
+				setHintTip(mc, Texts.texts.get("inv_tablet_title"), Texts.texts.get("inv_tablet_desc"));
+			}
 		}
 	}
 

@@ -259,5 +259,7 @@ class SpriteData {
 		"invMcDrone" => [72, 61],
 		"invMcDroneMini" => [15, 13],
 		"invMcDroneCapsule" => [41, 29],
+		"invMcCirclePass" => [28, 24],
+		"invMcTablet" => [18, 21],
 	];
 }

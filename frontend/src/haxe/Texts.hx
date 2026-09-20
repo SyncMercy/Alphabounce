@@ -371,6 +371,12 @@ class Texts {
 		"inv_drone_opt_2_desc" => "Vos drones convertissent les sentinelles en minerai.",
 		"inv_drone_opt_3_title" => "Collecteur",
 		"inv_drone_opt_3_desc" => "Vos drones peuvent collecter le minerai à votre place.",
+		"inv_pass_0_title" => "Accréditation Alpha",
+		"inv_pass_1_title" => "Accréditation Beta",
+		"inv_pass_2_title" => "Accréditation Ceta",
+		"inv_pass_desc" => "Un des trois pass vous autorisant a utiliser la balle de forage dans ce système.",
+		"inv_tablet_title" => "Tablette Karbonite",
+		"inv_tablet_desc" => "Effet inconnu",
 
 		// planets tooltips
 		"inv_exploring" => "Planète en cours d'exploration.",
