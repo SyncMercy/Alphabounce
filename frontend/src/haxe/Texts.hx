@@ -355,6 +355,12 @@ class Texts {
 		"inv_pod_desc" => "Ces pods retractiles de ::n:: mètres de de long vous permettent d'atterrir sur un sol suffisament plat.",
 		"inv_reactor_title" => "Réacteur de surface",
 		"inv_reactor_desc" => "Il vous permet de survoler les planètes sa puissance est de ::n:: unité(s).",
+		"inv_map_0_title" => "Carte des marchands",
+		"inv_map_0_desc" => "Toutes les meilleures adresses pour améliorer votre enveloppe contre quelques minerais.",
+		"inv_map_1_title" => "Carte des missiles",
+		"inv_map_1_desc" => "Retrouver la trace de toutes les carcasses de missiles pour améliorer votre capacité de synthèse de missiles.",
+		"inv_map_2_title" => "Carte des trous noirs",
+		"inv_map_2_desc" => "Les trous noirs vous permettront de voyager rapidement d'un bout à l'autre de la galaxie.",
 
 		// planets tooltips
 		"inv_exploring" => "Planète en cours d'exploration.",

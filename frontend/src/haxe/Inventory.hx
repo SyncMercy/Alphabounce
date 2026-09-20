@@ -33,6 +33,7 @@ class Inventory {
 		initRadar();
 		initLandingPods();
 		initSurfaceReactor();
+		initMaps();
 		initMissiles();
 		initPlanets();
 	}
@@ -195,6 +196,23 @@ class Inventory {
 
 			var desc = StringTools.replace(Texts.texts.get("inv_reactor_desc"), "::n::", Std.string(reactor));
 			setHintTip(mc, Texts.texts.get("inv_reactor_title"), desc);
+		}
+	}
+
+	static function initMaps() {
+		var startX = 14.0;
+		var startY = 87.0;
+		var pitch = 43.0;
+
+		var owned = [Cs.pi.gotItem(MissionInfo.MAP_SHOP), Cs.pi.shopItems[ShopInfo.MISSILE_MAP] == 1, false];
+		var frames = ["shop", "missile", "slot"];
+
+		for (i in 0...3) {
+			var x = startX + pitch * i;
+			var mc = attach("mcMap", owned[i] ? frames[i] : "slot", "invMcMap", 'map$i', x, startY);
+
+			if (owned[i])
+				setHintTip(mc, Texts.texts.get('inv_map_${i}_title'), Texts.texts.get('inv_map_${i}_desc'));
 		}
 	}
 
