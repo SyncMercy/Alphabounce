@@ -1,50 +1,92 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="initial-scale=1, maximum-scale=1" />
-        <title>AlphaBounce - HTML5 - Le jeu web : L'espace infini et plus si affinité !</title>
-        <link href="/favicon.ico" rel="SHORTCUT ICON" />
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/6.0.2/browser/pixi.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/pixi-filters@latest/dist/pixi-filters.js"></script>
-        <link href="style.min.css" type="text/css" rel="stylesheet" />
-        <link href="style.css?v=2" rel="stylesheet" />
-        <script type="text/javascript" src="app.js?v=5"></script>
-    </head>
-    <body id="global">
-        <div id="siteBg">
-            <div id="site">
-                <div id="center">
-                    <div class="alphabounce">
-                        <div id="content">
-                            <div id="section">
-                                <h3>Connexion/Inscription</h3>
-                                <h4>Via Eternal-Twin</h4>
-                                <a
-                                    class="et-login"
-                                    href="{{ET_URL}}/oauth/authorize?access_type=offline&response_type=code&redirect_uri={{OAUTH_CALLBACK}}&client_id={{CLIENT_ID}}&scope=base&state=authenticate"
-                                    ><img src="img/et.png" /> Connexion via Eternal-Twin</a
-                                ><br /><br />
-                                <h4>Ancienne méthode</h4>
-                                <form method="POST" action="/register">
-                                    <input type="text" name="nick" placeholder="Pseudo" />
-                                    <input type="submit" value="Choisir" />
-                                </form>
-                            </div>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="initial-scale=1, maximum-scale=1" />
+    <title>AlphaBounce - HTML5 - Le jeu web : L'espace infini et plus si affinité !</title>
+    <link href="/favicon.ico" rel="SHORTCUT ICON" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/6.0.2/browser/pixi.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pixi-filters@latest/dist/pixi-filters.js"></script>
+    <link href="style.min.css" type="text/css" rel="stylesheet" />
+    <link href="style.css?v=2" rel="stylesheet" />
+</head>
+
+<body id="global">
+    <div id="siteBg">
+        <div id="site">
+            <div id="center">
+                <div class="alphabounce">
+                    <div id="content">
+                        <div id="section">
+                            <h3>Connexion/Inscription</h3>
+                            <h4>Via Eternal-Twin</h4>
+                            <a class="et-login"
+                                href="{{ET_URL}}/oauth/authorize?access_type=offline&response_type=code&redirect_uri={{OAUTH_CALLBACK}}&client_id={{CLIENT_ID}}&scope=base&state=authenticate"><img
+                                    src="img/et.png" /> Connexion via Eternal-Twin</a><br /><br />
+                            <h4>Ancienne méthode</h4>
+                            <form method="POST" action="/register">
+                                <input type="text" name="nick" placeholder="Pseudo" />
+                                <input type="submit" value="Choisir" />
+                            </form>
                         </div>
                     </div>
-                    <div onclick="document.location = '/';" id="banner"></div>
                 </div>
+                <div onclick="document.location = '/';" id="banner"></div>
             </div>
+        </div>
+
+        <div style="display:flex">
             <div class="footer" style="padding: 20px">
                 Tous droits reservés -
                 <a href="https://github.com/motion-twin/WebGamesArchives">Motion Twin</a>
             </div>
-            <script type="module">
-                import EtwinBar from "/etwinbar/js/etwinBar.js";
-                const footer = new EtwinBar();
-                footer.init();
-            </script>
+            <div id='div_select' class="footer" style="padding: 20px">
+                <select name="language" id="language">
+                    <option value="fr">🇫🇷Fr</option>
+                    <option value="es">🇪🇸Es</option>
+                    <option value="en">🇬🇧En</option>
+                    <option value="de">🇩🇪De</option>
+                </select>
+            </div>
         </div>
-    </body>
+        <script type="module">
+            import EtwinBar from "/etwinbar/js/etwinBar.js";
+            const footer = new EtwinBar();
+            footer.init();
+        </script>
+        <script>
+            function get_cookie(cookie_name) {
+                let cookie_name_EQ = cookie_name + "=";
+                let array_cookies = document.cookie.split(';'); 
+                for (let i = 0; i < array_cookies.length; i++) {
+                    let cookie = array_cookies[i].trim().split('"')[0];
+                    if (cookie.indexOf(cookie_name_EQ) === 0) {
+                        return cookie.split('=')[1];
+                    }
+                }
+                return null;
+            }
+            window.addEventListener('DOMContentLoaded', () => {
+
+                var cookie_language = get_cookie('language');
+                if (cookie_language) {
+                    const selectElement = document.getElementById('language');
+                    if (selectElement) {
+                        selectElement.value = cookie_language;
+                        selectElement.dispatchEvent(new Event('change'));
+                    }
+                }
+                const select_language = document.querySelector('#language');
+                select_language.addEventListener('change', (target) => {
+                    document.cookie = `language=${select_language.value}; path=/`;
+                    //TODO. prevent reload if user is playing a game
+                    window.location.reload();
+                });
+            });
+        </script>
+        <script type="text/javascript" src="app.js?v=5"></script>
+    </div>
+</body>
+
 </html>
