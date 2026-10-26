@@ -8,7 +8,7 @@ class Text {//}
 			case "en": cast TextEn;
 			case "es": cast TextEs;
 			case "de": cast TextDe;
-			default:   cast TextFr;
+			default:   cast TextEn;
 		}
 		if (initialized)
 			return;

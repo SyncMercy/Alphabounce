@@ -179,3 +179,39 @@ body #etwinFooter {
     width: 40px;
     text-align: center;
 }
+
+/*** TOP BAR ***/
+#topBar {
+    position: absolute;
+    width: 900px;
+    height: 40px;
+    margin-top: -40px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+#topBar select {
+    height: 22px;
+    padding: 0 4px;
+    font-family: Verdana, sans-serif;
+    font-size: 7.5pt;
+    letter-spacing: -0.3pt;
+    text-transform: uppercase;
+    color: #c1cef4;
+    background-color: #1c1d39;
+    border: 1px solid #67749a;
+    outline: 1px solid black;
+    cursor: pointer;
+}
+
+#topBar select:hover,
+#topBar select:focus {
+    color: white;
+    border-color: #8befff;
+}
+
+#topBar select option {
+    background-color: #2d375b;
+    color: #c1cef4;
+}

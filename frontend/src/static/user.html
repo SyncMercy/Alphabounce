@@ -27,6 +27,7 @@
                                     return false;
                                 "
                                 title="Cliquez pour fermer"
+                                data-i18n="popup_validate"
                                 >Valider</a
                             >
                         </div>
@@ -35,13 +36,21 @@
                 </div>
 
                 <div id="center">
+                    <div id="topBar">
+                        <select name="language" id="language" title="Language">
+                            <option value="fr">🇫🇷 FR</option>
+                            <option value="en">🇬🇧 EN</option>
+                            <option value="es">🇪🇸 ES</option>
+                            <option value="de">🇩🇪 DE</option>
+                        </select>
+                    </div>
                     <div class="alphabounce">
                         <div id="content">
                             <div id="menu">
                                 <ul>
-                                    <li class="missions-link" href="/"><a>Missions</a></li>
-                                    <li class="active"><a href="/user">My page</a></li>
-                                    <li class="leaderboard"><a>Classement</a></li>
+                                    <li class="missions-link" href="/"><a data-i18n="menu_missions">Missions</a></li>
+                                    <li class="active"><a href="/user" data-i18n="menu_my_page">My page</a></li>
+                                    <li class="leaderboard"><a data-i18n="menu_ranking">Classement</a></li>
                                 </ul>
                             </div>
                             <div id="section">
@@ -57,7 +66,7 @@
                                             <a id="userName">{{playerNick}}</a>
                                         </div>
                                         <div class="coord">
-                                            <em>Position :</em>
+                                            <em data-i18n="user_position">Position :</em>
                                             <span id="userCoords" class="coord"></span>
                                         </div>
                                         <div class="date" style="display: none">
@@ -65,7 +74,7 @@
                                             <span>9999 days</span>
                                         </div>
                                         <div class="score">
-                                            <em>Exploration :</em>
+                                            <em data-i18n="user_exploration">Exploration :</em>
                                             <span id="userPlays"></span>
                                         </div>
                                     </div>
@@ -80,13 +89,9 @@
                     <div id="statusBar">
                         <div
                             class="fuel"
-                            onmouseover="
-                                mt.js.Tip.show(
-                                    this,
-                                    '2403 capsules d\'<strong>hydrogène</strong> (parties)<em><img src=\'/img/icons/small_fuel_free.gif\' alt=\'\'/>x3 (quotidiennes) <img src=\'/img/icons/small_fuel.gif\' alt=\'\'/>x2400 (permanentes)</em>',
-                                    null,
-                                )
-                            "
+                            tooltipContent="2403 capsules d'&lt;strong&gt;hydrogène&lt;/strong&gt; (parties)&lt;em&gt;&lt;img src='/img/icons/small_fuel_free.gif' alt=''/&gt;x3 (quotidiennes) &lt;img src='/img/icons/small_fuel.gif' alt=''/&gt;x2400 (permanentes)&lt;/em&gt;"
+                            data-i18n-tip="fuel_tooltip"
+                            onmouseover="mt.js.Tip.show(this, this.getAttribute('tooltipContent'), null)"
                             onmouseout="mt.js.Tip.hide()"
                         >
                             <div class="bg">
@@ -136,17 +141,19 @@
                         </div>
                         <div
                             class="money"
-                            onmouseover="mt.js.Tip.show(this, '<strong>Minerai</strong> récolté<em>Utilisez-le chez les marchands</em>', null)"
+                            tooltipContent="&lt;strong&gt;Minerai&lt;/strong&gt; récolté&lt;em&gt;Utilisez-le chez les marchands&lt;/em&gt;"
+                            data-i18n-tip="mineral_tooltip"
+                            onmouseover="mt.js.Tip.show(this, this.getAttribute('tooltipContent'), null)"
                             onmouseout="mt.js.Tip.hide()"
                         >
                             <span id="mineral">{{minerals}}</span>
                         </div>
                     </div>
                     <div onclick="document.getElementById('iframe').src = '/help'" id="help">
-                        <div class="use">Utiliser une option en jeu</div>
-                        <div class="missile">Missile</div>
-                        <div class="pause">Pause<em>(+ Options)</em></div>
-                        <a href="/help" class="help" target="iframe">Aide</a>
+                        <div class="use" data-i18n="help_use_option">Utiliser une option en jeu</div>
+                        <div class="missile" data-i18n="help_missile">Missile</div>
+                        <div class="pause" data-i18n="help_pause">Pause<em>(+ Options)</em></div>
+                        <a href="/help" class="help" target="iframe" data-i18n="help_link">Aide</a>
                     </div>
                     <div id="client">
                         <div class="swf" id="swf_game">
@@ -157,16 +164,8 @@
             </div>
             <div style="display: flex">
                 <div class="footer" style="padding: 20px">
-                    <span style="color: #696969">ID du joueur connecté : {{playerId}} - Pseudo: {{playerNick}}</span>
-                    - <a href="/logout">Déconnexion</a>
-                </div>
-                <div id="div_select" class="footer" style="padding: 20px">
-                    <select name="language" id="language">
-                        <option value="fr">🇫🇷Fr</option>
-                        <option value="es">🇪🇸Es</option>
-                        <option value="en">🇬🇧En</option>
-                        <option value="de">🇩🇪De</option>
-                    </select>
+                    <span style="color: #696969"><span data-i18n="footer_player_id">ID du joueur connecté :</span> {{playerId}} - <span data-i18n="footer_player_nick">Pseudo :</span> {{playerNick}}</span>
+                    - <a href="/logout" data-i18n="logout">Déconnexion</a>
                 </div>
             </div>
         </div>
@@ -192,17 +191,19 @@
                 return null;
             }
             window.addEventListener("DOMContentLoaded", () => {
-                var cookie_language = get_cookie("language");
-                if (cookie_language) {
-                    const selectElement = document.getElementById("language");
-                    if (selectElement) {
-                        selectElement.value = cookie_language;
-                        selectElement.dispatchEvent(new Event("change"));
-                    }
+                const selectElement = document.getElementById("language");
+                var language = get_cookie("language");
+                if (!language && selectElement) {
+                    const browserLanguage = (navigator.language || "").slice(0, 2).toLowerCase();
+                    const available = Array.from(selectElement.options).map((o) => o.value);
+                    language = available.includes(browserLanguage) ? browserLanguage : "en";
+                }
+                if (language && selectElement) {
+                    selectElement.value = language;
                 }
                 const select_language = document.querySelector("#language");
                 select_language.addEventListener("change", (target) => {
-                    document.cookie = `language=${select_language.value}; path=/`;
+                    document.cookie = `language=${select_language.value}; path=/; max-age=31536000`;
                     //TODO. prevent reload if user is playing a game
                     window.location.reload();
                 });

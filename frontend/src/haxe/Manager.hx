@@ -51,7 +51,11 @@ class Manager { // }
 		var bg = dm.attach("mcManagerBg", DP_BG);
 
 		// LANG. based on cookie
-		var language = (Cookie.get("language") != null) ? Cookie.get("language") : 'fr';
+		var language = Cookie.get("language");
+		if (language == null) {
+			var browserLanguage = Browser.navigator.language.substr(0, 2).toLowerCase();
+			language = ["fr", "en", "es", "de"].contains(browserLanguage) ? browserLanguage : "en";
+		}
 		Text.setLang(language);
 
 		// PLANET

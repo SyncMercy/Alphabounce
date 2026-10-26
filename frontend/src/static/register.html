@@ -14,6 +14,14 @@
         <div id="siteBg">
             <div id="site">
                 <div id="center">
+                    <div id="topBar">
+                        <select name="language" id="language" title="Language">
+                            <option value="fr">🇫🇷 FR</option>
+                            <option value="en">🇬🇧 EN</option>
+                            <option value="es">🇪🇸 ES</option>
+                            <option value="de">🇩🇪 DE</option>
+                        </select>
+                    </div>
                     <div class="alphabounce">
                         <div id="content">
                             <div id="section" class="register">
@@ -42,14 +50,6 @@
                     Tous droits reservés -
                     <a href="https://github.com/motion-twin/WebGamesArchives">Motion Twin</a>
                 </div>
-                <div id="div_select" class="footer" style="padding: 20px">
-                    <select name="language" id="language">
-                        <option value="fr">🇫🇷Fr</option>
-                        <option value="es">🇪🇸Es</option>
-                        <option value="en">🇬🇧En</option>
-                        <option value="de">🇩🇪De</option>
-                    </select>
-                </div>
             </div>
             <script type="module">
                 import EtwinBar from "/etwinbar/js/etwinBar.js";
@@ -69,17 +69,19 @@
                     return null;
                 }
                 window.addEventListener("DOMContentLoaded", () => {
-                    var cookie_language = get_cookie("language");
-                    if (cookie_language) {
-                        const selectElement = document.getElementById("language");
-                        if (selectElement) {
-                            selectElement.value = cookie_language;
-                            selectElement.dispatchEvent(new Event("change"));
-                        }
+                    const selectElement = document.getElementById("language");
+                    var language = get_cookie("language");
+                    if (!language && selectElement) {
+                        const browserLanguage = (navigator.language || "").slice(0, 2).toLowerCase();
+                        const available = Array.from(selectElement.options).map((o) => o.value);
+                        language = available.includes(browserLanguage) ? browserLanguage : "en";
+                    }
+                    if (language && selectElement) {
+                        selectElement.value = language;
                     }
                     const select_language = document.querySelector("#language");
                     select_language.addEventListener("change", (target) => {
-                        document.cookie = `language=${select_language.value}; path=/`;
+                        document.cookie = `language=${select_language.value}; path=/; max-age=31536000`;
                         //TODO. prevent reload if user is playing a game
                         window.location.reload();
                     });

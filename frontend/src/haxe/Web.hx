@@ -21,6 +21,23 @@ class Web {
 
 		checkTasks();
 		bindMenu();
+		translatePage();
+	}
+
+	// Fills elements marked with data-i18n / data-i18n-tip from the current language WEB_TEXTS
+	static private function translatePage() {
+		var texts = Text.get.WEB_TEXTS;
+		document.title = texts.get("page_title");
+		var els = document.querySelectorAll("[data-i18n]");
+		for (i in 0...els.length) {
+			var el:js.html.Element = cast els[i];
+			el.innerHTML = texts.get(el.getAttribute("data-i18n"));
+		}
+		var tips = document.querySelectorAll("[data-i18n-tip]");
+		for (i in 0...tips.length) {
+			var el:js.html.Element = cast tips[i];
+			el.setAttribute("tooltipContent", texts.get(el.getAttribute("data-i18n-tip")));
+		}
 	}
 
 	@:jsasync static private function loadSection(section:String, li:LIElement) {
@@ -45,15 +62,16 @@ class Web {
 
 	static private function initRanking() {
 		var content = document.getElementById("section");
+		var texts = Text.get.WEB_TEXTS;
 		content.classList.add("ranking");
-		content.innerHTML = "<h2>Chargement du classement...</h2><h3></h3>";
+		content.innerHTML = '<h2>${texts.get("ranking_loading")}</h2><h3></h3>';
 		loadRanking().then((r:Dynamic) -> {
 			if (r.error != null) {
-				content.querySelector("h2").innerText = "Erreur lors du chargement du classement";
+				content.querySelector("h2").innerText = texts.get("ranking_error");
 			} else {
 				var ranking:Array<PlayerRanking> = r;
-				content.querySelector("h2").innerText = "Classement des mineurs";
-				content.querySelector("h3").innerText = "Mis à jour toutes les 3 minutes";
+				content.querySelector("h2").innerText = texts.get("ranking_title");
+				content.querySelector("h3").innerText = texts.get("ranking_update");
 				var ol = document.createOListElement();
 				ol.classList.add("ranking");
 				for (i in 0...ranking.length) {
@@ -83,14 +101,15 @@ class Web {
 
 	static private function initMissionsPage() {
 		var content = document.getElementById("section");
+		var texts = Text.get.WEB_TEXTS;
 		content.innerHTML = '
 		<div id="currentMissionsTab">
 			<div id="currentMissions">{{missions}}</div>
-			<a onClick="Alphabounce.showTab(\'missionsHistoryTab\')" class="button">Historique</a>
+			<a onClick="Alphabounce.showTab(\'missionsHistoryTab\')" class="button" data-i18n="btn_history">${texts.get("btn_history")}</a>
 		</div>
 		<div id="missionsHistoryTab" style="display: none">
 			<div id="finishedMissions">{{finishedMissions}}</div>
-			<a onClick="Alphabounce.showTab(\'currentMissionsTab\')" class="button">Missions en cours</a>
+			<a onClick="Alphabounce.showTab(\'currentMissionsTab\')" class="button" data-i18n="btn_current_missions">${texts.get("btn_current_missions")}</a>
 		</div>';
 
 		createMissionList();
