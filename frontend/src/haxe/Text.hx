@@ -2,16 +2,14 @@ class Text {//}
 
 	static var initialized = false;
 	public static var get = TextFr;
-
 	public static function setLang( lang:String ){
 		get = switch (lang){
 			case "fr": cast TextFr;
-			case "en": cast haxe.Unserializer.run(haxe.Resource.getString("TextEn"));
-			case "es": cast haxe.Unserializer.run(haxe.Resource.getString("TextEs"));
-			case "de": cast haxe.Unserializer.run(haxe.Resource.getString("TextDe"));
+			case "en": cast TextEn;
+			case "es": cast TextEs;
+			case "de": cast TextDe;
 			default:   cast TextFr;
 		}
-		
 		if (initialized)
 			return;
 
@@ -19,7 +17,6 @@ class Text {//}
 			var id = MissionInfo.MISSILE+(i+1);
 			get.ITEM_NAMES.insert(id, "Missile "+(i+2));
 		}
-
 		initialized = true;
 	}
 }

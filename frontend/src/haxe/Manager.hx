@@ -5,6 +5,8 @@ import js.Browser;
 import haxe.PosInfos;
 import pixi.core.text.Text;
 import pixi.core.Application;
+import js.html.URLSearchParams;
+import js.Cookie;
 
 class AnonSprite10003040 extends display.ASprite {
 	public var field:pixi.core.text.Text;
@@ -48,8 +50,9 @@ class Manager { // }
 		dm = new mt.DepthManager(root);
 		var bg = dm.attach("mcManagerBg", DP_BG);
 
-		// LANG
-		// Text.setLang(Reflect.field(flash.Lib._root, "lang"));
+		// LANG. based on cookie
+		var language = (Cookie.get("language") != null) ? Cookie.get("language") : 'fr';
+		Text.setLang(language);
 
 		// PLANET
 		loadPlanet();

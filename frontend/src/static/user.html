@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
@@ -9,8 +9,8 @@
         <script src="https://cdn.jsdelivr.net/npm/pixi-filters@5.0.0/dist/browser/pixi-filters.min.js"></script>
         <link href="style.min.css" type="text/css" rel="stylesheet" />
         <link href="style.css?v=2" rel="stylesheet" />
-        <script src="app.js?v=5"></script>
     </head>
+
     <body id="global">
         <div id="siteBg">
             <div id="site">
@@ -21,7 +21,11 @@
                             <a
                                 href="#"
                                 class="button"
-                                onclick="document.getElementById('pop').style.display='none'; Manager._main.continueTasks(); return false;"
+                                onclick="
+                                    document.getElementById('pop').style.display = 'none';
+                                    Manager._main.continueTasks();
+                                    return false;
+                                "
                                 title="Cliquez pour fermer"
                                 >Valider</a
                             >
@@ -35,44 +39,54 @@
                         <div id="content">
                             <div id="menu">
                                 <ul>
-                                    <li><a href="/">Missions</a></li>
+                                    <li class="missions-link" href="/"><a>Missions</a></li>
                                     <li class="active"><a href="/user">My page</a></li>
+                                    <li class="leaderboard"><a>Classement</a></li>
                                 </ul>
                             </div>
                             <div id="section">
                                 <div class="user">
                                     <div class="card">
-                                        <div class="name" id="userRank"
-                                        onmouseover="mt.js.Tip.show(this, this.getAttribute('tooltipContent'), null)"
-                                        onmouseout="mt.js.Tip.hide()">
-                                            <img id="userRankImg" src="img/icons/rank_0.gif">
+                                        <div
+                                            class="name"
+                                            id="userRank"
+                                            onmouseover="mt.js.Tip.show(this, this.getAttribute('tooltipContent'), null)"
+                                            onmouseout="mt.js.Tip.hide()"
+                                        >
+                                            <img id="userRankImg" src="img/icons/rank_0.gif" />
                                             <a id="userName">{{playerNick}}</a>
                                         </div>
                                         <div class="coord">
                                             <em>Position :</em>
                                             <span id="userCoords" class="coord"></span>
                                         </div>
-                                        <div class="date" style="display: none;">
+                                        <div class="date" style="display: none">
                                             <em>Been a prisoneer for :</em>
                                             <span>9999 days</span>
                                         </div>
                                         <div class="score">
                                             <em>Exploration :</em>
-                                            <span id="userPlays" ></span>
+                                            <span id="userPlays"></span>
                                         </div>
                                     </div>
-                                    <img src="img/design/inventaire_vide.png" style="width: 462px; filter:grayscale(100%)">
+                                    <img src="img/design/inventaire_vide.png" style="width: 462px; filter: grayscale(100%)" />
                                     <p>PlayerInventory.swf is not yet implemented</p>
                                     <!-- TODO SWF ! -->
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div onclick="document.location = '/';" id="banner"></div>
+                    <div onclick="document.location = '/'" id="banner"></div>
                     <div id="statusBar">
                         <div
                             class="fuel"
-                            onmouseover="mt.js.Tip.show(this,'2403 capsules d\'<strong>hydrogène</strong> (parties)<em><img src=\'/img/icons/small_fuel_free.gif\' alt=\'\'/>x3 (quotidiennes) <img src=\'/img/icons/small_fuel.gif\' alt=\'\'/>x2400 (permanentes)</em>',null)"
+                            onmouseover="
+                                mt.js.Tip.show(
+                                    this,
+                                    '2403 capsules d\'<strong>hydrogène</strong> (parties)<em><img src=\'/img/icons/small_fuel_free.gif\' alt=\'\'/>x3 (quotidiennes) <img src=\'/img/icons/small_fuel.gif\' alt=\'\'/>x2400 (permanentes)</em>',
+                                    null,
+                                )
+                            "
                             onmouseout="mt.js.Tip.hide()"
                         >
                             <div class="bg">
@@ -122,13 +136,13 @@
                         </div>
                         <div
                             class="money"
-                            onmouseover="mt.js.Tip.show(this,'<strong>Minerai</strong> récolté<em>Utilisez-le chez les marchands</em>',null)"
+                            onmouseover="mt.js.Tip.show(this, '<strong>Minerai</strong> récolté<em>Utilisez-le chez les marchands</em>', null)"
                             onmouseout="mt.js.Tip.hide()"
                         >
                             <span id="mineral">{{minerals}}</span>
                         </div>
                     </div>
-                    <div onclick="document.getElementById('iframe').src='/help'" id="help">
+                    <div onclick="document.getElementById('iframe').src = '/help'" id="help">
                         <div class="use">Utiliser une option en jeu</div>
                         <div class="missile">Missile</div>
                         <div class="pause">Pause<em>(+ Options)</em></div>
@@ -141,12 +155,19 @@
                     </div>
                 </div>
             </div>
-            <div class="footer" style="padding: 20px">
-                Tous droits reservés -
-                <a href="https://github.com/motion-twin/WebGamesArchives">Motion Twin</a>
-                -
-                <span style="color: #696969">ID du joueur connecté : {{playerId}} - {{playerNick}}</span>
-                - <a href="/logout">Déconnexion</a> - Rejoignez nous sur <a href="https://discord.com/invite/ERc3svy/">Discord</a>
+            <div style="display: flex">
+                <div class="footer" style="padding: 20px">
+                    <span style="color: #696969">ID du joueur connecté : {{playerId}} - Pseudo: {{playerNick}}</span>
+                    - <a href="/logout">Déconnexion</a>
+                </div>
+                <div id="div_select" class="footer" style="padding: 20px">
+                    <select name="language" id="language">
+                        <option value="fr">🇫🇷Fr</option>
+                        <option value="es">🇪🇸Es</option>
+                        <option value="en">🇬🇧En</option>
+                        <option value="de">🇩🇪De</option>
+                    </select>
+                </div>
             </div>
         </div>
         <script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js"></script>
@@ -158,6 +179,36 @@
             };
             WebFont.load(WebFontConfig);
         </script>
+        <script>
+            function get_cookie(cookie_name) {
+                let cookie_name_EQ = cookie_name + "=";
+                let array_cookies = document.cookie.split(";");
+                for (let i = 0; i < array_cookies.length; i++) {
+                    let cookie = array_cookies[i].trim().split('"')[0];
+                    if (cookie.indexOf(cookie_name_EQ) === 0) {
+                        return cookie.split("=")[1];
+                    }
+                }
+                return null;
+            }
+            window.addEventListener("DOMContentLoaded", () => {
+                var cookie_language = get_cookie("language");
+                if (cookie_language) {
+                    const selectElement = document.getElementById("language");
+                    if (selectElement) {
+                        selectElement.value = cookie_language;
+                        selectElement.dispatchEvent(new Event("change"));
+                    }
+                }
+                const select_language = document.querySelector("#language");
+                select_language.addEventListener("change", (target) => {
+                    document.cookie = `language=${select_language.value}; path=/`;
+                    //TODO. prevent reload if user is playing a game
+                    window.location.reload();
+                });
+            });
+        </script>
         <script src="frontend.js?v=5"></script>
+        <script src="app.js?v=5"></script>
     </body>
 </html>
