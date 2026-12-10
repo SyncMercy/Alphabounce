@@ -10,7 +10,9 @@
     "build": "yarn run build:backend && yarn run build:frontend",
     "build:backend": "cd ./backend/ && yarn run build",
     "build:frontend": "cd ./frontend/ && yarn run build",
-    "start": "yarn run build && cd ./backend/ && yarn run run"
+    "start": "yarn run build && cd ./backend/ && yarn run run",
+    "katal:build": "haxelib install haxelib.json --always && yarn run build",
+    "katal:start": "node --env-file=.env ./backend/build/backend.js"
   },
   "licenses": [
     {

@@ -25,11 +25,12 @@ using Std;
 using jsasync.JSAsyncTools;
 
 class Api implements IJSAsync {
-	static private var JWT_KEY = "REPLACE_IN_PRODUCTION";
-	static private var CLIENT_SECRET = "REPLACE_IN_PRODUCTION";
-	static private var CLIENT_ID = "alphabounce_beta@clients";
-	static private var REDIRECT_URI = "https://ab.blue112.eu/oauth/callback";
-	static private var ET_URI = "https://eternaltwin.org";
+	// Initialized from `Config` in `main`
+	static private var JWT_KEY:String;
+	static private var CLIENT_SECRET:String;
+	static private var CLIENT_ID:String;
+	static private var REDIRECT_URI:String;
+	static private var ET_URI:String;
 
 	static inline private var MAX_PLAYER_UID = 0x7F030101;
 
@@ -550,13 +551,15 @@ class Api implements IJSAsync {
 		var registerHtml:String = Fs.readFileSync(registerHtmlPath, {encoding: "utf-8"});
 		var indexTemplate:String = Fs.readFileSync(indexTemplatePath, {encoding: "utf-8"});
 
-		CLIENT_SECRET = Node.process.env.get("client_secret");
-		JWT_KEY = Node.process.env.get("JWT_KEY");
+		CLIENT_ID = Config.GLOBAL.eternaltwinClientId;
+		CLIENT_SECRET = Config.GLOBAL.eternaltwinClientSecret;
+		REDIRECT_URI = Config.GLOBAL.oauthCallbackUri();
+		ET_URI = Config.GLOBAL.eternaltwinUri;
+		JWT_KEY = Config.GLOBAL.jwtKey;
 		if (JWT_KEY == null) {
 			JWT_KEY = Crypto.randomBytes(32).toString('hex');
 		}
 
-		var port = 8001;
 		var app = new Express();
 
 		app.disable("x-powered-by");

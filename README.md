@@ -77,7 +77,24 @@ not yet exposed.
 Alphabounce may be configured using the following environment variables:
 - `NODE_ENV`: if set to `production`, use more caching and enable optimizations
   in dependencies. Default: unset.
-- `ALPHABOUNCE_REDIS_HOST`: hostname of the Redis database. Default: `redis`.
+- `PORT`: TCP port of the HTTP server. Default: `8001`.
+- `ALPHABOUNCE_REDIS_HOST` (or `REDIS_HOST`): hostname of the Redis database. Default: `redis`.
+- `REDIS_PORT`: port of the Redis database. Default: `6379`.
+- `REDIS_USERNAME` / `REDIS_PASSWORD`: Redis ACL credentials. Default: unset.
+- `ALPHABOUNCE_REDIS_NAMESPACE`: prefix of every Redis key (`<namespace>:...`).
+  Default: `alphabounce`.
+- `SELF_URL`: public URL of the server, used for the OAuth callback.
+  Default: `https://ab.blue112.eu`.
+- `ETERNALTWIN_URL`: Eternaltwin server used for authentication. Default: `https://eternaltwin.org`.
+- `ETERNALTWIN_CLIENT_ID`: OAuth client id. Default: `alphabounce_beta@clients`.
+- `ETERNALTWIN_CLIENT_SECRET` (or `client_secret`): OAuth client secret.
+- `JWT_KEY`: key signing session tokens. Default: random on each boot.
+
+### Katal
+
+On Eternaltwin servers, AlphaBounce is deployed by [Katal](https://gitlab.com/eternaltwin/katal),
+which writes the variables above to `.env` and uses the `katal:build` and
+`katal:start` scripts of `package.json`.
 
 ## License
 
