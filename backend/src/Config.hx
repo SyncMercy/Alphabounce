@@ -200,6 +200,7 @@ class Config {
 	 * Load the configuration from the current environment.
 	 */
 	public static function load():Config {
+		loadDotEnv();
 		var nodeEnv = Sys.getEnv("NODE_ENV");
 		var isProd = nodeEnv == "production";
 		var config:Config = new Config(isProd);
@@ -244,6 +245,27 @@ class Config {
 		config.eternaltwinClientSecret = clientSecret;
 		config.jwtKey = env("JWT_KEY");
 		return config;
+	}
+
+	/**
+	 * Load the `.env` file at the repository root (next to `build/`), if any,
+	 * into the process environment.
+	 *
+	 * Variables already set in the environment take priority over the file.
+	 * Katal writes this file with the deployment settings (`SELF_URL`,
+	 * `ETERNALTWIN_*`, `REDIS_*`, ...) but starts `build/main.js` directly.
+	 */
+	private static function loadDotEnv():Void {
+		var dotEnv:String = Path.join(js.Node.__dirname, "../.env");
+		if (!Fs.existsSync(dotEnv)) {
+			return;
+		}
+		var process:Dynamic = js.Node.process;
+		if (process.loadEnvFile == null) {
+			throw 'cannot load $dotEnv: Node.js ${process.version} lacks process.loadEnvFile (requires 20.12+)';
+		}
+		process.loadEnvFile(dotEnv);
+		trace('loaded environment from $dotEnv');
 	}
 
 	/**

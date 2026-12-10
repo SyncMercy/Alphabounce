@@ -94,8 +94,12 @@ Alphabounce may be configured using the following environment variables:
 ### Katal
 
 On Eternaltwin servers, AlphaBounce is deployed by [Katal](https://gitlab.com/eternaltwin/katal),
-which writes the variables above to `.env` and uses the `katal:build` and
-`katal:start` scripts of `package.json`.
+which writes the variables above to `.env` at the repository root. Katal builds
+with the `katal:build` script of `package.json` and runs `build/main.js`.
+
+On startup, the backend loads the `.env` file at the repository root, if any
+(variables already set in the environment take priority). This requires
+Node.js 20.12 or later.
 
 ## License
 
