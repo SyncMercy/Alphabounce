@@ -9,7 +9,7 @@
   "scripts": {
     "build": "haxe build.hxml",
     "start": "yarn run build && yarn run run",
-    "run": "node ./build/backend.js"
+    "run": "node ../build/main.js"
   },
   "licenses": [
     {

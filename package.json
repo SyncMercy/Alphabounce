@@ -12,7 +12,7 @@
     "build:frontend": "cd ./frontend/ && yarn run build",
     "start": "yarn run build && cd ./backend/ && yarn run run",
     "katal:build": "haxelib install haxelib.json --always && yarn run build",
-    "katal:start": "node --env-file=.env ./backend/build/backend.js"
+    "katal:start": "node --env-file=.env ./build/main.js"
   },
   "licenses": [
     {
@@ -23,7 +23,7 @@
   "engines": {
     "node": ">=20.15.1"
   },
-  "type": "module",
+  "type": "commonjs",
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "^6.13.1",
     "@typescript-eslint/parser": "^6.13.1",

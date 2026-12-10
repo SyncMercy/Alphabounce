@@ -22,7 +22,7 @@ class Config {
 	/**
 	 * Absolute path to the root directory of the backend build.
 	 *
-	 * This is the directory containing the built `backend.js` file.
+	 * This is the directory containing the built `main.js` file (`build/`).
 	 *
 	 * Default: directory containing the built Node script.
 	 */
@@ -34,14 +34,14 @@ class Config {
 	 * This is the directory containing the built `frontend.js` file as well
 	 * as static resources such as images or HTML files.
 	 *
-	 * Default: computed from `backendRoot` as `$backendRoot/../../frontend/build`.
+	 * Default: computed from `backendRoot` as `$backendRoot/../public`.
 	 */
 	public var frontendRoot(default, null):String;
 
 	/**
 	 * Absolute path to the root directory of the static content for the frontend. Used on local development.
 	 *
-	 * Default: computed from `backendRoot` as `$backendRoot/../../frontend/src/static`.
+	 * Default: computed from `backendRoot` as `$backendRoot/../frontend/src/static`.
 	 */
 	public var frontendStaticLocal(default, null):String;
 
@@ -146,9 +146,9 @@ class Config {
 	 */
 	private function new(isProd:Bool) {
 		var backendRoot:String = js.Node.__dirname;
-		var frontendRoot:String = Fs.realpathSync(Path.join(backendRoot, "../../frontend/build"));
+		var frontendRoot:String = Fs.realpathSync(Path.join(backendRoot, "../public"));
 		try {
-			this.frontendStaticLocal = Fs.realpathSync(Path.join(backendRoot, "../../frontend/src/static"));
+			this.frontendStaticLocal = Fs.realpathSync(Path.join(backendRoot, "../frontend/src/static"));
 		} catch (e:Dynamic) {
 			this.frontendStaticLocal = null;
 		}

@@ -38,8 +38,9 @@ The repo is organized around 3 main directories:
 - `frontend` contains the static files and game code: everything used by the browser
 
 The haxe build commands are configured with the `build.hxml` files in their
-respective directories. Overall build orchestration is handled using Node
-scripts. You can execute scripts with `yarn run <scriptName>` in the same
+respective directories. The backend is built to `build/main.js` and the
+frontend (game code and static files) to `public/`. Overall build
+orchestration is handled using Node scripts. You can execute scripts with `yarn run <scriptName>` in the same
 directory as the corresponding `package.json`.
 
 The following scripts are defined:
