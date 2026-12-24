@@ -6,4 +6,4 @@
 --main Manager
 --define prod
 --debug
---js ./build/frontend.js
+--js ../public/frontend.js

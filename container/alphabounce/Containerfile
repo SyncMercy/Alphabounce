@@ -39,12 +39,12 @@ FROM docker.io/library/node:20.15.1-alpine3.20 AS alphabounce
 
 WORKDIR "/alphabounce/"
 
-COPY --from="build" ["/alphabounce/backend/build/", "./backend/build/"]
+COPY --from="build" ["/alphabounce/build/", "./build/"]
 COPY --from="build" ["/alphabounce/backend/package.json", "./backend/"]
-COPY --from="build" ["/alphabounce/frontend/build/", "./frontend/build/"]
+COPY --from="build" ["/alphabounce/public/", "./public/"]
 COPY --from="build" ["/alphabounce/frontend/package.json", "./frontend/"]
 COPY --from="build" ["/alphabounce/node_modules/", "./node_modules/"]
 COPY --from="build" ["/alphabounce/package.json", "./"]
 
 EXPOSE 8001/tcp
-CMD ["node", "/alphabounce/backend/build/backend.js"]
+CMD ["node", "/alphabounce/build/main.js"]

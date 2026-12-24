@@ -9,7 +9,7 @@
   "scripts": {
     "build": "yarn run build:haxe && yarn run build:static",
     "build:haxe": "haxe build.hxml",
-    "build:static": "mkdir -p ./build/ && cp -r ./src/static/* ./build/"
+    "build:static": "mkdir -p ../public/ && cp -r ./src/static/* ../public/"
   },
   "licenses": [
     {

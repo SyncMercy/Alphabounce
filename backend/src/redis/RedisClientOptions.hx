@@ -3,9 +3,13 @@ package redis;
 /**
  * Partial type definitions for `RedisClientOptions`
  *
- * See: <https://github.com/redis/node-redis/blob/master/packages/client/lib/client/index.ts>
+ * See: <https://github.com/redis/node-redis/blob/redis%404.7.0/packages/client/lib/client/index.ts>
  */
 typedef RedisClientOptions = {
-	?host: String,
-	?port: Int,
+	?socket: {
+		?host: String,
+		?port: Int,
+	},
+	?username: String,
+	?password: String,
 };

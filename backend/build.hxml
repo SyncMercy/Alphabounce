@@ -7,4 +7,4 @@
 --main Api
 -D SERVER=1
 --debug
---js ./build/backend.js
+--js ../build/main.js
