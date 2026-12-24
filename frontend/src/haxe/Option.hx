@@ -256,11 +256,7 @@ class Option extends Phys { // }
 
 		if (flItem) {
 			Game.me.flItemCollected = true;
-			var text = if (id < 18) {
-				Text.get.ITEM_NAMES[id];
-			} else if (id > 58) {
-				Text.get.ITEM_NAMES[id - 39];
-			} else '${Text.get.ITEM_NAMES[19]} ${id - 18}';
+			var text = Text.get.ITEM_NAMES[id];
 			Game.me.newTitle(text.toUpperCase(), 0x000044, null, 60);
 		} else {
 			Game.me.getOption(id);
