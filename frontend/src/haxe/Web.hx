@@ -12,12 +12,14 @@ import Protocol;
 using Lambda;
 
 class Web {
+	static var currentSection:String = null;
+
 	static public function initCurrentPage() {
-		if (location.pathname.contains("user")) {
-			initUserPage();
-		} else {
-			initMissionsPage();
-		}
+		// First load: /user opens the player page, everything else the missions.
+		// Later calls (e.g. after finishing a level) keep the currently active tab.
+		if (currentSection == null)
+			currentSection = location.pathname.contains("user") ? "user" : "missions";
+		showSection(currentSection);
 
 		checkTasks();
 		bindMenu();
@@ -40,14 +42,23 @@ class Web {
 		}
 	}
 
-	@:jsasync static private function loadSection(section:String, li:LIElement) {
-		// Mark other links as inactive
+	static private function activateMenuTab(li:LIElement) {
 		var menu = document.querySelector("#menu");
 		var active = menu.querySelector("li.active");
 		if (active != null)
 			active.classList.remove("active");
 
-		li.classList.add("active");
+		if (li != null)
+			li.classList.add("active");
+	}
+
+	@:jsasync static private function loadSection(section:String, li:LIElement) {
+		activateMenuTab(li);
+		showSection(section);
+	}
+
+	static private function showSection(section:String) {
+		currentSection = section;
 
 		var content = document.getElementById("section");
 		content.className = "";
@@ -57,6 +68,8 @@ class Web {
 			initMissionsPage();
 		} else if (section == "leaderboard") {
 			initRanking();
+		} else if (section == "user") {
+			initUserSection();
 		}
 	}
 
@@ -97,6 +110,7 @@ class Web {
 		var menu = document.querySelector("#menu");
 		menu.querySelector("li.leaderboard").addEventListener('click', loadSection.bind("leaderboard", cast menu.querySelector("li.leaderboard")));
 		menu.querySelector("li.missions-link").addEventListener('click', loadSection.bind("missions", cast menu.querySelector("li.missions-link")));
+		menu.querySelector("li.user-link").addEventListener('click', loadSection.bind("user", cast menu.querySelector("li.user-link")));
 	}
 
 	static private function initMissionsPage() {
@@ -115,6 +129,37 @@ class Web {
 		createMissionList();
 	}
 
+	static private function initUserSection() {
+		var content = document.getElementById("section");
+		var texts = Text.get.WEB_TEXTS;
+		content.classList.add("user");
+		content.innerHTML = '
+		<div class="card">
+			<div class="name" id="userRank"
+			onmouseover="mt.js.Tip.show(this, this.getAttribute(\'tooltipContent\'), null)"
+			onmouseout="mt.js.Tip.hide()">
+				<img id="userRankImg" src="img/icons/rank_0.gif">
+				<a id="userName">${Cs.pi.nick.htmlEscape()}</a>
+			</div>
+			<div class="coord">
+				<em data-i18n="user_position">${texts.get("user_position")}</em>
+				<span id="userCoords" class="coord"></span>
+			</div>
+			<div class="date">
+				<em data-i18n="user_prisoner_since">${texts.get("user_prisoner_since")}</em>
+				<span id="userDays"></span>
+			</div>
+			<div class="score">
+				<em data-i18n="user_exploration">${texts.get("user_exploration")}</em>
+				<span id="userPlays"></span>
+			</div>
+		</div>
+		<canvas id="inventory" width="460" height="320" style="width: 460px; height: 320px; display: block; margin-top: 4px;"></canvas>';
+
+		initUserPage();
+		Inventory.init();
+	}
+
 	static private function initUserPage() {
 		var playerInfo = Cs.pi;
 
@@ -127,6 +172,11 @@ class Web {
 
 		var coordinates = document.getElementById("userCoords");
 		coordinates.innerHTML = "[" + playerInfo.x + "][" + playerInfo.y + "]";
+
+		var days = document.getElementById("userDays");
+		var texts = Text.get.WEB_TEXTS;
+		var daysOwned = playerInfo.createdAt > 0 ? Math.floor((Date.now().getTime() / 1000 - playerInfo.createdAt) / (60 * 60 * 24)) : 0;
+		days.innerHTML = Std.string(daysOwned) + " " + texts.get(daysOwned > 1 ? "user_days" : "user_day");
 
 		var plays = document.getElementById("userPlays");
 		plays.innerHTML = Std.string(playerInfo.plays);

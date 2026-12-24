@@ -481,6 +481,122 @@ class Api implements IJSAsync {
 		res.end('Username = $username, user_id = $user_id');
 	}
 
+	@:jsasync static function debugSetPlayerInfos(req:ExpressRequest, res:ExpressResponse, next:?Dynamic->Void) {
+		var uid = req.query.uid;
+		var ids:String = req.query.ids;
+		var removeIds:String = req.query.removeIds;
+		var shopIds:String = req.query.shopIds;
+		var removeShopIds:String = req.query.removeShopIds;
+		var missileMax:String = req.query.missileMax;
+		var missile:String = req.query.missile;
+		var engine:String = req.query.engine;
+		var radar:String = req.query.radar;
+		var drone:String = req.query.drone;
+		var comp:String = req.query.comp;
+		var x:String = req.query.x;
+		var y:String = req.query.y;
+		var travelNames:String = req.query.travelNames;
+		var clearTravel:String = req.query.clearTravel;
+
+		var pi = getUserInfos(uid).jsawait();
+		if (pi == null) {
+			res.json({status: "Error", message: "Unknown user"});
+			return;
+		}
+
+		if (ids != null && ids.length > 0) {
+			for (idStr in ids.split(",")) {
+				var id = Std.parseInt(idStr);
+				if (id != null)
+					pi.items[id] = MissionInfo.COLLECTED;
+			}
+		}
+
+		if (removeIds != null && removeIds.length > 0) {
+			for (idStr in removeIds.split(",")) {
+				var id = Std.parseInt(idStr);
+				if (id != null)
+					pi.items[id] = MissionInfo.INVISIBLE;
+			}
+		}
+
+		if (shopIds != null && shopIds.length > 0) {
+			for (idStr in shopIds.split(",")) {
+				var id = Std.parseInt(idStr);
+				if (id != null)
+					pi.shopItems[id] = 1;
+			}
+		}
+
+		if (removeShopIds != null && removeShopIds.length > 0) {
+			for (idStr in removeShopIds.split(",")) {
+				var id = Std.parseInt(idStr);
+				if (id != null)
+					pi.shopItems[id] = null;
+			}
+		}
+
+		if (missileMax != null)
+			pi.missileMax = Std.parseInt(missileMax);
+		if (missile != null)
+			pi.missile = Std.parseInt(missile);
+		if (engine != null)
+			pi.engine = Std.parseInt(engine);
+		if (radar != null)
+			pi.radar = Std.parseInt(radar);
+		if (drone != null)
+			pi.drone = Std.parseInt(drone);
+
+		if (comp != null && comp.length > 0) {
+			for (pair in comp.split(",")) {
+				var parts = pair.split(":");
+				var zone = Std.parseInt(parts[0]);
+				var squares = Std.parseInt(parts[1]);
+				if (zone != null && squares != null)
+					pi.comp[zone] = squares;
+			}
+		}
+
+		if (x != null)
+			pi.x = Std.parseInt(x);
+		if (y != null)
+			pi.y = Std.parseInt(y);
+
+		if (clearTravel != null)
+			pi.travel = [];
+
+		if (travelNames != null && travelNames.length > 0) {
+			for (name in travelNames.split(",")) {
+				pi.travel.push({
+					_name: name,
+					_sx: pi.x,
+					_sy: pi.y,
+					_ex: pi.x,
+					_ey: pi.y,
+					_start: 0,
+					_dest: 0,
+					_timestamp: Date.now().getTime()
+				});
+			}
+		}
+
+		writeUserInfos(pi).jsawait();
+		res.json({
+			status: "Ok",
+			items: pi.items,
+			shopItems: pi.shopItems,
+			missileMax: pi.missileMax,
+			missile: pi.missile,
+			engine: pi.engine,
+			radar: pi.radar,
+			drone: pi.drone,
+			comp: pi.comp,
+			x: pi.x,
+			y: pi.y,
+			travel: pi.travel
+		});
+	}
+
 	@:jsasync static function hxFetch(url, options:Dynamic):Promise<FetchResponse> {
 		return untyped fetch(url, options);
 	}
@@ -605,6 +721,7 @@ class Api implements IJSAsync {
 		if (Node.process.env.exists('LOCAL')) {
 			trace('[DEBUG] Using local config');
 			app.get("/oauth/fake", fakeLoginET); // Debug only
+			app.get("/debug/setPlayerInfos", debugSetPlayerInfos); // Debug only
 			if (Config.GLOBAL.frontendStaticLocal != null)
 				app.use(Express.staticServe(Config.GLOBAL.frontendStaticLocal));
 		}
