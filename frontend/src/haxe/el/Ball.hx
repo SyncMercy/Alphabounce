@@ -115,6 +115,13 @@ class Ball extends Element { // }
 		}
 
 		super.update();
+		// A collision can destroy this ball (a shade ball hitting a block or the
+		// ceiling, or any ball hitting a DEATH block). If it was the last ball,
+		// destroy() -> killPad() sets Game.me.pad to null, and checkPad() below
+		// would then crash reading pad.y. Stop updating a ball that is gone.
+		if (Game.me.pad == null || Game.me.balls.indexOf(this) < 0)
+			return;
+
 		// CHECK PAD
 		checkPad();
 
