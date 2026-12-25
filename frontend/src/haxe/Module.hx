@@ -159,7 +159,18 @@ class Module { // }
 					font: "GAU_font_cube_B"
 				});
 				tf.scale.set(3.33, 3.33);
+				// The banner is drawn at 3.33x, and the page may zoom the canvas up to 1.5x.
+				// Rasterize the glyphs (and the glow) densely enough that the upscale stays sharp.
+				var px = js.Browser.window.devicePixelRatio;
+				if (px == null || px < 1)
+					px = 1;
+				var textRes = Math.max(4, Math.ceil(3.33 * 1.5 * px));
+				tf.resolution = textRes;
 				Filt.glow(cast mcEnding.field, 10, 1, 0xFFFFFF);
+				if (tf.filters != null) {
+					for (f in tf.filters)
+						f.resolution = textRes;
+				}
 				mcEnding.blendMode = pixi.core.Pixi.BlendModes.ADD;
 			}
 
@@ -242,6 +253,10 @@ class Module { // }
 			var type = (caps.length > 0) ? 0 : 1;
 			mcPause.gotoAndStop(type + 1);
 			mcPause.fieldDesc.text = Text.get.PAUSE_TEXT[type];
+			// Type 0 keeps the prompt above the capsules. Type 1 has no capsules, and
+			// the same y sits on the upper PAUSE banner, so center the prompt (one or
+			// two wrapped lines) in the gap between the two banners.
+			mcPause.fieldDesc.y = if (type == 0) -55 else -mcPause.fieldDesc.height * 0.5;
 
 			mcPause.b0 = mcPause.attachMovie('mcBandePause', 'b0');
 			mcPause.b0.anchor.set(0.2, 0);
@@ -345,7 +360,8 @@ class Module { // }
 			mcPause.fieldName.alpha -= 0.1 * mt.Timer.tmod;
 
 		// BANDES
-		var speed = 3;
+		// 3px per original 32fps frame. Scale by tmod so 60fps displays do not scroll ~2x too fast.
+		var speed = 3 * mt.Timer.tmod;
 		mcPause.b0._x = Num.sMod(mcPause.b0._x + speed, 110);
 		mcPause.b1._x = Num.sMod(mcPause.b1._x - speed, 110);
 
