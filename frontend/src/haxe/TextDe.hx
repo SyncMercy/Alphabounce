@@ -445,8 +445,8 @@ class TextDe /*implements mt.Protect*/ {//}
 	];
 
 	public static var TRAVELER_REWARD_CAPS = [
-		"Ich kann auch etwas zum Treibstoff beisteuern : ::rcap:: CHS !",
-		"Für den Treibstoff kann ich dir ::rcap:: CHS geben. Damit dürften wir ein gutes Stück vorankommen.",
+		"Ich kann auch noch etwas beisteuern : ::rcap:: zusätzliche Mineralien !",
+		"Für die Reise habe ich außerdem ::rcap:: zusätzliche Mineralien, damit dürften wir ein gutes Stück vorankommen.",
 	];
 
 	public static var TRAVELER_NO_SLOT = "\nDu kannst mir leider nicht helfen...\nDanke trotzdem, dass du mich besucht hast. Es tut wirklich gut mit jemanden zu reden.";
@@ -638,7 +638,7 @@ class TextDe /*implements mt.Protect*/ {//}
 		"Die ESCorp hat ihre Bohrungs- und Gefangenenausbeutungsarbeiten in diesem System vor über 30 Jahren begonnen. Seit ihrer Ankunft hier, hat ihre Missachtung jeglicher Naturgesetze wahre Naturkatastrophen ausgelöst. Die Erwärmung der solaren Winde, der Geburtenrückgang der Glurts auf Moltear, all diese Tragödien sind das Ergebnis der Expansion der Menschenrasse.\n"
 	];
 	public static var FURI_REWARD_MIN = "Ich kann dir helfen, Kollege! Nimm diese ::rmin:: Mineralien und setze sie klug ein.\nDas ist alles, was ich habe.";
-	public static var FURI_REWARD_CAPS = "Ich habe etwas für deine Mission, mein Freund! Nimm diese ::rcaps:: CHS.\nDank dir kann der Kampf weitergehen!";
+	public static var FURI_REWARD_CAPS = "Ich habe etwas für deine Mission, mein Freund! Nimm diese ::rcaps:: Mineralien.\nDank dir kann der Kampf weitergehen!";
 
 	public static var FURI_END_0 = "Die Foundation for the Unification in a Rational way of the Infinite (F.U.R.I), ";
 	public static var FURI_END_1 = [
@@ -832,7 +832,7 @@ class TextDe /*implements mt.Protect*/ {//}
 
 	 "mission_end_2" => "
 		<p>Herzlichen Glückwunsch, Soupaline wurde unter unsere Kontrolle gebracht. Wir haben dich soeben 
-		mit <strong>200 Mineralien und 12 Kapseln aus solidem Wasserstoff</strong> beliefert.</p>
+		mit <strong>440 Mineralien</strong> beliefert.</p>
 		<p>Erkunde auch die anderen Planeten. Die ESCorp wird sich bei dir erkenntlich zeigen, wenn du ihr 
 		entscheidende Informationen zu den Planeten dieses Systems lieferst.</p>
 	",
@@ -841,7 +841,7 @@ class TextDe /*implements mt.Protect*/ {//}
 	 "mission_desc_3" => "Dein Raumschiff hat einen <strong>Hilferuf aus dem Sektor <em>[4][-4]</em></strong> empfangen. Die Codierung der Nachricht lässt darauf schließen, dass es sich um ein anderes Gefangenenraumschiff handelt.",
 	 "mission_end_3" => "
 		<p>Danke Kollege, du hast was bei mir gut. Ich heiße <strong>Douglas</strong>. Ich bin vor gut einem Jahrhundert von der ESCorp nach <strong>Samosa</strong> geschickt worden. Der Planet befindet sich ein paar Lichtjahre von hier entfernt.</p>
-		<p>Jetzt bin ich allerdings zu alt, als dass ich noch Hoffnung hätte, den Weg zur Erde wiederzufinden. Erlaube mir, mich dir anzuschließen. Ich habe noch <strong>5 CHS</strong> übrig, du kannst sie haben.</p>
+		<p>Jetzt bin ich allerdings zu alt, als dass ich noch Hoffnung hätte, den Weg zur Erde wiederzufinden. Erlaube mir, mich dir anzuschließen. Ich habe noch <strong>100 Mineralien</strong> übrig, du kannst sie haben.</p>
 	",
 
 	 "mission_name_4" => "Lycans, der Rote",
@@ -865,7 +865,7 @@ class TextDe /*implements mt.Protect*/ {//}
 
 	 "mission_name_8" => "Salmeen",
 	 "mission_desc_8" => "",
-	 "mission_end_8" => "Nach mehreren Wochen beginnst du den Tiboon-Bewohner allmählich zu verstehen. Er verrät dir, dass er Salmeen heißt. Allerdings verstehst du nicht, was er auf Tiboon zu suchen hatte. Salmeen wiederum scheint sehr an deiner Reise interessiert zu sein. Seine Ortskenntnisse könnten sich für dich noch als nützlich erweisen... Als Dankeschön dafür, dass du ihn mitgenommen hast, bietet er dir <strong>10 CHS</strong> an.",
+	 "mission_end_8" => "Nach mehreren Wochen beginnst du den Tiboon-Bewohner allmählich zu verstehen. Er verrät dir, dass er Salmeen heißt. Allerdings verstehst du nicht, was er auf Tiboon zu suchen hatte. Salmeen wiederum scheint sehr an deiner Reise interessiert zu sein. Seine Ortskenntnisse könnten sich für dich noch als nützlich erweisen... Als Dankeschön dafür, dass du ihn mitgenommen hast, bietet er dir <strong>200 Mineralien</strong> an.",
 
 	 "mission_name_9" => "Gefahr: Balixt",
 	 "mission_desc_9" => "",
@@ -977,7 +977,7 @@ class TextDe /*implements mt.Protect*/ {//}
 
 	 "mission_name_31" => "Der Weltraumanzug",
 	 "mission_desc_31" => "Gefangener ::name::, wir haben eine nicht autorisierte Modifikation an deinem Raumschiff entdeckt. Die ESCorp wird jedoch keine Sanktionen gegen dich verhängen, denn unsere Direktoren haben beschlossen eine <strong>Abteilung für oberirdische Minenarbeiten</strong> aufzubauen. Im Moment kannst du dein Raumschiff außer auf Soupaline, dessen Atmossphäre erdähnlich ist, nicht verlassen. Die ESCorp bietet dir jedoch exklusiv die Möglichkeit ihren brandneuen Weltraumanzug DCC-EXT zu testen. Du kannst dich mit ihm auf jedem Planeten frei bewegen. Um deinen Anzug zu erhalten, musst du nur unseren Agenten in <em>[76][-20]</em> aufsuchen.",
-	 "mission_end_31" => "Herzlichen Glückwunsch Gefangener ::name::, du hast die richtige Entscheidung getroffen. Ab sofort bist du Mitglied der 'Abteilung für oberirdische Minenarbeiten'. Damit du deine Ausbildung möglichst schnell beginnen kannst, schenken wir dir zusätzlich <strong>20 CHS</strong>. Mit ihnen kannst du die Oberfläche des nächstgelegenen Planeten aufsuchen.",
+	 "mission_end_31" => "Herzlichen Glückwunsch Gefangener ::name::, du hast die richtige Entscheidung getroffen. Ab sofort bist du Mitglied der 'Abteilung für oberirdische Minenarbeiten'. Damit du deine Ausbildung möglichst schnell beginnen kannst, schenken wir dir zusätzlich <strong>400 Mineralien</strong>. Mit ihnen kannst du die Oberfläche des nächstgelegenen Planeten aufsuchen.",
 	 "vig31" => "combi",
 
 	 "mission_name_32" => "Gregunes Raumanzug",
@@ -996,7 +996,7 @@ class TextDe /*implements mt.Protect*/ {//}
 	 "vig34" => "join_furi",
 
 	 "mission_name_35" => "Der Kampf",
-	 "mission_desc_35" => "Gefangener ::name::, wie du bereits weißt, stört eine extremistische außerirdische Splittergruppe unseren Interessen in diesem Sektor. Wir hoffen bei ihrer Bekämpfung auf dich zählen zu können. Zu diesem Zweck haben wir dir soeben 20 CHS geliefert. Für jedes enttarnte Mitglied dieser aufrührerischen Organisation erhält du weitere 5 CHS als Zusatzbelohnung.",
+	 "mission_desc_35" => "Gefangener ::name::, wie du bereits weißt, stört eine extremistische außerirdische Splittergruppe unseren Interessen in diesem Sektor. Wir hoffen bei ihrer Bekämpfung auf dich zählen zu können. Zu diesem Zweck haben wir dir soeben 400 Mineralien geliefert. Für jedes enttarnte Mitglied dieser aufrührerischen Organisation erhältst du weitere 100 Mineralien als Zusatzbelohnung.",
 	 "mission_end_35" => "",
 	 "vig35" => "lutte",
 
@@ -1029,7 +1029,7 @@ class TextDe /*implements mt.Protect*/ {//}
 
 	 "mission_name_41" => "Khorlan : Salmeens Planet",
 	 "mission_desc_41" => "Salmeen hat es mit Hilfe des Bordcomputers endlich geschafft seinen Heimatplaneten ausfindig zu machen: <em>Khorlan</em>. Er scheint sich nordöstlich von deiner Startposition zu befinden. Salmeen schätzt seine Entfernung auf etwas <strong>über 150 Sektoren</strong>, es handelt sich also um eine längere Reise. Er verspricht dir, dass sich seine Kinder (237 in der Zahl) bei dir erkenntlich zeigen werden, wenn du ihn nach Hause fliegst.",
-	 "mission_end_41" => "Salmeens Haut fängt beim Anblick der weiten Wiesen Khorlans vor Vorfreude zu glühen an. Er ist ganz offensichtlich seit Jahren nicht mehr heimgekehrt. Nach einem mehrtägigen Erholungsaufenthalt auf Khorlan, bekommst du von seinen Kindern ein neues Ersatzraumschiff geschenkt. Salmeen überlässt dir obendrauf noch <strong>50 CHS</strong>. Aber jetzt ist es wieder Zeit aufzubrechen!",
+	 "mission_end_41" => "Salmeens Haut fängt beim Anblick der weiten Wiesen Khorlans vor Vorfreude zu glühen an. Er ist ganz offensichtlich seit Jahren nicht mehr heimgekehrt. Nach einem mehrtägigen Erholungsaufenthalt auf Khorlan, bekommst du von seinen Kindern ein neues Ersatzraumschiff geschenkt. Salmeen überlässt dir obendrauf noch <strong>1000 Mineralien</strong>. Aber jetzt ist es wieder Zeit aufzubrechen!",
 	 "vig41" => "khor_salmeen",
 
 	 "mission_name_42" => "Der Raumfusionator",

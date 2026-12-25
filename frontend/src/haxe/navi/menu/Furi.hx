@@ -36,7 +36,7 @@ class Furi extends navi.menu.People { // }
 				str += Str.searchAndReplace(Text.get.FURI_REWARD_MIN, "::rmin::", "" + rewardMin);
 			} else {
 				rewardCaps = 2 + seed.random(6);
-				str += Str.searchAndReplace(Text.get.FURI_REWARD_CAPS, "::rcaps::", "" + rewardCaps);
+				str += Str.searchAndReplace(Text.get.FURI_REWARD_CAPS, "::rcaps::", "" + (rewardCaps * 20));
 			}
 			addBut(0, accept);
 		} else {
@@ -53,7 +53,7 @@ class Furi extends navi.menu.People { // }
 
 	public function betray() {
 		lander.Game.me.hero.currentHouse.mark();
-		lander.Game.me.incCaps(5);
+		lander.Game.me.incMinerai(100);
 
 		//
 		endTimer = 70;
@@ -70,7 +70,7 @@ class Furi extends navi.menu.People { // }
 		if (rewardMin != null)
 			lander.Game.me.incMinerai(rewardMin);
 		if (rewardCaps != null)
-			lander.Game.me.incCaps(rewardCaps);
+			lander.Game.me.incMinerai(rewardCaps * 20);
 
 		endTimer = 70;
 		removeAllButs();

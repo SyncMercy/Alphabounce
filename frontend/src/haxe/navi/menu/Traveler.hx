@@ -87,7 +87,7 @@ class Traveler extends navi.menu.People { // }
 		if (rewardMin != null)
 			lander.Game.me.incMinerai(rewardMin);
 		if (rewardCaps != null)
-			lander.Game.me.incCaps(rewardCaps);
+			lander.Game.me.incMinerai(rewardCaps * 20);
 
 		quit();
 	}
@@ -217,7 +217,7 @@ class Traveler extends navi.menu.People { // }
 		str = Str.searchAndReplace(str, "::singer::", info.singer);
 
 		str = Str.searchAndReplace(str, "::rmin::", Std.string(rewardMin));
-		str = Str.searchAndReplace(str, "::rcap::", Std.string(rewardCaps));
+		str = Str.searchAndReplace(str, "::rcap::", Std.string(rewardCaps != null ? rewardCaps * 20 : null));
 
 		return str;
 	}

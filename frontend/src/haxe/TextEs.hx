@@ -443,8 +443,8 @@ class TextEs /*implements mt.Protect*/ {//}
 	];
 
 	public static var TRAVELER_REWARD_CAPS = [
-		"También tengo algo para echarte una mano con el combustible: ¡::rcap:: CSH!",
-		"Para el combustible también tengo ::rcap:: CSH, las cuales deben ayudarte para viajar un poco.",
+		"También tengo algo más para echarte una mano: ¡::rcap:: minerales adicionales!",
+		"Para el viaje también tengo ::rcap:: minerales extra, los cuales deberían ayudarte para viajar un poco.",
 	];
 
 	public static var TRAVELER_NO_SLOT = "\nPero no puedes hacer nada para mí...\nGracias por tu visita de todos modos. Sienta bien charlar con alguien de vez en cuando.";
@@ -636,7 +636,7 @@ class TextEs /*implements mt.Protect*/ {//}
 	];
 
 	public static var FURI_REWARD_MIN = "¡Puedo ayudarte, compañero! Llévate estos :::rmin: minerales y úsalos con sabiduría.\nEs todo lo que me queda.";
-	public static var FURI_REWARD_CAPS = "Tengo algo que puede ayudarte en tu aventura, ¡amigo mío! Llévate estas ::rcaps:: CSH.\nGracias, ¡nuestro vuelo va a partir!";
+	public static var FURI_REWARD_CAPS = "Tengo algo que puede ayudarte en tu aventura, ¡amigo mío! Llévate estos ::rcaps:: minerales.\nGracias, ¡nuestra lucha continúa!";
 
 	public static var FURI_END_0 = "La Fundación de Unidad Racionalista de la Infinidad (FURI), ";
 	public static var FURI_END_1 = [
@@ -799,7 +799,7 @@ class TextEs /*implements mt.Protect*/ {//}
 		La atmósfera se encuentra altamente saturada de conglomerados de <strong>hidrógeno color morado</strong>. Pueden resintetizarse algunos segundos después de ser perforados.</p>
 	",
 		"mission_end_2" => "
-		<p>Buen trabajo, Supaline se encuentra ahora bajo nuesrto control. Te hemos trasnferido 200 Minerales y 12 Cápsulas Sólidas de Hidrógeno.</p>
+		<p>Buen trabajo, Supaline se encuentra ahora bajo nuesrto control. Te hemos transferido 440 Minerales.</p>
 		<p>No dudes en continuar la exploración de otros planetas. El ESCorp será generoso si envías valiosa información sobre los planetas de este sistema...</p>
 	",
 		"mission_name_3" => "Llamada de socorro",
@@ -807,7 +807,7 @@ class TextEs /*implements mt.Protect*/ {//}
 		"Tu envoltura espacial ha detectado <strong>una llamada de socorro proveniente del área <em>[4][-4]</em></strong>. La señal parece haber sido enviada desde una posición estándar de un envoltorio espacial de prisionero.",
 		"mission_end_3" => "
 		<p>Gracias amigo, te debo una. Mi nombre es <strong>Douglas</strong>. Ya hace casi un siglo desde que el ESCorp me transfiriera para descurbrir un planeta llamado <strong>Samosa</strong>, situado a varios eones de aquí.</p>
-		<p>No soy demasiado viejo todavía por lo que no pierdo la esperanza en encontrar el camino a la Tierra. Déjame seguirte, te daré <strong>5 CSH</strong>.</p>
+		<p>No soy demasiado viejo todavía por lo que no pierdo la esperanza en encontrar el camino a la Tierra. Déjame seguirte, te daré <strong>100 Minerales</strong>.</p>
 	",
 		"mission_name_4" => "Licanos rojos",
 		"mission_desc_4" => "
@@ -835,7 +835,7 @@ class TextEs /*implements mt.Protect*/ {//}
 		"mission_name_8" => "Salmeen",
 		"mission_desc_8" => "",
 		"mission_end_8" =>
-		"Tras varias semanas, empiezas a comprender el lenguaje hablado por el habitante de Tiboon. Te dice que su nombre es Salmeen, y que desconoce las razones por las que acabó en Tiboon. Parece muy interesado en tu exploración del universo. Su presencia puede ser útil. Para ayudarte, te ofrece <strong>10 CSH</strong>.
+		"Tras varias semanas, empiezas a comprender el lenguaje hablado por el habitante de Tiboon. Te dice que su nombre es Salmeen, y que desconoce las razones por las que acabó en Tiboon. Parece muy interesado en tu exploración del universo. Su presencia puede ser útil. Para ayudarte, te ofrece <strong>200 Minerales</strong>.
 	",
 		"mission_name_9" => "Peligro: Balixt",
 		"mission_desc_9" => "",
@@ -990,7 +990,7 @@ class TextEs /*implements mt.Protect*/ {//}
 		Prisionero ::name::, hemos detectado una modificación no autorizada de tu envoltorio. Sin embargo, el ESCorp no te castigará, pues ha decidido montar una <strong>célula de mineros de superficie</strong>. En este momento sólo puedes aterrizar tu envoltorio en Supaline, donde la atmósfera es correcta para la especie humana. El ESCorp te permitirá probar su nuevo traje espacial DCC-EXT, el cual te permitirá explorar libremente la superficie de cualquier planeta. Busca a nuestro agente localizado en <em>[76][-20]</em> para obtener tu traje.		
 	",
 		"mission_end_31" => "
-		Enhorabuena, prisionero ::name::, has optado por la mejor elección. Ahora eres miembro de la célula de mineros de superficie del ESCorp. Aquí tienes <strong>20 CSH</strong>, que te permitirán comenzar tu entrenamiento en la superficie del planeta más cercano.		
+		Enhorabuena, prisionero ::name::, has optado por la mejor elección. Ahora eres miembro de la célula de mineros de superficie del ESCorp. Aquí tienes <strong>400 Minerales</strong>, que te permitirán comenzar tu entrenamiento en la superficie del planeta más cercano.		
 	",
 		"vig31" => "combi",
 		"mission_name_32" => "El traje espacial Gregune ",
@@ -1012,7 +1012,7 @@ class TextEs /*implements mt.Protect*/ {//}
 		"vig34" => "join_furi",
 		"mission_name_35" => "La Lucha",
 		"mission_desc_35" => "
-	Prisionero ::name::, como ya sabes, un grupo extremista de aliens está bloqueando nuestras actividades en este sector. Si ves a un miembro de esta organización contamos contigo para defender los intereses del ESCorp. Te hemos transferido 20 CSH para ayudarte en esta misión. Recibirás 5 CSH más por cada miembro que encuentres.
+	Prisionero ::name::, como ya sabes, un grupo extremista de aliens está bloqueando nuestras actividades en este sector. Si ves a un miembro de esta organización contamos contigo para defender los intereses del ESCorp. Te hemos transferido 400 minerales para ayudarte en esta misión. Recibirás 100 minerales más por cada miembro que encuentres.
 	",
 		"mission_end_35" => "",
 		"vig35" => "lutte",
@@ -1059,7 +1059,7 @@ class TextEs /*implements mt.Protect*/ {//}
 		Salmeen se las ha arreglado para localizar su planeta de origen, <em>Khorlan</em>, gracias al ordenador de abordo. Parece que está en la dirección noreste de tu punto de origen. Salmeen estima que la posición debe de estar a <strong>150 bloques</strong>, por lo que es un viaje largo. Te promete que sus hijos (tiene 237) se mostrarán muy generosos contigo si lo llevas de vuelta con ellos.
 	",
 		"mission_end_41" => "
-		Las mejilas de Salmeen brillan de felicidad cuando divisa los prados de Khorlan. No había regresado desde largos años. Tras varios días de descanso en el planeta, los hijos de Salmeen te fabrican un nuevo envoltorio de emergencia. Salmeen te da también <strong>50 CSH</strong>. Ahora es momento de partir de nuevo.
+		Las mejilas de Salmeen brillan de felicidad cuando divisa los prados de Khorlan. No había regresado desde largos años. Tras varios días de descanso en el planeta, los hijos de Salmeen te fabrican un nuevo envoltorio de emergencia. Salmeen te da también <strong>1000 Minerales</strong>. Ahora es momento de partir de nuevo.
 	",
 		"vig41" => "khor_salmeen",
 		"mission_name_42" => "El Retrofusor",

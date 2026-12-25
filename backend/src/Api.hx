@@ -340,7 +340,7 @@ class Api implements IJSAsync {
 				}
 				player.missile = missiles;
 				if (caps > 0)
-					player.chs += caps;
+					player.minerai += caps * 20;
 				if (itemId != null)
 					player.addItem(itemId);
 				if (travel != null) {

@@ -587,7 +587,7 @@ class Game extends Module { // }
 	}
 
 	public function incCaps(n:Int) {
-		chs += n;
+		incMinerai(n * 20);
 	}
 
 	// ENDING

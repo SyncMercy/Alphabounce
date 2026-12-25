@@ -546,7 +546,7 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 			case MissionInfo.MINERAI:
 				minerai += a[1];
 			case MissionInfo.CHS:
-				chs += a[1];
+				minerai += a[1] * 20;
 			case MissionInfo.NEW_LIFE:
 				life++;
 			case MissionInfo.LOSS_LIFE:

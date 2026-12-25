@@ -201,7 +201,7 @@ class MissionInfo { // }
 			startConditions: [[GOT_MISSION, 3]],
 			conditions: [[GOT_PLANET, ZoneInfo.SOUPALINE]],
 			startItem: [],
-			endItem: [[MINERAI, 200], [CHS, 12]]
+			endItem: [[MINERAI, 440]]
 		},
 		{ // 3 Appel de dÃ©tresse
 			name: "mission_name_3",
@@ -210,7 +210,7 @@ class MissionInfo { // }
 			startConditions: [[GOT_MISSION, 1]],
 			conditions: [[GOT_ITEM, HELP_SHIP]],
 			startItem: [[HELP_SHIP, TRIGGER]],
-			endItem: [[DOUGLAS, COLLECTED], [CHS, 5]]
+			endItem: [[DOUGLAS, COLLECTED], [MINERAI, 100]]
 		},
 		{ // 4 *3 Lycans la rousse
 			name: "mission_name_4",
@@ -280,7 +280,7 @@ class MissionInfo { // }
 			startConditions: [[GOT_MISSION, 7]],
 			conditions: [[LEAVE_ZONE, 7, -10, 5]],
 			startItem: [],
-			endItem: [[CHS, 10]]
+			endItem: [[MINERAI, 200]]
 		},
 		{ // 9 TODO					// ERREUR A CORRIGER
 			name: "mission_name_9",
@@ -520,7 +520,7 @@ class MissionInfo { // }
 			],
 			conditions: [[GOT_ITEM, COMBINAISON]],
 			startItem: [[COMBINAISON, GROUND]],
-			endItem: [[CHS, 20]]
+			endItem: [[MINERAI, 400]]
 		},
 		{ // 32 SALMEEN - COMBINAISON DE SECOURS
 			name: "mission_name_32",
@@ -560,7 +560,7 @@ class MissionInfo { // }
 			end: "mission_end_35",
 			startConditions: [[NOT_ITEM, EVASION], [IS_LEVEL, 63]],
 			conditions: [[GOT_MISSION, 120]],
-			startItem: [[CHS, 20]],
+			startItem: [[MINERAI, 400]],
 			endItem: []
 		},
 		{ // 36 ESCORP - ESPIONNAGE
@@ -642,7 +642,7 @@ class MissionInfo { // }
 			startConditions: [[GOT_MISSION, 30], [GOT_MISSION, 20]],
 			conditions: [[ENTER_ZONE, 180, -191, 6]],
 			startItem: [],
-			endItem: [[NEW_LIFE], [CHS, 50], [SALMEEN, INVISIBLE]]
+			endItem: [[NEW_LIFE], [MINERAI, 1000], [SALMEEN, INVISIBLE]]
 		},
 		{ // 42 ESCORP - TELEPORTEUR
 			name: "mission_name_42",
@@ -710,7 +710,7 @@ class MissionInfo { // }
 			startConditions: [[GOT_MISSION, 30], [GOT_ITEM, MODE_DIF]],
 			conditions: [[ENTER_ZONE, 180, -191, 6]],
 			startItem: [],
-			endItem: [[NEW_LIFE], [CHS, 50], [SALMEEN, INVISIBLE]]
+			endItem: [[NEW_LIFE], [MINERAI, 1000], [SALMEEN, INVISIBLE]]
 		},
 	];
 

@@ -398,8 +398,8 @@ class TextFr { // }
 	];
 
 	public static var TRAVELER_REWARD_CAPS = [
-		"J'ai aussi de quoi t'aider un peu pour le carburant : ::rcap:: CHS !",
-		"Pour le carburant j'ai également ::rcap:: CHS, ca devrait nous aider a faire un bout de chemin.",
+		"J'ai aussi de quoi t'aider un peu : ::rcap:: minerais supplémentaires !",
+		"Pour le voyage j'ai également ::rcap:: minerais en plus, ça devrait nous aider à faire un bout de chemin.",
 	];
 
 	public static var TRAVELER_NO_SLOT = "\nMais tu ne peux rien faire pour moi...\nMerci tout de même d'être venu me voir. Ca fait du bien de parler à quelqu'un.";
@@ -607,7 +607,7 @@ class TextFr { // }
 	];
 
 	public static var FURI_REWARD_MIN = "Je peux t'aider compagnon ! Prend ces :::rmin: minerais et fais en bonne usage.\nC'est tout ce qui me reste.";
-	public static var FURI_REWARD_CAPS = "J'ai de quoi facililter ta quête mon ami! Prend ces ::rcaps:: CHS.\nGrâce a ton action la lutte continue !";
+	public static var FURI_REWARD_CAPS = "J'ai de quoi faciliter ta quête mon ami! Prends ces ::rcaps:: minerais.\nGrâce à ton action la lutte continue !";
 
 	public static var FURI_END_0 = "La Fondation pour l'Unification Rationelle de l'Infinie (F.U.R.I), ";
 	public static var FURI_END_1 = [
@@ -776,7 +776,7 @@ class TextFr { // }
 		</p>
 	",
 		"mission_end_2" => "
-		<p>Félicitations, Soupaline est désormais sous notre contrôle. Nous avons transféré <strong>200 Minerais et 12 Capsules d'Hydrogène Solide</strong> sur votre compte.</p>
+		<p>Félicitations, Soupaline est désormais sous notre contrôle. Nous avons transféré <strong>440 Minerais</strong> sur votre compte.</p>
 		<p>N'hésitez pas à découvrir d'autres planètes, l'ESCorp saura se montrer généreuse si vous lui apportez des informations déterminantes sur les planète de ce système.</p>
 	",
 		"mission_name_3" => "Appel de détresse",
@@ -784,7 +784,7 @@ class TextFr { // }
 		"L'enveloppe a détecté un <strong>signal de détresse provenant du secteur <em>[4][-4]</em></strong>. L'encodage du signal semble provenir d'une enveloppe carcérale standard.",
 		"mission_end_3" => "
 		<p>Merci collègue, je te dois une fière chandelle. Je m'appelle <strong>Douglas</strong>. Ça fait bientôt un siècle que j'ai été transféré par l'ESCorp sur une planète nommée <strong>Samosa</strong> située à plusieurs éons d'ici.</p>
-		<p>Je suis désormais trop vieux pour espérer retrouver le chemin de la terre, laisse moi te suivre, il me reste <strong>5 CHS</strong>, tu peux les prendre.</p>
+		<p>Je suis désormais trop vieux pour espérer retrouver le chemin de la terre, laisse moi te suivre, il me reste <strong>100 Minerais</strong>, tu peux les prendre.</p>
 	",
 		"mission_name_4" => "Lycans la rousse",
 		"mission_desc_4" => "
@@ -809,7 +809,7 @@ class TextFr { // }
 		"mission_name_8" => "Salmeen",
 		"mission_desc_8" => "",
 		"mission_end_8" =>
-		"Après plusieurs semaines, vous parvenez à comprendre le langage de l'habitant de Tiboon. Celui-ci vous apprend qu'il s'appelle Salmeen, vous ne parvenez pas à comprendre la raison de sa présence sur Tiboon, mais il semble très intéressé par votre voyage. Sa présence vous sera utile pour vous repérer dans l'univers. Pour vous aidez à continuer le voyage il vous offre <strong>10 CHS</strong>.",
+		"Après plusieurs semaines, vous parvenez à comprendre le langage de l'habitant de Tiboon. Celui-ci vous apprend qu'il s'appelle Salmeen, vous ne parvenez pas à comprendre la raison de sa présence sur Tiboon, mais il semble très intéressé par votre voyage. Sa présence vous sera utile pour vous repérer dans l'univers. Pour vous aidez à continuer le voyage il vous offre <strong>200 Minerais</strong>.",
 		"mission_name_9" => "Danger : Balixt",
 		"mission_desc_9" => "",
 		"mission_end_9" =>
@@ -931,7 +931,7 @@ class TextFr { // }
 		"mission_desc_31" =>
 		"Détenu ::name::, nous avons reperé une modification non-autorisée de votre enveloppe. Cependant, L'ESCorp ne prendra pas de sanctions contre vous, car nos dirigeants ont décidé de monter une <strong>cellule de mineurs de surface</strong>. Pour l'instant vous ne pouvez quitter votre enveloppe que sur Soupaline dont l'atmosphere est respirable. L'ESCorp vous propose de tester en exclusivité sa nouvelle combinaison spatiale DCC-EXT qui vous permettra d'evoluer librement hors de votre enveloppe sur n'importe quelle planète. Rendez-vous chez notre agent en <em>[76][-20]</em> pour récupérer votre combinaison",
 		"mission_end_31" =>
-		"Félicitations détenu ::name::, vous avez fait le bon choix. Vous êtes desormais membre des mineurs de surfaces de l'ESCorp. Voici <strong>20 CHS</strong> qui vous permetront de rejoindre facilement la surface d'une planète proche pour entamer votre formation.",
+		"Félicitations détenu ::name::, vous avez fait le bon choix. Vous êtes desormais membre des mineurs de surfaces de l'ESCorp. Voici <strong>400 Minerais</strong> qui vous permettront de rejoindre facilement la surface d'une planète proche pour entamer votre formation.",
 		"vig31" => "combi",
 		"mission_name_32" => "La Combinaison de Gregune",
 		"mission_desc_32" =>
@@ -951,7 +951,7 @@ class TextFr { // }
 		"vig34" => "join_furi",
 		"mission_name_35" => "la lutte",
 		"mission_desc_35" =>
-		"Détenu ::name::, comme vous le savez déjà un groupuscule extremiste alien s'oppose à nos activités dans ce secteur. Nous comptons sur votre aide pour défendre les interêts de l'ESCorp si jamais vous rencontrez des membres de cette organisation. Nous avons transféré vers votre enveloppe 20 CHS pour vous aider dans cette mission. Vous recevrez 5 CHS supplémentaires pour chaque membre decouvert.",
+		"Détenu ::name::, comme vous le savez déjà un groupuscule extremiste alien s'oppose à nos activités dans ce secteur. Nous comptons sur votre aide pour défendre les interêts de l'ESCorp si jamais vous rencontrez des membres de cette organisation. Nous avons transféré vers votre enveloppe 400 minerais pour vous aider dans cette mission. Vous recevrez 100 minerais supplémentaires pour chaque membre découvert.",
 		"mission_end_35" => "",
 		"vig35" => "lutte",
 		"mission_name_36" => "Espionnage",
@@ -985,7 +985,7 @@ class TextFr { // }
 		"mission_desc_41" =>
 		"Salmeen a finalement réussi à localiser sa planète mère : <em>Khorlan</em> grâce à l'ordinateur de bord. Elle semble se situer au Nord-Est de votre position d'origine. Salmeen estime son éloignement à <strong>plus de 150 secteurs</strong>, il s'agit donc d'un long voyage. Il vous promet que ses enfants (il en a 237) sauront se montrer généreux avec vous si vous pouvez le ramener parmi les siens.",
 		"mission_end_41" =>
-		"La peau de Salmeen se fissure d'eclats dorés lorsqu'il aperçoit les prairies de Khorlan. Apparament il n'est pas revenu chez lui depuis de nombreuses années. Apres quelques jours d'escale sur la planète, les enfants de Salmeen fabriquent pour vous une nouvelle enveloppe de secours. Salmeen vous offre également <strong>50 CHS</strong>. Il est temps de repartir !",
+		"La peau de Salmeen se fissure d'eclats dorés lorsqu'il aperçoit les prairies de Khorlan. Apparament il n'est pas revenu chez lui depuis de nombreuses années. Apres quelques jours d'escale sur la planète, les enfants de Salmeen fabriquent pour vous une nouvelle enveloppe de secours. Salmeen vous offre également <strong>1000 Minerais</strong>. Il est temps de repartir !",
 		"vig41" => "khor_salmeen",
 		"mission_name_42" => "Le Retrofuseur",
 		"mission_desc_42" =>

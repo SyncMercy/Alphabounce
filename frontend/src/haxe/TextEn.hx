@@ -444,8 +444,8 @@ class TextEn /*implements mt.Protect*/ {//}
 	];
 
 	public static var TRAVELER_REWARD_CAPS = [
-		"I also have something to help you for the fuel: ::rcap:: SHCs!",
-		"For the fuel I also have ::rcap:: SHCs, that should help us travel a bit.",
+		"I also have some extra minerals to help you along: ::rcap:: minerals!",
+		"For the trip I also have ::rcap:: extra minerals, that should help us travel a bit.",
 	];
 
 	public static var TRAVELER_NO_SLOT = "\nBut you can't do anything for me...\nThanks for visiting anyway. It feels good to speak to someone.";
@@ -638,7 +638,7 @@ class TextEn /*implements mt.Protect*/ {//}
 	];
 
 	public static var FURI_REWARD_MIN = "I can help you, companion! Take these ::rmin:: minerals and use them wisely.\nIt's all I have left.";
-	public static var FURI_REWARD_CAPS = "I have something to help you in your quest, my friend! Take these ::rcaps:: SHCs.\nThanks to you, our fight goes on!";
+	public static var FURI_REWARD_CAPS = "I have something to help you in your quest, my friend! Take these ::rcaps:: minerals.\nThanks to you, our fight goes on!";
 
 	public static var FURI_END_0 = "The Foundation for the Unification in a Rational way of the Infinite (F.U.R.I), ";
 	public static var FURI_END_1 = [
@@ -815,7 +815,7 @@ class TextEn /*implements mt.Protect*/ {//}
 	",
 
 	 "mission_end_2" => "
-		<p>Well done, Soupaline is now under our control. We have transferred 200 Minerals and 12 Solid Hydrogen Capsules to your account.</p>
+		<p>Well done, Soupaline is now under our control. We have transferred 440 Minerals to your account.</p>
 		<p>Don't hesitate to discover other planets, ESCorp will be grateful if you provide some useful information about planets from this system...</p>
 	",
 
@@ -823,7 +823,7 @@ class TextEn /*implements mt.Protect*/ {//}
 	 "mission_desc_3" => "The envelope has detected a <strong>distress call coming from area <em>[4][-4]</em></strong>. It seems the signal has been sent from a standard prison envelope.",
 	 "mission_end_3" => "
 		<p>Thank you my friend, I owe you one. My name is <strong>Douglas</strong>. It's been nearly a century since I've been transferred by ESCorp to a planet named <strong>Samosa</strong>, located a few eons from here.</p>
-		<p>I am now too old to have any hope of finding my way to Earth, let me follow you, I have <strong>5 SHC</strong>, you can have them.</p>
+		<p>I am now too old to have any hope of finding my way to Earth, let me follow you, I have <strong>100 Minerals</strong>, you can have them.</p>
 	",
 
 	 "mission_name_4" => "Red Lycans",
@@ -852,7 +852,7 @@ class TextEn /*implements mt.Protect*/ {//}
 
 	 "mission_name_8" => "Salmeen",
 	 "mission_desc_8" => "",
-	 "mission_end_8" => "After several weeks, you manage to understand the language spoken by Tiboon's inhabitant. He tells you his name is Salmeen, and even if you can't understand what reason he was on Tiboon for, he seems very interested in your journey. His presence will be useful to find your way through the universe. To help you go on your trip, he offers you <strong>10 SHC</strong>.
+	 "mission_end_8" => "After several weeks, you manage to understand the language spoken by Tiboon's inhabitant. He tells you his name is Salmeen, and even if you can't understand what reason he was on Tiboon for, he seems very interested in your journey. His presence will be useful to find your way through the universe. To help you go on your trip, he offers you <strong>200 Minerals</strong>.
 	",
 
 	 "mission_name_9" => "Danger : Balixt",
@@ -1023,7 +1023,7 @@ After a long trip, the OX-Delta is finally in your possession. You can bore the 
 		Prisoner ::name::, we have detected an unauthorized modification of your envelope. However, the ESCorp will not punish you, for our leaders have decided to create a <strong>surface mining unit</strong>. At the moment, you can only leave your envelope on Soupaline, where the atmosphere is fine for you to go in. The ESCorp will let you test its new DCC-EXT space suit, which will allow you to go around freely outside your envelope on any planet. Reach our agent located in <em>[76][-20]</em> to get your suit.
 	",
 	 "mission_end_31" => "
-		Well done, prisoner ::name::, you have made the right choice. You are now a member of the ESCorp surface miners. Here are <strong>20 SHC</strong> which will help you reach a close planet's surface to start your training.
+		Well done, prisoner ::name::, you have made the right choice. You are now a member of the ESCorp surface miners. Here are <strong>400 Minerals</strong> which will help you reach a close planet's surface to start your training.
 	",
 
 	 "vig31" => "combi",
@@ -1047,7 +1047,7 @@ After a long trip, the OX-Delta is finally in your possession. You can bore the 
 
 	 "mission_name_35" => "The fight",
 	 "mission_desc_35" => "
-	Prisoner ::name::, as you already know, an extremist alien group is blocking us in our activities in this sector. We need your help to defend the ESCorp’s interests if you ever see a member of this organisation. We transfered 20 CHS to your envelope to help you in this mission. You will receive 5 more CHS for every member you find.
+	Prisoner ::name::, as you already know, an extremist alien group is blocking us in our activities in this sector. We need your help to defend the ESCorp’s interests if you ever see a member of this organisation. We transferred 400 Minerals to your envelope to help you in this mission. You will receive 100 more Minerals for every member you find.
 	",
 	 "mission_end_35" => "",
 	 "vig35" => "lutte",
@@ -1100,7 +1100,7 @@ Hello prisoner ::name::, the new CHMK study cell found an extremely rare crystal
 		Salmeen finally managed to locate his home planet, <em>Khorlan</em>, using the on-board computer. It seems to be to the North-East of your origin point. Salmeen estimates its position to be <strong>over 150 blocks away</strong>, therefore it is a long journey. He promises his children (he has 237 of them) will show themselves quite generous with you if you could bring him back to his kindred.
 	",
 	 "mission_end_41" => "
-Salmeen's skin cracks with gold brightness when he sees Khorlan's meadows. Apparently, he didn't come back at home for many years. After some days of stop-over on the planet, Salmeen's children build a new emergency envelope for you. Salmeen also gives you <strong>50 SHCs</strong>. It is time to leave again.
+Salmeen's skin cracks with gold brightness when he sees Khorlan's meadows. Apparently, he didn't come back at home for many years. After some days of stop-over on the planet, Salmeen's children build a new emergency envelope for you. Salmeen also gives you <strong>1000 Minerals</strong>. It is time to leave again.
 	",
 	 "vig41" => "khor_salmeen",
 
