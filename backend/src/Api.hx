@@ -244,6 +244,38 @@ class Api implements IJSAsync {
 		return true;
 	}
 
+	static function checkTravels(player:PlayerInfo):Bool {
+		if (player.travel == null || player.travel.length == 0)
+			return false;
+		var planet = ZoneInfo.getPlanet(player.x, player.y);
+		var remaining:Array<Protocol._Travel> = [];
+		var changed = false;
+		for (t in player.travel) {
+			var arrived = (player.x == t._ex && player.y == t._ey)
+				|| (t._dest != null && planet != null && planet == t._dest);
+			if (arrived) {
+				var log:_LogData = {
+					_id: 1002,
+					_status: 1,
+					_timestamp: Date.now().getTime(),
+					_data: [
+						"tname" => t._name,
+						"x" => Std.string(t._ex),
+						"y" => Std.string(t._ey),
+					],
+				};
+				player.tasks.push(log);
+				player.missionLog.push(log);
+				changed = true;
+			} else {
+				remaining.push(t);
+			}
+		}
+		if (changed)
+			player.travel = remaining;
+		return changed;
+	}
+
 	@:jsasync static function ensureLevelMission(player:PlayerInfo):Promise<Bool> {
 		if (player.levelMission != null || player.faction <= 0)
 			return false;
@@ -301,15 +333,29 @@ class Api implements IJSAsync {
 				_ServerResponse._ConfirmLander(hasMineral, 0, visited);
 			case _EndLander(victory, mineral, missiles, caps, itemId, travel, flMarkHouse):
 				trace('End lander ${player.x} ${player.y}: victory=$victory minerals=$mineral');
-				if (mineral > 0)
+				if (mineral != 0) {
 					player.minerai += mineral;
+					if (player.minerai < 0)
+						player.minerai = 0;
+				}
 				player.missile = missiles;
 				if (caps > 0)
 					player.chs += caps;
 				if (itemId != null)
 					player.addItem(itemId);
-				if (travel != null)
+				if (travel != null) {
 					player.travel.push(travel);
+					player.missionLog.push({
+						_id: 1002,
+						_status: 0,
+						_timestamp: travel._timestamp,
+						_data: [
+							"tname" => travel._name,
+							"x" => Std.string(travel._ex),
+							"y" => Std.string(travel._ey),
+						],
+					});
+				}
 				if (flMarkHouse) {
 					if (player.houseDone == null)
 						player.houseDone = [];
@@ -321,21 +367,23 @@ class Api implements IJSAsync {
 						player.houseDone.push([player.x, player.y]);
 				}
 				player.tasks = [];
+				checkTravels(player);
 				player.checkMission();
 				ensureLevelMission(player).jsawait();
 				writeUserInfos(player).jsawait();
 				_ServerResponse._SetInfos(getEncodedUserInfos(player, uid).jsawait(), null, 0);
 			case _BuyItem(id):
 				var item = ShopInfo.ITEMS[id];
-				if (item == null)
-					return;
-				player.tasks = [];
-				if (player.buyShopItem(id)) {
-					player.checkMission();
-					writeUserInfos(player).jsawait();
+				if (item == null) {
+					_ServerResponse._Error("Invalid shop item");
+				} else {
+					player.tasks = [];
+					if (player.buyShopItem(id)) {
+						player.checkMission();
+						writeUserInfos(player).jsawait();
+					}
+					_Confirm();
 				}
-				// send error response if failed? TODO
-				_Confirm();
 			case _EndGame(x, y, victory, mineral, missiles, itemId, shopItems):
 				trace('End game $x $y: victory=$victory minerals=$mineral');
 				if (Node.process.env.exists('FORCE_VICTORY_LOCAL')) {
@@ -344,8 +392,10 @@ class Api implements IJSAsync {
 				}
 				var changed = setVictory(player, x, y, victory).jsawait();
 				player.tasks = [];
-				if (victory)
+				if (victory) {
 					setPlayerPosition(player, x, y).jsawait();
+					changed = checkTravels(player) || changed;
+				}
 				if (mineral > 0) {
 					player.minerai += mineral;
 					changed = true;
@@ -357,6 +407,11 @@ class Api implements IJSAsync {
 				if (itemId != null) {
 					player.addItem(itemId);
 					trace('collected item $itemId');
+					changed = true;
+				}
+				if (shopItems != null && shopItems.length > 0) {
+					for (id in shopItems)
+						player.shopItems[id] = 0;
 					changed = true;
 				}
 				changed = player.checkMission() || changed;
@@ -403,7 +458,8 @@ class Api implements IJSAsync {
 								trace('Warp to ${np[0]} ${np[1]}');
 								setPlayerPosition(player, np[0], np[1]).jsawait();
 								player.tasks = [];
-								var wrapChanged = player.checkMission();
+								var wrapChanged = checkTravels(player);
+								wrapChanged = player.checkMission() || wrapChanged;
 								wrapChanged = ensureLevelMission(player).jsawait() || wrapChanged;
 								if (wrapChanged)
 									writeUserInfos(player).jsawait();
@@ -419,9 +475,57 @@ class Api implements IJSAsync {
 							id++;
 						}
 					}
+				} else if (player.gotItem(MissionInfo.RETROFUSER)) {
+					trace('Retrofuser warp to ${PlayerInfo.DEFAULT_X} ${PlayerInfo.DEFAULT_Y}');
+					setPlayerPosition(player, PlayerInfo.DEFAULT_X, PlayerInfo.DEFAULT_Y).jsawait();
+					player.tasks = [];
+					var wrapChanged = checkTravels(player);
+					wrapChanged = player.checkMission() || wrapChanged;
+					wrapChanged = ensureLevelMission(player).jsawait() || wrapChanged;
+					if (wrapChanged)
+						writeUserInfos(player).jsawait();
+					player = getUserInfos(uid).jsawait();
 				}
 
 				_ServerResponse._SetInfos(getEncodedUserInfos(player).jsawait(), null, 0);
+			case _EndStory(choice, itemId):
+				trace('End story: choice=$choice itemId=$itemId');
+				if (choice == 0) {
+					var savedPid = player.pid;
+					var savedNick = player.nick;
+					var savedAdmin = player.flAdmin;
+					var savedEditor = player.flEditor;
+					var savedCreatedAt = player.createdAt;
+					player.setToDefault();
+					player.pid = savedPid;
+					player.nick = savedNick;
+					player.flAdmin = savedAdmin;
+					player.flEditor = savedEditor;
+					player.createdAt = savedCreatedAt;
+					player.addItem(MissionInfo.MODE_DIF);
+					if (itemId != null && itemId != MissionInfo.MODE_DIF)
+						player.addItem(itemId);
+					player.checkMission();
+					RedisClient.set('alphabounce:level:user:$uid', Serializer.run(new StringMap<Int>())).jsawait();
+					writeUserInfos(player).jsawait();
+					player = getUserInfos(uid).jsawait();
+				} else if (choice == 1) {
+					setPlayerPosition(player, PlayerInfo.DEFAULT_X, PlayerInfo.DEFAULT_Y).jsawait();
+					if (itemId != null) {
+						if (itemId == MissionInfo.EARTH_PASS && !player.gotItem(MissionInfo.EARTH_PASS)) {
+							player.engine++;
+							player.radar++;
+						}
+						player.addItem(itemId);
+					}
+					player.tasks = [];
+					checkTravels(player);
+					player.checkMission();
+					ensureLevelMission(player).jsawait();
+					writeUserInfos(player).jsawait();
+					player = getUserInfos(uid).jsawait();
+				}
+				_ServerResponse._SetInfos(getEncodedUserInfos(player, uid).jsawait(), null, 0);
 			default:
 				"?";
 		}

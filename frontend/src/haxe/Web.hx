@@ -270,9 +270,18 @@ class Web {
 
 	static private function createMissionHtml(data:_LogData) {
 		var web_texts = Text.get.WEB_TEXTS;
-		var name = web_texts.get('mission_name_${data._id}');
+		var mi = (data._id >= 0 && data._id < MissionInfo.LIST.length) ? MissionInfo.LIST[data._id] : null;
+		var nameKey = (mi != null && mi.name != null) ? mi.name : 'mission_name_${data._id}';
+		var descKey = if (data._status == 1) {
+			(mi != null && mi.end != null) ? mi.end : 'mission_end_${data._id}';
+		} else {
+			(mi != null && mi.desc != null) ? mi.desc : 'mission_desc_${data._id}';
+		};
+		var name = web_texts.get(nameKey);
 		var date = DateTools.format(Date.fromTime(data._timestamp), web_texts.get("date_fmt"));
-		var desc = web_texts.get(data._status == 1 ? 'mission_end_${data._id}' : 'mission_desc_${data._id}');
+		var desc = web_texts.get(descKey);
+		if (desc == null)
+			desc = "";
 		desc = Str.searchAndReplace(desc, "::name::", Cs.pi.nick);
 		if (data._data != null) {
 			for (key in data._data.keys()) {

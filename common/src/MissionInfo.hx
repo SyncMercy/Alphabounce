@@ -170,6 +170,7 @@ class MissionInfo { // }
 		{x: 63, y: 151, 'fam': 8}, {x: -150, y: 111, 'fam': 8}, {x: -149, y: 116, 'fam': 8}, {x: 180, y: -193, 'fam': 8}, {x: 184, y: -189, 'fam': 8},
 		{x: 79, y: -28, 'fam': 8}, {x: 75, y: -24, 'fam': 8}, {x: 191, y: 113, 'fam': 8}, {x: 189, y: 116, 'fam': 8}, {x: -323, y: -575, 'fam': 8},
 		{x: -320, y: -577, 'fam': 8}, {x: -306, y: -149, 'fam': 8}, {x: -298, y: -151, 'fam': 8}, {x: -295, y: -142, 'fam': 8}, {x: -345, y: 359, 'fam': 8},
+		{x: null, y: null, 'fam': 0}, {x: null, y: null, 'fam': 0},
 	];
 
 	public static var ITEMS:Array<{x:Int, y:Int, fam:Int}> = [];
@@ -859,7 +860,8 @@ class MissionInfo { // }
 			{x: -295, y: -142, fam: 8}, // EARTH MAP 40 - VOLCER
 			{x: -345, y: 359, fam: 8}, // EARTH MAP 41 - BALMANCH
 
-			{x: null, y: null, fam: 0},
+			{x: null, y: null, fam: 0}, // EARTH_PASS
+			{x: null, y: null, fam: 0}, // MODE_DIF
 		]);
 
 		ITEMS = a;

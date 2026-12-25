@@ -208,7 +208,8 @@ class Traveler extends navi.menu.People { // }
 		str = Str.searchAndReplace(str, "::miss::", info.miss);
 		str = Str.searchAndReplace(str, "::user::", info.user);
 		str = Str.searchAndReplace(str, "::start::", ZoneInfo.list[mission._start].name);
-		str = Str.searchAndReplace(str, "::end::", ZoneInfo.list[mission._dest].name);
+		if (mission._dest != null)
+			str = Str.searchAndReplace(str, "::end::", ZoneInfo.list[mission._dest].name);
 		str = Str.searchAndReplace(str, "::pos::", "[" + mission._ex + "][" + mission._ey + "]");
 
 		str = Str.searchAndReplace(str, "::stuff0::", info.stuff0);

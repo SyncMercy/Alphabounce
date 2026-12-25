@@ -363,6 +363,10 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 	// Achete un shopItem.
 	public function buyShopItem(id) {
 		var price = getPrice(id);
+		// APPLY PRICE
+		if (minerai < price)
+			return false;
+		minerai -= price;
 		// ADD ITEM
 		switch (id) {
 			case ShopInfo.CHS:
@@ -391,10 +395,6 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 				}
 		}
 
-		// APPLY PRICE
-		if (minerai < price)
-			return false;
-		minerai -= price;
 		return true;
 	}
 
@@ -432,46 +432,54 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 	// Vérifie les missions - a appeler apres chaque endGame
 	public function checkMission() {
 		var changed = false;
+		var pass = 0;
+		while (pass++ < 10) {
+			var stepChanged = false;
 
-		// CHECK FINISH
-		for (n in 0...MissionInfo.LIST.length) {
-			var mi = MissionInfo.LIST[n];
-			if (missions[n].status == 0 && isAllConditionsOk(mi.conditions)) {
-				changed = true;
-				missions[n].status = 1;
-				missions[n].timestamp = -1;
-				trace('Set mission $n to 1');
-				var t:_LogData = {
-					_id: n,
-					_status: 1,
-					_timestamp: Date.now().getTime(),
-				}
-				tasks.push(t);
-				missionLog.push(t);
-				for (a in mi.endItem)
-					addStuff(a);
-			}
-		}
-
-		// CHECK NEW
-		for (n in 0...MissionInfo.LIST.length) {
-			var mi = MissionInfo.LIST[n];
-			if (missions[n].status == -1 && isAllConditionsOk(mi.startConditions)) {
-				missions[n].status = 0;
-				missions[n].timestamp = Date.now().getTime();
-				changed = true;
-				trace("new[" + n + "]");
-				if (MissionInfo.LIST[n].desc != null) {
+			// CHECK FINISH
+			for (n in 0...MissionInfo.LIST.length) {
+				var mi = MissionInfo.LIST[n];
+				if (missions[n].status == 0 && isAllConditionsOk(mi.conditions)) {
+					stepChanged = true;
+					missions[n].status = 1;
+					missions[n].timestamp = -1;
+					trace('Set mission $n to 1');
 					var t:_LogData = {
 						_id: n,
-						_status: 0,
-						_timestamp: missions[n].timestamp,
+						_status: 1,
+						_timestamp: Date.now().getTime(),
 					}
+					tasks.push(t);
 					missionLog.push(t);
+					for (a in mi.endItem)
+						addStuff(a);
 				}
-				for (a in mi.startItem)
-					addStuff(a);
 			}
+
+			// CHECK NEW
+			for (n in 0...MissionInfo.LIST.length) {
+				var mi = MissionInfo.LIST[n];
+				if (missions[n].status == -1 && isAllConditionsOk(mi.startConditions)) {
+					missions[n].status = 0;
+					missions[n].timestamp = Date.now().getTime();
+					stepChanged = true;
+					trace("new[" + n + "]");
+					if (MissionInfo.LIST[n].desc != null) {
+						var t:_LogData = {
+							_id: n,
+							_status: 0,
+							_timestamp: missions[n].timestamp,
+						}
+						missionLog.push(t);
+					}
+					for (a in mi.startItem)
+						addStuff(a);
+				}
+			}
+
+			if (!stepChanged)
+				break;
+			changed = true;
 		}
 
 		// trace(missions);
@@ -542,17 +550,21 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 			case MissionInfo.NEW_LIFE:
 				life++;
 			case MissionInfo.LOSS_LIFE:
-				life--;
+				if (life > 0)
+					life--;
 			case MissionInfo.NEW_RADAR:
 				radar++;
 			case MissionInfo.LOSS_RADAR:
-				radar--;
+				if (radar > 0)
+					radar--;
 			case MissionInfo.RESET_MISSION:
 				missions[a[1]].status = -1;
 				missions[a[1]].timestamp = -1;
 			case MissionInfo.ENABLE_LEVEL_MISSIONS:
-				faction = 1;
-				levelMission = null;
+				if (!gotItem(MissionInfo.EVASION)) {
+					faction = 1;
+					levelMission = null;
+				}
 			case MissionInfo.ENABLE_REBEL_MISSIONS:
 				if (faction != 2)
 					rank = 0;
