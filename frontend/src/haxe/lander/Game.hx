@@ -157,6 +157,11 @@ class Game extends Module { // }
 
 		seed = new mt.OldRandom(x * 10000 + y);
 		currentPlanet = PLANETES[zid];
+		// Keep these non-null on planets without minerals / without ground so the hero update never iterates null.
+		if (minerals == null)
+			minerals = [];
+		if (houses == null)
+			houses = [];
 
 		// BG
 		bg = cast dm.attach("bgLander", DP_BG);
