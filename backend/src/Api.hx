@@ -266,6 +266,39 @@ class Api implements IJSAsync {
 				player.plays++;
 				writeUserInfos(player).jsawait();
 				_ServerResponse._ConfirmMove(x, y, hasMineral, null);
+			case _PlayLander(x, y):
+				trace('Start lander: $x $y');
+				var hasMineral = !isDepleted(player, x, y).jsawait();
+				var visited = false;
+				for (p in (player.houseDone != null ? player.houseDone : []))
+					if (p[0] == x && p[1] == y)
+						visited = true;
+				_ServerResponse._ConfirmLander(hasMineral, 0, visited);
+			case _EndLander(victory, mineral, missiles, caps, itemId, travel, flMarkHouse):
+				trace('End lander ${player.x} ${player.y}: victory=$victory minerals=$mineral');
+				if (mineral > 0)
+					player.minerai += mineral;
+				player.missile = missiles;
+				if (caps > 0)
+					player.chs += caps;
+				if (itemId != null)
+					player.addItem(itemId);
+				if (travel != null)
+					player.travel.push(travel);
+				if (flMarkHouse) {
+					if (player.houseDone == null)
+						player.houseDone = [];
+					var done = false;
+					for (p in player.houseDone)
+						if (p[0] == player.x && p[1] == player.y)
+							done = true;
+					if (!done)
+						player.houseDone.push([player.x, player.y]);
+				}
+				player.tasks = [];
+				player.checkMission();
+				writeUserInfos(player).jsawait();
+				_ServerResponse._SetInfos(getEncodedUserInfos(player, uid).jsawait(), null, 0);
 			case _BuyItem(id):
 				var item = ShopInfo.ITEMS[id];
 				if (item == null)

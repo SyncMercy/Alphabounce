@@ -186,7 +186,11 @@ class Hero extends lander.pix.Phys { // }
 				var ry = (y + lander.Game.me.base._y).int();
 
 				// trace('Hit test $x $y (-lim=${y - 580}) : ' + lander.Game.me.isFree(x, y));
-				if (lander.Game.me.pad.root.hitTest(rx, ry, true)) {
+				// Flash's hitTest(x, y, flag) takes Stage (global) coordinates, but the
+				// ported ASprite.hitTest compares against the local position and ignores
+				// the anchor, so test against the pad's global bounds instead.
+				var pb = lander.Game.me.pad.root.getBounds();
+				if (rx >= pb.x && rx <= pb.x + pb.width && ry >= pb.y && ry <= pb.y + pb.height) {
 					lander.Game.me.pad.receiveHero();
 				}
 			}

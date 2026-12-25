@@ -76,7 +76,10 @@ class Mineral { // }
 	public function kill() {
 		flDeath = true;
 		lander.Game.me.minerals.remove(this);
-		lander.Game.me.pad.minList.remove(this);
+		// Minerals near a house are removed while the level is built, before the pad exists.
+		var pad = lander.Game.me.pad;
+		if (pad != null && pad.minList != null)
+			pad.minList.remove(this);
 		root.removeMovieClip();
 	}
 
