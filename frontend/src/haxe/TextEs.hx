@@ -730,6 +730,9 @@ class TextEs /*implements mt.Protect*/ {//}
 		"ranking_update" => "Actualizada cada 3 minutos",
 		"user_position" => "Posición:",
 		"user_exploration" => "Exploración:",
+		"rank_tooltip_escorp" => "<strong>Misión ESCorp</strong> ::count::<em>Este rango en el ESCorp depende del número de misiones de limpieza completadas</em>",
+		"rank_tooltip_furi" => "<strong>Misión FURI</strong> ::count::<em>Este rango FURI depende del número de prisioneros liberados</em>",
+		"rank_tooltip_fugitive" => "<strong>Fugitivo</strong><em>Has abandonado el territorio del ESCorp sin autorización</em>",
 		"fuel_tooltip" => "2403 cápsulas de <strong>hidrógeno</strong> (partidas)<em><img src='/img/icons/small_fuel_free.gif' alt=''/>x3 (diarias) <img src='/img/icons/small_fuel.gif' alt=''/>x2400 (permanentes)</em>",
 		// <!-- USER/ACCOUNT -->
 		"account_reseted" => "Tu cuenta ha sido reiniciada.",

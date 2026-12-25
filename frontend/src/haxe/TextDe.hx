@@ -737,6 +737,9 @@ class TextDe /*implements mt.Protect*/ {//}
 	 "ranking_update" => "Alle 3 Minuten aktualisiert",
 	 "user_position" => "Position:",
 	 "user_exploration" => "Erkundung:",
+	 "rank_tooltip_escorp" => "<strong>Mission ESCorp</strong> ::count::<em>Dieser Rang bei der ESCorp richtet sich nach der Anzahl abgeschlossener Säuberungsmissionen</em>",
+	 "rank_tooltip_furi" => "<strong>Mission FURI</strong> ::count::<em>Dieser FURI-Rang richtet sich nach der Anzahl befreiter Gefangener</em>",
+	 "rank_tooltip_fugitive" => "<strong>Flüchtiger</strong><em>Du hast das Gebiet der ESCorp ohne Genehmigung verlassen</em>",
 	 "fuel_tooltip" => "2403 <strong>Wasserstoff</strong>kapseln (Partien)<em><img src='/img/icons/small_fuel_free.gif' alt=''/>x3 (täglich) <img src='/img/icons/small_fuel.gif' alt=''/>x2400 (dauerhaft)</em>",
 
 	//<!-- USER/ACCOUNT -->

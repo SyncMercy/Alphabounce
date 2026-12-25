@@ -428,9 +428,9 @@ class MissionInfo { // }
 		},
 		{ // 23 FURI - BALLE SECRETE : ASPHALT
 			name: "mission_name_23",
-			desc: "mission_name_23",
+			desc: "mission_desc_23",
 			end: "mission_end_23",
-			startConditions: [[GOT_ITEM, EVASION], [IS_LEVEL, 100], [GOT_MISSION, 22]],
+			startConditions: [[GOT_ITEM, EVASION], [GOT_ITEM, BADGE_FURI], [IS_LEVEL, 100], [GOT_MISSION, 22]],
 			conditions: [[GOT_ITEM, BALL_BLACK]],
 			startItem: [[BALL_BLACK, VISIBLE]],
 			endItem: []
@@ -599,7 +599,7 @@ class MissionInfo { // }
 			name: "mission_name_39",
 			desc: "mission_desc_39",
 			end: "mission_end_39",
-			startConditions: [[GOT_ITEM, EVASION], [IS_LEVEL, 20]],
+			startConditions: [[GOT_ITEM, EVASION], [GOT_ITEM, BADGE_FURI], [IS_LEVEL, 20]],
 			conditions: [
 				[
 					GOT_ITEM,
@@ -629,7 +629,7 @@ class MissionInfo { // }
 			name: "mission_name_40",
 			desc: "mission_desc_40",
 			end: "mission_end_40",
-			startConditions: [[GOT_ITEM, EVASION], [IS_LEVEL, 5]],
+			startConditions: [[GOT_ITEM, EVASION], [GOT_ITEM, BADGE_FURI], [IS_LEVEL, 5]],
 			conditions: [[GOT_PLANET, ZoneInfo.HOLOVAN]],
 			startItem: [],
 			endItem: [[BALL_DOUBLE, GROUND]]

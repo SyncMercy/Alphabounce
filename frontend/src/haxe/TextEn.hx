@@ -637,7 +637,7 @@ class TextEn /*implements mt.Protect*/ {//}
 		"The ESCorp started its mining and carceral operations in this system over 30 years ago. Ever since their arrival, their disregard for the natural laws provoked huge disasters. Solar winds getting warmer, lower birthrate for Moltear's Glurts, all those tragedies are due to human expansion.\n"
 	];
 
-	public static var FURI_REWARD_MIN = "I can help you, companion! Take these :::rmin: minerals and use them wisely.\nIt's all I have left.";
+	public static var FURI_REWARD_MIN = "I can help you, companion! Take these ::rmin:: minerals and use them wisely.\nIt's all I have left.";
 	public static var FURI_REWARD_CAPS = "I have something to help you in your quest, my friend! Take these ::rcaps:: SHCs.\nThanks to you, our fight goes on!";
 
 	public static var FURI_END_0 = "The Foundation for the Unification in a Rational way of the Infinite (F.U.R.I), ";
@@ -736,6 +736,9 @@ class TextEn /*implements mt.Protect*/ {//}
 	 "ranking_update" => "Updated every 3 minutes",
 	 "user_position" => "Position:",
 	 "user_exploration" => "Exploration:",
+	 "rank_tooltip_escorp" => "<strong>Mission ESCorp</strong> ::count::<em>This ESCorp rank is determined by the number of zone cleanup missions completed</em>",
+	 "rank_tooltip_furi" => "<strong>Mission FURI</strong> ::count::<em>This FURI rank is determined by the number of prisoners freed</em>",
+	 "rank_tooltip_fugitive" => "<strong>Fugitive</strong><em>You left ESCorp territory without authorization</em>",
 	 "fuel_tooltip" => "2403 <strong>hydrogen</strong> capsules (games)<em><img src='/img/icons/small_fuel_free.gif' alt=''/>x3 (daily) <img src='/img/icons/small_fuel.gif' alt=''/>x2400 (permanent)</em>",
 
 	//<!-- USER/ACCOUNT -->

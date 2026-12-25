@@ -167,8 +167,13 @@ class Web {
 		userRank.setAttribute('tooltipContent', getUserRankTooltip(playerInfo.rank, playerInfo.faction));
 
 		var imgRank = cast(document.getElementById("userRankImg"), ImageElement);
-		var imgPrefix = playerInfo.faction == 1 ? "img/icons/rank_" : "img/icons/rank_furi_";
-		imgRank.src = imgPrefix + playerInfo.getPlayerRank() + ".gif";
+		if (playerInfo.faction == 0) {
+			imgRank.style.display = "none";
+		} else {
+			imgRank.style.display = "";
+			var imgPrefix = playerInfo.faction == 1 ? "img/icons/rank_" : "img/icons/rank_furi_";
+			imgRank.src = imgPrefix + playerInfo.getPlayerRank() + ".gif";
+		}
 
 		var coordinates = document.getElementById("userCoords");
 		coordinates.innerHTML = "[" + playerInfo.x + "][" + playerInfo.y + "]";
@@ -283,11 +288,11 @@ class Web {
 	}
 
 	static private function getUserRankTooltip(completedMission:Int, faction:Int) {
-		var isESCorp = faction == 1;
-		var factionName = isESCorp ? 'ESCorp' : 'FURI';
-		var tooltipString = '<strong>Mission ' + factionName + '</strong> ';
-		tooltipString += completedMission;
-		tooltipString += isESCorp ? '<em>Ce grade au sein de l\'ESCorp est déterminé en fonction du nombre de mission de nettoyage effectuées</em>' : '<em>Ce grade FURI est déterminé en fonction du nombre de prisonniers libérés</em>';
-		return tooltipString;
+		var texts = Text.get.WEB_TEXTS;
+		if (faction == 0) {
+			return texts.get("rank_tooltip_fugitive");
+		}
+		var key = faction == 1 ? "rank_tooltip_escorp" : "rank_tooltip_furi";
+		return Str.searchAndReplace(texts.get(key), "::count::", Std.string(completedMission));
 	}
 }

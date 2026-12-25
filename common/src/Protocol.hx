@@ -74,6 +74,7 @@ typedef _PlayerData = {
 	public var _faction:Int;
 	// *_* NEW *_*
 	public var _travel:Array<_Travel>;
+	@:optional public var _houseDone:Array<Array<Int>>;
 	public var _pendingLevels:Int; // nombres de niveaux en attente ( -1 si niveau deja validé );
 	public var _tasks:Array<_LogData>;
 	public var _explo:Int;

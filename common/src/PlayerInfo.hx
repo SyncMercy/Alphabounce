@@ -124,6 +124,7 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 			_comp: comp,
 			_explo: explo,
 			_travel: travel,
+			_houseDone: houseDone,
 			_tasks: tasks,
 			_createdAt: createdAt,
 		};
@@ -188,6 +189,7 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 		}
 
 		travel = info._travel;
+		houseDone = info._houseDone != null ? info._houseDone : [];
 		tasks = info._tasks;
 		createdAt = info._createdAt;
 	}
@@ -552,10 +554,13 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 				faction = 1;
 				levelMission = null;
 			case MissionInfo.ENABLE_REBEL_MISSIONS:
+				if (faction != 2)
+					rank = 0;
 				faction = 2;
 				levelMission = null;
 			case MissionInfo.DISABLE_LEVEL_MISSIONS:
 				faction = 0;
+				rank = 0;
 				levelMission = null;
 			default:
 				items[a[0]] = a[1];

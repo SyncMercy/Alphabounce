@@ -33,10 +33,10 @@ class Furi extends navi.menu.People { // }
 		if (Cs.pi.gotItem(MissionInfo.EVASION)) {
 			if (seed.random(2) == 0) {
 				rewardMin = 20 + seed.random(180);
-				str += Text.get.FURI_REWARD_MIN;
+				str += Str.searchAndReplace(Text.get.FURI_REWARD_MIN, "::rmin::", "" + rewardMin);
 			} else {
 				rewardCaps = 2 + seed.random(6);
-				str += Text.get.FURI_REWARD_CAPS;
+				str += Str.searchAndReplace(Text.get.FURI_REWARD_CAPS, "::rcaps::", "" + rewardCaps);
 			}
 			addBut(0, accept);
 		} else {

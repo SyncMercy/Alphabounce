@@ -244,6 +244,31 @@ class Api implements IJSAsync {
 		return true;
 	}
 
+	@:jsasync static function ensureLevelMission(player:PlayerInfo):Promise<Bool> {
+		if (player.levelMission != null || player.faction <= 0)
+			return false;
+		if (player.faction == 1 && player.missions[1].status != 1)
+			return false;
+		player.levelMission = createLevelMission(player.faction, player.rank).jsawait();
+		var m = player.levelMission;
+		var t:_LogData = { // for the log
+			_id: player.faction == 1 ? 1000 : 1001,
+			_status: 0,
+			_timestamp: m.timestamp,
+			_data: [
+				"reward" => Std.string(player.faction == 1 ? (m.size * m.size * 10) : 75),
+				"xmin" => Std.string(m.x),
+				"ymin" => Std.string(m.y),
+			],
+		};
+		if (player.faction == 1) {
+			t._data.set("xmax", Std.string(m.x + m.size - 1));
+			t._data.set("ymax", Std.string(m.y + m.size - 1));
+		}
+		player.missionLog.push(t);
+		return true;
+	}
+
 	@:jsasync static function intercom(req:ExpressRequest, res:ExpressResponse, next:?Dynamic->Void) {
 		var uid = req.locals.uid;
 		var player = req.locals.player;
@@ -297,6 +322,7 @@ class Api implements IJSAsync {
 				}
 				player.tasks = [];
 				player.checkMission();
+				ensureLevelMission(player).jsawait();
 				writeUserInfos(player).jsawait();
 				_ServerResponse._SetInfos(getEncodedUserInfos(player, uid).jsawait(), null, 0);
 			case _BuyItem(id):
@@ -353,26 +379,10 @@ class Api implements IJSAsync {
 					player.tasks.push(t);
 					player.missionLog.push(t);
 					player.levelMission = null;
+					player.checkMission();
 					changed = true;
 				}
-				if (player.levelMission == null && player.faction > 0 && player.missions[1].status == 1) {
-					player.levelMission = createLevelMission(player.faction, player.rank).jsawait();
-					var m = player.levelMission;
-					var t:_LogData = { // for the log
-						_id: player.faction == 1 ? 1000 : 1001,
-						_status: 0,
-						_timestamp: m.timestamp,
-						_data: [
-							"reward" => Std.string(player.faction == 1 ? (m.size * m.size * 10) : 75),
-							"xmin" => Std.string(m.x),
-							"ymin" => Std.string(m.y),
-						],
-					};
-					if (player.faction == 1) {
-						t._data.set("xmax", Std.string(m.x + m.size - 1));
-						t._data.set("ymax", Std.string(m.y + m.size - 1));
-					}
-					player.missionLog.push(t);
+				if (ensureLevelMission(player).jsawait()) {
 					changed = true;
 				}
 
@@ -392,6 +402,11 @@ class Api implements IJSAsync {
 								var np = a[(id + 1) % 2];
 								trace('Warp to ${np[0]} ${np[1]}');
 								setPlayerPosition(player, np[0], np[1]).jsawait();
+								player.tasks = [];
+								var wrapChanged = player.checkMission();
+								wrapChanged = ensureLevelMission(player).jsawait() || wrapChanged;
+								if (wrapChanged)
+									writeUserInfos(player).jsawait();
 								player = getUserInfos(uid).jsawait();
 								var levelInfos:StringMap<Int> = getLevelMap(uid).jsawait();
 								if (levelInfos.get('${np[0]},${np[1]}') == null) {
