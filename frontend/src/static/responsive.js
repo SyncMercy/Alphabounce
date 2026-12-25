@@ -13,7 +13,7 @@
     var MARGIN_X = 12; // minimum space on the left/right of the window
     var MARGIN_BOTTOM = 8; // minimum space under the player-info line
     var MIN_SCALE = 0.3;
-    var MAX_SCALE = 4;
+    var MAX_SCALE = 1.5;
 
     var root = document.documentElement;
     var frame = 0;
