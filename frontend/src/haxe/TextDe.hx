@@ -971,7 +971,7 @@ class TextDe /*implements mt.Protect*/ {//}
 	 "vig29" => "salmeen_mecano",
 
 	 "mission_name_30" => "Salmeen, der Bastler - Teil 2",
-	 "mission_desc_30" => "<p>Da du jetzt in die Atmosphäre von Planeten fliegen kannst, brauchst du eine technische Lösung, um auf ihnen landen zu können. Salmeen kann ein Paar Landestützen bauen, indem er <strong>ein ausgemustertes Raumschiff beim Händler zerlegt</strong>. Das kostet dich <strong>400 Mineralien</strong>, aber die Mühe lohnt sich.</p><p>Wenn du bereit bist, diese Modifikation vorzunehmen, suche den Händler westlich von Soupaline in <em>[-12][-1]</em> auf.</p>",
+	 "mission_desc_30" => "<p>Da du jetzt in die Atmosphäre von Planeten fliegen kannst, brauchst du eine technische Lösung, um auf ihnen landen zu können. Salmeen kann ein Paar Landestützen bauen, indem er <strong>ein ausgemustertes Raumschiff zerlegt, das einem Händler in der Nähe gehört</strong>. Das kostet dich <strong>400 Mineralien</strong>, aber die Mühe lohnt sich.</p><p>Wenn du bereit bist, diese Modifikation vorzunehmen, suche den Händler westlich von Soupaline in <em>[-12][-1]</em> auf.</p>",
 	 "mission_end_30" => "Durch die Zerlegung eines ausgemusterten Raumschiffs beim Händler ist es Salmeen gelungen, ein Paar <strong>Landestützen</strong> an dein Raumschiff zu befestigen. Vertritt dir mal die Beine auf Soupaline! Pass jedoch beim Landeanflug auf. Suche dir eine ebene Stelle aus und vermeide abrupte Bewegungen!",
 	 "vig30" => "salmeen_mecano2",
 

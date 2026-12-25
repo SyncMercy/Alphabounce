@@ -978,7 +978,7 @@ class TextEs /*implements mt.Protect*/ {//}
 		"vig29" => "salmeen_mecano",
 		"mission_name_30" => "Salmeen el mecánico, paso 2",
 		"mission_desc_30" => "
-		<p>Ahora que puedes sobrevolar los planetas en sus atmósferas, necesitarás poder aterrizar. Salmeen puede construir patas de aterrizaje <strong>desmantelando un envoltorio fuera de servicio en el comerciante</strong>. Te costará <strong>400 minerales</strong>, pero merecerá la pena.</p>
+		<p>Ahora que puedes sobrevolar los planetas en sus atmósferas, necesitarás poder aterrizar. Salmeen puede construir patas de aterrizaje <strong>desmantelando un envoltorio fuera de servicio propiedad de un comerciante cercano</strong>. Te costará <strong>400 minerales</strong>, pero merecerá la pena.</p>
 		<p>Cuando estés listo para realizar esta modificación, dirígete a la tienda localizada al oeste de Supaline, en <em>[-12][-1]</em>.</p>
 	",
 		"mission_end_30" => "

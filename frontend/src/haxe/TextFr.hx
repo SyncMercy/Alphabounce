@@ -923,7 +923,7 @@ class TextFr { // }
 		"vig29" => "salmeen_mecano",
 		"mission_name_30" => "Salmeen le mécano etape 2",
 		"mission_desc_30" =>
-		"<p>Maintenant que vous pouvez survoler les planètes il vous faut une solution pour pouvoir atterrir. Salmeen peut fabriquer des pods d'atterrissage en <strong>démontant une enveloppe hors service chez le marchand</strong>. Cela vous coûtera <strong>400 minerais</strong>, mais le jeu en vaut la chandelle.</p><p>Lorsque vous serez prêt à effectuer cette modification, rendez-vous chez le marchand situé à l'ouest de Soupaline en <em>[-12][-1]</em>.</p>",
+		"<p>Maintenant que vous pouvez survoler les planètes il vous faut une solution pour pouvoir atterrir. Salmeen peut fabriquer des pods d'atterrissage en <strong>démontant une enveloppe hors service appartenant à un marchand des environs</strong>. Cela vous coûtera <strong>400 minerais</strong>, mais le jeu en vaut la chandelle.</p><p>Lorsque vous serez prêt à effectuer cette modification, rendez-vous chez le marchand situé à l'ouest de Soupaline en <em>[-12][-1]</em>.</p>",
 		"mission_end_30" =>
 		"En démontant une enveloppe hors service chez le marchand, Salmeen a réussi à monter les <strong>pods d'atterrissage</strong> sur votre enveloppe. Allez vous dégourdir les jambes sur Soupaline ! Attention à la manoeuvre d'atterrissage, choisissez un terrain dégagé et évitez les mouvements brusques !",
 		"vig30" => "salmeen_mecano2",

@@ -1010,7 +1010,7 @@ After a long trip, the OX-Delta is finally in your possession. You can bore the 
 
 	 "mission_name_30" => "Salmeen the mechanic step 2",
 	 "mission_desc_30" => "
-		<p>Now that you can fly over planets, you need to be able to land on them. Salmeen can build landing pods by <strong>disassembling a decommissioned envelope at the merchant</strong>. It will cost <strong>400 minerals</strong>, but it should be well worth it.</p>
+		<p>Now that you can fly over planets, you need to be able to land on them. Salmeen can build landing pods by <strong>disassembling a decommissioned envelope owned by a merchant close by</strong>. It will cost <strong>400 minerals</strong>, but it should be well worth it.</p>
 		<p>When you are ready to proceed with this modification, go to the merchant located to the west of Soupaline, at <em>[-12][-1]</em>.</p>
 	",
 	 "mission_end_30" => "
