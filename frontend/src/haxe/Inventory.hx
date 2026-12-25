@@ -839,7 +839,9 @@ class Inventory {
 		a._y = y;
 		root.addChild(a);
 
-		(untyped Texture).fromURL('images_inv/$folder/$frame.png?v=${SpriteData.spriteVersion}').then((texture:Texture) -> {
+		// Inventory PNGs are rasterized from the original Flash vectors at 3x so
+		// they stay crisp under 1.5x page zoom and HiDPI displays.
+		(untyped Texture).fromURL('images_inv/$folder/$frame.png?v=${SpriteData.spriteVersion}', {resolution: 3}).then((texture:Texture) -> {
 			a.load(texture);
 		});
 
