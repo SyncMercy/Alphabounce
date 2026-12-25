@@ -978,11 +978,11 @@ class TextEs /*implements mt.Protect*/ {//}
 		"vig29" => "salmeen_mecano",
 		"mission_name_30" => "Salmeen el mecánico, paso 2",
 		"mission_desc_30" => "
-		<p>Ahora que puedes sobrevolar los planetas en sus atmósferas, necesitarás poder aterrizar. Salmeen puede intentar construir patas de aterrizaje si desmantela uno de tus envoltorios de emergencia. Es un gran sacrificio, pero debería merecer la pena.</p>
-		<p>Si decides <strong>sacrificar uno de tus envoltorios de emergencia</strong> para permitir esta modificación, dirígete a la tienda localizada en el oeste de Supaline, en <em>[-12][-1]</em>.</p>
+		<p>Ahora que puedes sobrevolar los planetas en sus atmósferas, necesitarás poder aterrizar. Salmeen puede construir patas de aterrizaje <strong>desmantelando un envoltorio fuera de servicio en el comerciante</strong>. Te costará <strong>400 minerales</strong>, pero merecerá la pena.</p>
+		<p>Cuando estés listo para realizar esta modificación, dirígete a la tienda localizada al oeste de Supaline, en <em>[-12][-1]</em>.</p>
 	",
 		"mission_end_30" => "
-		Tras desmantelar uno de tus envoltorios de emergencia, Salmeen consigue añadir <strong>dos patas de aterrizaje</strong> a tu envoltorio. ¡Pruébalos y ve a darte un paseo en <em>Supaline</em>! Cuidado con el aterrizaje: debes coger una zona despejada y posar tu envoltorio con suavidad.		
+		Tras desmantelar un envoltorio fuera de servicio en el comerciante, Salmeen consigue añadir <strong>dos patas de aterrizaje</strong> a tu envoltorio. ¡Pruébalos y ve a darte un paseo en <em>Supaline</em>! Cuidado con el aterrizaje: debes coger una zona despejada y posar tu envoltorio con suavidad.
 	",
 		"vig30" => "salmeen_mecano2",
 		"mission_name_31" => "El traje Espacial",

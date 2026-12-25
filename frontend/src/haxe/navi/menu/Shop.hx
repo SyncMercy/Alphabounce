@@ -196,7 +196,7 @@ class Shop extends navi.Menu { // }
 			case ShopInfo.DRONE:
 				return Cs.pi.drone < 10;
 			case ShopInfo.PODS:
-				return !flHave && Cs.pi.gotItem(MissionInfo.LANDER_REACTOR) && Cs.pi.x == -12 && Cs.pi.y == -1 && Cs.pi.getLife() > 0;
+				return !flHave && Cs.pi.gotItem(MissionInfo.LANDER_REACTOR) && Cs.pi.x == -12 && Cs.pi.y == -1;
 			case ShopInfo.PODS_EXTEND_0:
 				return !flHave && Cs.pi.shopItems[ShopInfo.PODS] == 1;
 			case ShopInfo.PODS_EXTEND_1:

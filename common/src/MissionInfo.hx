@@ -506,7 +506,7 @@ class MissionInfo { // }
 			startConditions: [[GOT_MISSION, 29], [GOT_MISSION, 5]],
 			conditions: [[GOT_SHOPITEM, ShopInfo.PODS]],
 			startItem: [],
-			endItem: [[LOSS_LIFE]]
+			endItem: []
 		},
 		{ // 31 ESCORP - COMBINAISON GRATUITE
 			name: "mission_name_31",

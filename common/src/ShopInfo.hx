@@ -68,7 +68,7 @@ class ShopInfo { // }
 		{pb: [3, 6], price: 30}, // Capsule Foudre,
 		{pb: [3, 70], price: 16000}, // Moteur de synthèse perpetuel,
 		{pb: [2, 110], price: 4850}, // Antenne KI-WI,
-		{pb: [1], price: 0}, // Pod d'atterrisage,
+		{pb: [1], price: 400}, // Pod d'atterrisage,
 		{pb: [8, 40], price: 3500}, // extension de pod standard,
 		{pb: [11, 100], price: 12000}, // extension de pod speciale,
 		{pb: [10, 150], price: 75000}, // extension de pod ultime,

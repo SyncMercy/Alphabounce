@@ -362,6 +362,8 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 
 	// Achete un shopItem.
 	public function buyShopItem(id) {
+		if (id == ShopInfo.PODS && shopItems[id] == 1)
+			return false;
 		var price = getPrice(id);
 		// APPLY PRICE
 		if (minerai < price)
@@ -414,6 +416,9 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 			var c = Math.pow(seed.rand(),4);
 			p += Std.int(p*0.5*c*sens);
 		 */
+
+		if (id == ShopInfo.PODS)
+			return ShopInfo.ITEMS[id].price;
 
 		var p = switch (id) {
 			case ShopInfo.AMMO: missileMax - missile;
