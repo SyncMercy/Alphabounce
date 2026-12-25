@@ -41,6 +41,7 @@ class BadShot extends Phys { // }
 			if (impact != null) {
 				if (Math.abs(Game.me.pad.x - impact) < Game.me.pad.ray + ray) {
 					hit();
+					return;
 				}
 				if (y - Game.me.pad.y > ray + height) {
 					impact = null;
@@ -64,6 +65,10 @@ class BadShot extends Phys { // }
 		switch (type) {
 			case 2:
 				if (sleep == null && vy == 0) {
+					if (Game.me.pad == null) {
+						kill();
+						return;
+					}
 					root.stop();
 					directShot(bl, 8);
 				}
@@ -95,6 +100,10 @@ class BadShot extends Phys { // }
 			speed = 6;
 		if (prec == null)
 			prec = 0;
+		if (Game.me.pad == null) {
+			kill();
+			return;
+		}
 		x = Cs.getX(bl.x + 0.5);
 		y = Cs.getY(bl.y + 0.5);
 

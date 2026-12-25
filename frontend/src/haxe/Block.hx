@@ -634,13 +634,13 @@ class Block { // }
 	function shootStorm(ball) {
 		if (Game.me.pad == null || ev.Storm.TOTAL >= 3)
 			return;
-		// if (flash.Lib.getTimer() - lastShot < 1000)
-		// return;
-		trace("FIXME");
+		var now = haxe.Timer.stamp() * 1000;
+		if (lastShot != null && now - lastShot < 1000)
+			return;
 
 		var ev = new ev.Storm();
 		ev.bl = this;
-		// lastShot = flash.Lib.getTimer();
+		lastShot = now;
 	}
 
 	function shootSwap(ball) {
@@ -650,9 +650,9 @@ class Block { // }
 	function shootKill(ball) {
 		if (Game.me.pad == null)
 			return;
-		// if (flash.Lib.getTimer() - lastShot < 1000)
-		// return;
-		trace("FIXME");
+		var now = haxe.Timer.stamp() * 1000;
+		if (lastShot != null && now - lastShot < 1000)
+			return;
 
 		// FX
 		var mc = Game.me.dm.attach("fxKill", Game.DP_PARTS);
@@ -670,7 +670,7 @@ class Block { // }
 			shot.setType(2);
 		}
 
-		// lastShot = flash.Lib.getTimer();
+		lastShot = now;
 		// trace(shot.height);
 	}
 
@@ -682,7 +682,8 @@ class Block { // }
 		shot.directShot(this, 8 + Math.random() * 4, 0.3);
 		shot.setType(3);
 
-		shot.root.smc.gotoAndPlay(Std.random(10));
+		if (shot.root.smc != null)
+			shot.root.smc.gotoAndPlay(Std.random(10));
 	}
 
 	function updateExplode() {
