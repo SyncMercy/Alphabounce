@@ -219,7 +219,8 @@ body #etwinFooter {
 /*** RESPONSIVE GAME WINDOW (see responsive.js) ***/
 /* Scale the fixed-size window as a whole. CSS zoom keeps layout and pointer
    coordinates consistent, unlike transform: scale(). */
-#center {
+#center,
+#pop .layout {
     zoom: var(--ab-scale, 1);
 }
 
