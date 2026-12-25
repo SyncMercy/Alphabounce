@@ -23,7 +23,21 @@ class Inventory {
 
 		viewEl = js.Browser.document.getElementById("inventory");
 		var view = cast viewEl;
-		app = new pixi.core.Application({width: 460, height: 320, view: view, preserveDrawingBuffer: true, antialias: true});
+		// The page zooms the 460x320 canvas (up to 1.5x) and the screen may use a
+		// device pixel ratio above 1. Render at the physical pixel density so the
+		// browser does not upscale a 1x bitmap, which blurred every icon.
+		// autoDensity keeps the canvas laid out at 460x320 CSS px.
+		appliedResolution = targetResolution();
+		app = new pixi.core.Application({
+			width: 460,
+			height: 320,
+			view: view,
+			preserveDrawingBuffer: true,
+			antialias: true,
+			resolution: appliedResolution,
+			autoDensity: true
+		});
+		watchScale();
 
 		root = new ASprite();
 		app.stage.addChild(root);
@@ -47,6 +61,7 @@ class Inventory {
 		initPassengers();
 		initGadgets();
 		initPlanets();
+		sharpenDetails(root, appliedResolution);
 	}
 
 	static function initPad() {
@@ -729,6 +744,88 @@ class Inventory {
 		var html = '<strong>$title</strong><em>$desc</em>';
 		sprite.onRollOver = () -> mt.js.Tip.show(viewEl, html, null);
 		sprite.onRollOut = () -> mt.js.Tip.hide();
+	}
+
+	static var appliedResolution:Float = 1;
+	static var watchingScale = false;
+
+	/** Physical pixels per inventory pixel: page zoom times device pixel ratio. */
+	static function targetResolution():Float {
+		var px = js.Browser.window.devicePixelRatio;
+		if (px == null || !(px >= 1))
+			px = 1;
+		var scale = 1.0;
+		var attr = js.Browser.document.documentElement.getAttribute("data-ab-scale");
+		if (attr != null) {
+			var parsed = Std.parseFloat(attr);
+			if (!Math.isNaN(parsed) && parsed > 0)
+				scale = parsed;
+		}
+		// Below 1x the canvas is shrunk by the browser, so native resolution is enough.
+		return Math.max(1, scale * px);
+	}
+
+	/** Re-render the inventory when the zoom or pixel density changes. */
+	static function watchScale() {
+		if (watchingScale)
+			return;
+		watchingScale = true;
+		var refresh = function() {
+			// responsive.js updates data-ab-scale on the next animation frame.
+			js.Browser.window.requestAnimationFrame(function(_) {
+				js.Browser.window.requestAnimationFrame(function(_) {
+					if (app == null || viewEl == null)
+						return;
+					// The section was rebuilt and replaced the canvas.
+					if (app.view != viewEl || !js.Browser.document.body.contains(cast viewEl))
+						return;
+					var res = targetResolution();
+					if (Math.abs(res - appliedResolution) > 0.01) {
+						// Resize the existing renderer instead of rebuilding it, so the
+						// canvas, sprites and pointer handlers stay in place.
+						appliedResolution = res;
+						var renderer:Dynamic = app.renderer;
+						renderer.resolution = res;
+						renderer.resize(460, 320);
+						// The interaction manager keeps the resolution it was created with,
+						// so sync it or hover hit-testing drifts after a resolution change.
+						if (renderer.plugins != null && renderer.plugins.interaction != null)
+							renderer.plugins.interaction.resolution = res;
+						// Pixi rounds the backing store to whole pixels and derives the CSS
+						// size from it, which can drift by a fraction of a pixel. Pin the
+						// layout size so pointer mapping stays exact.
+						app.view.style.width = "460px";
+						app.view.style.height = "320px";
+						sharpenDetails(root, res);
+					}
+				});
+			});
+		};
+		js.Browser.window.addEventListener("resize", function(_) refresh());
+		var vv:Dynamic = (untyped js.Browser.window).visualViewport;
+		if (vv != null)
+			vv.addEventListener("resize", function(_) refresh());
+	}
+
+	/**
+	 * Text glyphs and glow filters are rasterized into their own textures at
+	 * resolution 1 by default, so match them to the renderer resolution.
+	 */
+	static function sharpenDetails(node:pixi.core.display.DisplayObject, res:Float) {
+		if (Std.isOfType(node, pixi.core.text.Text)) {
+			var t:pixi.core.text.Text = cast node;
+			if (t.resolution < res)
+				t.resolution = res;
+		}
+		if (node.filters != null) {
+			for (f in node.filters)
+				f.resolution = res;
+		}
+		var c = Std.downcast(node, pixi.core.display.Container);
+		if (c != null) {
+			for (child in c.children)
+				sharpenDetails(child, res);
+		}
 	}
 
 	static function attach(folder:String, frame:String, sizeKey:String, instanceName:String, x:Float = 0, y:Float = 0):ASprite {
