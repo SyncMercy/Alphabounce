@@ -876,6 +876,8 @@ class Game extends Module { // }
 
 		if (id == null)
 			mc = specials.shift();
+		if (mc == null)
+			return;
 
 		switch (mc.id) {
 			case 0:
