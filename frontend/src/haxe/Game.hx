@@ -1087,7 +1087,45 @@ class Game extends Module { // }
 		var bl = Math.max(2, mt.Timer.tmod * 4 * Cs.PQ);
 		StackBlur.__stackBlurCanvasRGBA(mcPlasma, mcPlasma.width, mcPlasma.height, bl, bl, 1);
 		ImageDataUtils.colorTransform(mcPlasma, new Rectangle(0, 0, mcPlasma.width, mcPlasma.height), cm);
+		// The plasma trail is drawn behind the balls. Upgraded ball skins have soft,
+		// semi-transparent edges, so the bright additive copy of the ball sitting under
+		// it bleeds through and makes the flying ball look blurry. Clear the plasma
+		// directly beneath each flying ball; the trail behind it is left intact.
+		clearPlasmaUnderBalls();
 		mcPlasmaResource.update();
+	}
+
+	function clearPlasmaUnderBalls() {
+		if (balls == null)
+			return;
+		var px = mcPlasma.getPixels();
+		var w = mcPlasma.width;
+		var h = mcPlasma.height;
+		for (b in balls) {
+			if (b.gluePoint != null)
+				continue;
+			var cx = b.x * Cs.PQ;
+			var cy = b.y * Cs.PQ;
+			// Ball sprites are about 16px across; stay inside the silhouette so the trail remains.
+			var rad = 6.5 * Cs.PQ;
+			var x0 = Std.int(Math.max(0, Math.floor(cx - rad - 1)));
+			var x1 = Std.int(Math.min(w - 1, Math.ceil(cx + rad + 1)));
+			var y0 = Std.int(Math.max(0, Math.floor(cy - rad - 1)));
+			var y1 = Std.int(Math.min(h - 1, Math.ceil(cy + rad + 1)));
+			for (y in y0...y1 + 1) {
+				for (x in x0...x1 + 1) {
+					var dx = x + 0.5 - cx;
+					var dy = y + 0.5 - cy;
+					if (dx * dx + dy * dy <= rad * rad) {
+						var i = (y * w + x) * 4;
+						px[i] = 0;
+						px[i + 1] = 0;
+						px[i + 2] = 0;
+						px[i + 3] = 0;
+					}
+				}
+			}
+		}
 	}
 
 	public function plasmaDraw(mc:display.ASprite) {
