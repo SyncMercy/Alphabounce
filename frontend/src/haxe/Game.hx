@@ -1109,7 +1109,10 @@ class Game extends Module { // }
 			var cx = b.x * Cs.PQ;
 			var cy = b.y * Cs.PQ;
 			// Ball sprites are about 16px across; stay inside the silhouette so the trail remains.
-			var rad = 6.5 * Cs.PQ;
+			// Halo (and the shade ball, which uses the same large translucent aura)
+			// is a soft glow reaching about 12px from the centre, so the small core
+			// radius leaves the blurred plasma copy visible through the aura.
+			var rad = (b.type == Cs.BALL_HALO || b.type == Cs.BALL_SHADE ? 12 : 6.5) * Cs.PQ;
 			var x0 = Std.int(Math.max(0, Math.floor(cx - rad - 1)));
 			var x1 = Std.int(Math.min(w - 1, Math.ceil(cx + rad + 1)));
 			var y0 = Std.int(Math.max(0, Math.floor(cy - rad - 1)));
