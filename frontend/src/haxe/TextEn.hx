@@ -1211,7 +1211,7 @@ Congratulations, prisoner ::name::, we have transferred the new FORA 7R-Z mine's
 		"inv_gadget_4_title" => "Ambro-X",
 		"inv_gadget_4_desc" => "Increases your radar range by one point.",
 		"inv_gadget_5_title" => "Syntrogenic accelerator",
-		"inv_gadget_5_desc" => "Lets you create one liquid hydrogen capsule per day.",
+		"inv_gadget_5_desc" => "Generates 5 minerals upon completing each sector.",
 		"inv_gadget_6_title" => "Lithium retro-thruster",
 		"inv_gadget_6_desc" => "It sends you back to your starting position in the blink of an eye.",
 		"inv_gadget_7_title" => "Space suit",

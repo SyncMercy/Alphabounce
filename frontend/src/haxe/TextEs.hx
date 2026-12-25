@@ -1163,7 +1163,7 @@ class TextEs /*implements mt.Protect*/ {//}
 		"inv_gadget_4_title" => "Ambro-X",
 		"inv_gadget_4_desc" => "Aumenta el alcance de tu radar en un punto.",
 		"inv_gadget_5_title" => "Acelerador sintrogénico",
-		"inv_gadget_5_desc" => "Permite crear una cápsula de hidrógeno líquido al día.",
+		"inv_gadget_5_desc" => "Genera 5 minerales al completar cada sector.",
 		"inv_gadget_6_title" => "Retropropulsor de litio",
 		"inv_gadget_6_desc" => "Te devuelve a tu posición de origen en un abrir y cerrar de ojos.",
 		"inv_gadget_7_title" => "Traje espacial",

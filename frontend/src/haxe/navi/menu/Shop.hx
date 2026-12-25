@@ -276,15 +276,15 @@ class Shop extends navi.Menu { // }
 
 	// ACTION
 	function buyItem() {
-		switch (selection.id) {
+		var id = selection.id;
+		rOut(skin.buy);
+
+		Api.buyItem(id);
+		switch (id) {
 			case ShopInfo.RADAR:
-				Cs.pi.radar++;
 				map.drawFog();
 		}
 
-		rOut(skin.buy);
-
-		Api.buyItem(selection.id);
 		unselect();
 		cleanContent();
 		initSeed();

@@ -1128,7 +1128,7 @@ class TextDe /*implements mt.Protect*/ {//}
 		"inv_gadget_4_title" => "Ambro-X",
 		"inv_gadget_4_desc" => "Erhöht die Reichweite deines Radars um einen Punkt.",
 		"inv_gadget_5_title" => "Syntrogener Beschleuniger",
-		"inv_gadget_5_desc" => "Ermöglicht es, eine flüssige Wasserstoffkapsel pro Tag zu erzeugen.",
+		"inv_gadget_5_desc" => "Erzeugt 5 Mineralien beim Abschluss jedes Sektors.",
 		"inv_gadget_6_title" => "Lithium-Rückstoßtriebwerk",
 		"inv_gadget_6_desc" => "Es bringt dich im Handumdrehen zu deiner Ausgangsposition zurück.",
 		"inv_gadget_7_title" => "Raumanzug",

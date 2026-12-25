@@ -891,9 +891,14 @@ class Map { // }
 
 	public function unactive() {
 		step = null;
-		mcCoord.removeMovieClip();
-		mcCoord = null;
-		mcMoveZone.removeMovieClip();
+		if (mcCoord != null) {
+			mcCoord.removeMovieClip();
+			mcCoord = null;
+		}
+		if (mcMoveZone != null) {
+			mcMoveZone.removeMovieClip();
+			mcMoveZone = null;
+		}
 		bg.onPress = null;
 		bg.onRollOver = null;
 		bg.onRollOut = null;

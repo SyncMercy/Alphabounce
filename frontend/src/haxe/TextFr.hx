@@ -1087,7 +1087,7 @@ class TextFr { // }
 		"inv_gadget_4_title" => "Ambro-X",
 		"inv_gadget_4_desc" => "Augmente la portée de votre radar d'un point.",
 		"inv_gadget_5_title" => "Accélérateur syntrogenique",
-		"inv_gadget_5_desc" => "Permet de créer une capsule d'hydrogène liquide par jour.",
+		"inv_gadget_5_desc" => "Génère 5 minerais à chaque secteur terminé.",
 		"inv_gadget_6_title" => "Rétrofuseur au lithium",
 		"inv_gadget_6_desc" => "Il vous renvoie a votre position d'origine en un clin d'oeil.",
 		"inv_gadget_7_title" => "Combinaison",
