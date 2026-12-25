@@ -111,8 +111,10 @@ class Block { // }
 	public function setType(t) {
 		type = t;
 
-		if (event != null)
+		if (event != null) {
 			event.kill();
+			event = null;
+		}
 
 		molType = null;
 		life = 0;
@@ -125,7 +127,7 @@ class Block { // }
 			color = [Game.me.level.bmpPaint.getPixel(x, y)];
 			if (life >= 1)
 				color = [0x885533];
-		} else if (type <= BONUS + 3) {
+		} else if (type < BONUS + BONUS_MAX) {
 			var id = type - 10;
 			life = 0;
 			color = [[0xB3FD02, 0x0BCDFD, 0xFF5599][id]];
@@ -271,7 +273,8 @@ class Block { // }
 
 	public function setColor(col) {
 		color = col;
-		Col.setColor(root.smc, color[0]);
+		if (mainMc != null)
+			Col.setColor(mainMc, color[0]);
 	}
 
 	public function setLife(n) {
@@ -490,6 +493,8 @@ class Block { // }
 					sp.y = Cs.getY(y + Math.random());
 					sp.vx = Math.cos(a) * speed;
 					sp.vy = Math.sin(a) * speed;
+					if (i > 1)
+						sp.timer = 10 + Math.random() * 20;
 				}
 
 			case MISSILE:
@@ -504,7 +509,7 @@ class Block { // }
 				shot.weight = 1;
 				shot.vx = (Math.random() * 2 - 1) * 0.8;
 				Filt.glow(shot.root, 2, 4, 0xFFFFFF);
-				Filt.glow(shot.root, 10, 1, 0xFFFFFFF);
+				Filt.glow(shot.root, 10, 1, 0xFFFFFF);
 
 			case LIFE:
 				Game.me.newLife(Game.me.life, true);
@@ -820,7 +825,7 @@ class Block { // }
 		if (cr == null)
 			cr = 3;
 		if (spMax == null)
-			cr = spMax;
+			spMax = 3;
 		if (randSize == null)
 			randSize = 0;
 		for (i in 0...max) {
@@ -955,8 +960,10 @@ class Block { // }
 
 	// KILL
 	public function kill() {
-		if (event != null)
+		if (event != null) {
 			event.kill();
+			event = null;
+		}
 
 		unregister();
 		if (flStandard)
