@@ -1021,8 +1021,9 @@ class Map { // }
 						brush.rotation = seed.rand() * 360;
 						var sc = 0.3 + 0.5 * (1 - coef) + seed.rand() * 0.4;
 						brush.scale.set(sc, sc);
-						// brush.gotoAndStop(seed.random(brush._totalframes) + 1);
-						// brush.tint = spaceColors.get('$x,$y');
+						// Advance seed twice (frame + tint) as in the original Flash client so Asterobelt shop placement in initIcons() stays aligned.
+						seed.random(1);
+						seed.random(50);
 
 						bmpBg.draw(brush, m);
 

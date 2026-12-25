@@ -187,6 +187,7 @@ class Game extends Module { // }
 			var mc = gdm.empty(DP_DECOR);
 			mc._y = HEIGHT - currentPlanet.dMax;
 			bmpDecor = RenderTexture.create(WIDTH, currentPlanet.dMax);
+			drawDecor();
 
 			// HOUSES
 			if (houses == null)
@@ -196,7 +197,7 @@ class Game extends Module { // }
 			if (scn != null)
 				new lander.House(seed.random(10000), scn);
 
-			drawDecor();
+			bmpDecorPx = bmpDecor.extract();
 			mc.attachBitmap(bmpDecor, 0);
 
 			// COL BMP
