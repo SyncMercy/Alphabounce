@@ -283,8 +283,6 @@ class Game extends Module { // }
 		FlashAnim.update();
 		switch (step) {
 			case Play:
-				updatePlans();
-
 				if (hero != null) {
 					if (flClick)
 						pendingHeroClick = true;
@@ -318,6 +316,8 @@ class Game extends Module { // }
 		}
 
 		updateSprites();
+		if (step == Play)
+			updatePlans();
 
 		flClick = false;
 	}
@@ -670,7 +670,7 @@ class Game extends Module { // }
 		mcInter = cast dm.empty(DP_INTER);
 		mcInter._x = Cs.mcw;
 		var dm = new mt.DepthManager(mcInter);
-		mcInter.fuel = dm.attach("mcInterFuel", 0);
+		mcInter.fuel = HiResSprite.attachDM(dm, "mcInterFuel", 0);
 		mcInter.fuel.anchor.set(0, 0);
 	}
 

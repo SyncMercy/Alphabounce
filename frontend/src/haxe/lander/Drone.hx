@@ -24,7 +24,7 @@ class Drone extends Phys { // }
 	public var minVal:Int;
 
 	public function new() {
-		var mc = lander.Game.me.bdm.attach("mcDrone", lander.Game.DP_DRONES);
+		var mc = HiResSprite.attachDM(lander.Game.me.bdm, "mcDrone", lander.Game.DP_DRONES);
 		super(mc);
 		pad = lander.Game.me.pad;
 

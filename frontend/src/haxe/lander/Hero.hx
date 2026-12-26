@@ -31,6 +31,7 @@ class Hero extends lander.pix.Phys { // }
 	public var currentHouse:House;
 
 	var icon:Phys;
+	var curAnim:String;
 
 	public function new(id) {
 		var mc = lander.Game.me.bdm.empty(lander.Game.DP_HERO);
@@ -78,15 +79,25 @@ class Hero extends lander.pix.Phys { // }
 
 	// ANIM
 	function playAnim(label) {
+		if (curAnim == label && root.smc != null)
+			return;
+		curAnim = label;
 		var spriteName = "mcHero" + label;
 		if (skinId == 2)
 			spriteName += "_2";
 
-		if (root.smc != null)
+		if (root.smc != null) {
 			root.smc.removeMovieClip();
+			root.smc = null;
+		}
+		while (root.children.length > 0) {
+			var ch = root.children[0];
+			root.removeChild(ch);
+		}
 
-		root.smc = root.attachMovie(spriteName);
+		root.smc = skinId == 2 ? root.attachMovie(spriteName) : HiResSprite.attach(root, spriteName);
 		root.smc.anchor.set(0.5, 1);
+		root.smc.loop = (label == "Stand" || label == "Fly");
 		flStopRun = false;
 		if (label == "Run") {
 			root.smc.stop();
@@ -232,10 +243,8 @@ class Hero extends lander.pix.Phys { // }
 	}
 
 	public function checkBalance() {
-		return true; // Hack
-
 		var eq = Num.hMod((-1.57 - getNormal()), 3.14);
-		return Math.abs(eq) <= 1.57;
+		return Math.abs(eq) < 1.57;
 	}
 
 	// LAND
@@ -356,9 +365,11 @@ class Hero extends lander.pix.Phys { // }
 	// ICON
 	public function setIcon(label) {
 		if (icon == null) {
-			var mc = lander.Game.me.bdm.attach("mcThink", lander.Game.DP_FOREGROUND);
+			var mc = HiResSprite.attachDM(lander.Game.me.bdm, "mcThink", lander.Game.DP_FOREGROUND);
 			mc.stopOnFrame = [11];
+			mc.loop = false;
 			mc.anchor.set(1, 1);
+			FlashAnim.control(mc);
 			icon = new Phys(mc);
 			icon.fadeType = 0;
 		}
