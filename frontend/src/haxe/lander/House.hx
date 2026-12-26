@@ -239,7 +239,7 @@ class House { // }
 	// SCENARIO
 	static var SCN_STATS = [
 		{scn: Casino, w: 0}, {scn: Swapper, w: 0}, {scn: Treasure, w: 6}, {scn: Traveler, w: 15}, {scn: Furi, w: 10}, {scn: Seller, w: 7}, {scn: Info, w: 8},
-		{scn: Empty, w: 10}, {scn: Locked, w: 0}, {scn: Locked, w: 0},
+		{scn: Empty, w: 10}, {scn: Locked, w: 10}, {scn: Locked, w: 10},
 	];
 
 	static public function getScenario(zid, seed:mt.OldRandom) {
@@ -308,13 +308,13 @@ class House { // }
 
 	public function initAlien() {
 		mcAlien = game.bdm.attach("landerAlien", lander.Game.DP_HERO);
+		mcAlien.anchor.set(0.5, 1);
 		navi.menu.Shop.initAlien(mcAlien, seed.clone());
 		mcAlien._x = x + (eventSeed.rand() * 2 - 1) * 30;
-		mcAlien._y = game.getGround(x);
+		mcAlien._y = y;
 		mcAlien._xscale = sx * 100;
 		Filt.glow(mcAlien, 2, 4, 0);
 		navi.Map.me.newMenu(0, launchScreen, seed.clone());
-		// navi.Map.me.newMenu(0,null,seed.clone());
 	}
 
 	public function launchScreen() {

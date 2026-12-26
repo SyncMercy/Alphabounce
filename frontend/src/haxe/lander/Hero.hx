@@ -276,21 +276,11 @@ class Hero extends lander.pix.Phys { // }
 			flStopRun = false;
 			updateWalk();
 		} else {
-			if (flWalk) {
-				var fr = root.smc._currentframe;
-				if (fr < 5 || (fr >= 17 && fr < 22)) {
-					root.smc.gotoAndStop(1);
-					flStopRun = false;
-				} else {
-					flStopRun = true;
-				}
+			if (flWalk || flStopRun || curAnim == "Run") {
 				flWalk = false;
-			} else if (flStopRun) {
-				root.smc.nextFrame();
-				var fr = root.smc._currentframe;
-				if (fr == 1 || fr == 17) {
-					flStopRun = false;
-				}
+				flStopRun = false;
+				frame = 0;
+				playAnim("Stand");
 			}
 		}
 		checkJump();

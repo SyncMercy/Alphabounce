@@ -475,8 +475,10 @@ class Pad extends PadSkin { // }
 		initLandingControl();
 
 		if (hero.min > 0) {
-			showMinerai(hero.min);
-			lander.Game.me.incMinerai(hero.min);
+			var collected = hero.min;
+			hero.min = 0;
+			lander.Game.me.incMinerai(collected);
+			showMinerai(collected);
 		}
 		for (mc in pods) {
 			mc.p.vx = hero.vx * 0.33;
@@ -487,17 +489,28 @@ class Pad extends PadSkin { // }
 	}
 
 	function showMinerai(n) {
-		var p = new Phys(lander.Game.me.bdm.attach("mcMinCounter", lander.Game.DP_INTER));
+		var mc = lander.Game.me.bdm.empty(lander.Game.DP_PARTS);
+		mc.initTextField("field", {
+			x: 0,
+			y: 0,
+			align: "center",
+			font: "Verdana",
+			bold: true,
+			size: 14,
+			color: 0x88FF66,
+		});
+		var field:pixi.core.text.Text = (cast mc).field;
+		field.anchor.set(0.5, 0.5);
+		field.text = "+" + Std.string(n);
+
+		var p = new Phys(mc);
 		p.x = x;
 		p.y = y - 40;
-		p.timer = 15;
-		p.fadeLimit = 6;
+		p.timer = 20;
+		p.fadeLimit = 8;
 		p.weight = -0.1;
 		Filt.glow(p.root, 2, 4, 0);
-		var field:pixi.core.text.Text = (cast p.root).field;
-		field.text = Std.string(n);
-
-		p.x += (16 + field.width) * 0.5;
+		p.updatePos();
 	}
 
 	// TOOLS
