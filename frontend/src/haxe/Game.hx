@@ -438,6 +438,9 @@ class Game extends Module { // }
 		updateCursor();
 		updateTitle();
 
+		// Volt ball and bolt clips keep the original 40 fps SWF timing, even while paused.
+		FlashAnim.update();
+
 		if (pauseCoef != null)
 			return;
 
@@ -607,9 +610,6 @@ class Game extends Module { // }
 			Demo.me.timer = -1;
 			return;
 		}
-
-		if (flVictory && step != Ending && Cs.pi.gotItem(MissionInfo.SYNTROGEN))
-			incMinerai(5);
 
 		/*
 			if(step==Ending(true) ){

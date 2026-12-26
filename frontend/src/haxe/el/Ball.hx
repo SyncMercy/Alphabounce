@@ -152,11 +152,13 @@ class Ball extends Element { // }
 
 			case Cs.BALL_VOLT:
 				//
-				if (mt.Timer.tmod < 1.5 && Std.random(5) == 0) {
+				// One 1-in-5 roll per original 40 fps frame (this update runs once per display frame).
+				if (mt.Timer.tmod < 1.5 && Math.random() < 1 - Math.pow(0.8, FlashAnim.frames())) {
 					var mc = Game.me.dm.attach("mcBolt", Game.DP_PARTS);
 					mc.anchor.set(0.5, 0.6);
 					mc.removeOnFrame = 6;
 					mc.play();
+					FlashAnim.control(mc);
 					mc._xscale = mc._yscale = 50 + Math.random() * 100;
 					Filt.glow(mc, 10, 1, 0xFFFF00);
 					mc.blendMode = pixi.core.Pixi.BlendModes.ADD;
@@ -334,6 +336,8 @@ class Ball extends Element { // }
 					root.smc.anchor.set(0.5, 6/13);
 					root.smc.loop = true;
 					root.smc.play();
+					// Played by the SWF timeline at 40 fps; advance it on real time instead.
+					FlashAnim.controlVolt(root.smc);
 			}
 		}
 		if (type == Cs.BALL_SHADE)

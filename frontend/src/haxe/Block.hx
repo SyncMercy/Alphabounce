@@ -856,6 +856,7 @@ class Block { // }
 		mc.anchor.set(0.5, 0.6);
 		mc.removeOnFrame = 6;
 		mc.play();
+		FlashAnim.control(mc);
 		mc._xscale = mc._yscale = 50 + Math.random() * 100;
 		Filt.glow(mc, 10, 1, 0xFFFF00);
 		mc.blendMode = pixi.core.Pixi.BlendModes.ADD;
