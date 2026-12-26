@@ -438,6 +438,9 @@ class Game extends Module { // }
 		updateCursor();
 		updateTitle();
 
+		// Volt ball and bolt clips keep the original 40 fps SWF timing, even while paused.
+		FlashAnim.update();
+
 		if (pauseCoef != null)
 			return;
 

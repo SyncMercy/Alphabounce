@@ -102,19 +102,49 @@ class Molecule extends Element { // }
 		}
 
 		// LIST
-		for (sp in list) {
-			var dx = sp.trg.x - sp.x;
-			var dy = sp.trg.y - sp.y;
-			if (Math.abs(dx) + Math.abs(dy) < 0.2 || Std.random(20) == 0)
-				newTrg(sp);
-			sp.toward(sp.trg, 0.5, 1);
+		// In the original this ran once per 40 fps SWF frame. Replay it in steps of at
+		// most one SWF frame, using the real elapsed time, so the wobble speed no longer
+		// depends on the display refresh rate.
+		var remaining = FlashAnim.frames();
+		while (remaining > 0) {
+			var step = Math.min(remaining, 1);
+			remaining -= step;
+			for (sp in list) {
+				var dx = sp.trg.x - sp.x;
+				var dy = sp.trg.y - sp.y;
+				var reached = Math.abs(dx) + Math.abs(dy) < 0.2;
+				// Std.random(20) == 0 once per SWF frame; for a partial frame use the
+				// equivalent probability 1 - (19/20)^step.
+				var reroll = if (step >= 1) Std.random(20) == 0 else Math.random() < 1 - Math.pow(0.95, step);
+				if (reached || reroll)
+					newTrg(sp);
+				sp.x = towardStep(sp.x, sp.trg.x, step);
+				sp.y = towardStep(sp.y, sp.trg.y, step);
+			}
 		}
 
 		// GLOW
-		decal = (decal + 35) % 628;
+		decal = (decal + 35 * FlashAnim.frames()) % 628;
 		var c = 1 + Math.cos(decal * 0.01) * 0.5;
 		root.filters = null;
 		Filt.glow(root, Std.int(2 + 5 * c), 1 + 2 * c, 0xFFFFFF);
+	}
+
+	// One axis of Sprite.toward(trg, 0.5, 1) applied over a fractional number of
+	// original frames: linear at 1 px per frame while more than 2 px away, then an
+	// exponential approach (half the remaining distance per frame).
+	static function towardStep(x:Float, trg:Float, step:Float):Float {
+		var d = trg - x;
+		var ad = Math.abs(d);
+		if (ad <= 2)
+			return x + d * (1 - Math.pow(0.5, step));
+		var sign = d > 0 ? 1.0 : -1.0;
+		var timeToExit = ad - 2;
+		if (step <= timeToExit)
+			return x + sign * step;
+		var x2 = x + sign * timeToExit;
+		var rest = step - timeToExit;
+		return x2 + (trg - x2) * (1 - Math.pow(0.5, rest));
 	}
 
 	// TRG
