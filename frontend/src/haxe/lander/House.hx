@@ -239,7 +239,7 @@ class House { // }
 	// SCENARIO
 	static var SCN_STATS = [
 		{scn: Casino, w: 0}, {scn: Swapper, w: 0}, {scn: Treasure, w: 6}, {scn: Traveler, w: 15}, {scn: Furi, w: 10}, {scn: Seller, w: 7}, {scn: Info, w: 8},
-		{scn: Empty, w: 10}, {scn: Locked, w: 10}, {scn: Locked, w: 10},
+		{scn: Empty, w: 10}, {scn: Locked, w: 0}, {scn: Locked, w: 0},
 	];
 
 	static public function getScenario(zid, seed:mt.OldRandom) {

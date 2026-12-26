@@ -264,7 +264,7 @@ class Pad extends PadSkin { // }
 		pods = [];
 		var sens = -1;
 		for (id in 0...2) {
-			var mc:Pod = cast HiResSprite.attachDM(lander.Game.me.bdm, "mcLandPod", lander.Game.DP_PAD);
+			var mc:Pod = cast lander.Game.me.bdm.attach("mcLandPod", lander.Game.DP_PAD);
 			mc._x = ga[id][0];
 			mc._y = ga[id][1];
 			mc.p = new Phys(lander.Game.me.dm.empty(lander.Game.DP_PAD));

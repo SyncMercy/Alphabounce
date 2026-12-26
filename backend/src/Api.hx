@@ -47,6 +47,23 @@ class Api implements IJSAsync {
 			return level <= 200 - pi.plays;
 	}
 
+	@:jsasync static function isLanderDepleted(pi:PlayerInfo, x:Int, y:Int):Promise<Bool> {
+		var levelInfos:StringMap<Int> = getLevelMap(pi.pid).jsawait();
+		var level = levelInfos.get('lander:$x,$y');
+
+		// planet surface minerals regenerate after 200 plays, tracked separately from space-level plays
+		if (level == null)
+			return false;
+		return level >= pi.plays - 200;
+	}
+
+	@:jsasync static function markLanderDepleted(pi:PlayerInfo, x:Int, y:Int):Promise<jsasync.Nothing> {
+		var levelInfos:StringMap<Int> = getLevelMap(pi.pid).jsawait();
+		levelInfos.set('lander:$x,$y', pi.plays);
+		var key = 'alphabounce:level:user:${pi.pid}';
+		RedisClient.set(key, Serializer.run(levelInfos)).jsawait();
+	}
+
 	@:jsasync static function getLevelMap(uid:String):Promise<StringMap<Int>> {
 		var key = 'alphabounce:level:user:$uid';
 		var levelInfosR:String = RedisClient.get(key).jsawait();
@@ -329,7 +346,7 @@ class Api implements IJSAsync {
 				_ServerResponse._ConfirmMove(x, y, hasMineral, null);
 			case _PlayLander(x, y):
 				trace('Start lander: $x $y');
-				var hasMineral = !isDepleted(player, x, y).jsawait();
+				var hasMineral = !isLanderDepleted(player, x, y).jsawait();
 				var visited = false;
 				for (p in (player.houseDone != null ? player.houseDone : []))
 					if (p[0] == x && p[1] == y)
@@ -337,6 +354,9 @@ class Api implements IJSAsync {
 				_ServerResponse._ConfirmLander(hasMineral, 0, visited);
 			case _EndLander(victory, mineral, missiles, caps, itemId, travel, flMarkHouse):
 				trace('End lander ${player.x} ${player.y}: victory=$victory minerals=$mineral');
+				if (mineral > 0) {
+					markLanderDepleted(player, player.x, player.y).jsawait();
+				}
 				if (mineral != 0) {
 					player.minerai += mineral;
 					if (player.minerai < 0)
