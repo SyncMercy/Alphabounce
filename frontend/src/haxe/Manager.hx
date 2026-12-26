@@ -79,7 +79,7 @@ class Manager { // }
 			'mcZone', 'mcShape', 'mcBrush', "mcLuz", "mcStar", "groundText", "mcDifStar", "mcMapAsteroide", "mcSkull", "mcHouse", "mcTransformerImpact",
 		];
 
-		for (i in 1...24) {
+		for (i in 1...25) {
 			toPreload.push('landerDecor/${i}');
 		}
 
