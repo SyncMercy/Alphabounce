@@ -27,6 +27,7 @@ class Ball extends Element { // }
 	public var ray:Float;
 	public var va:Float;
 	public var ca:Float;
+	public var kamikazeSteer:Float;
 	public var sleep:Float;
 	public var trg:Block;
 
@@ -185,23 +186,35 @@ class Ball extends Element { // }
 					ca = 0.01;
 				}
 				if (trg != null) {
-					var a = Math.atan2(vy, vx);
-					var dx = Cs.getX(trg.x + 0.5) - x;
-					var dy = Cs.getY(trg.y + 0.5) - y;
-					var ta = Math.atan2(dy, dx);
-
-					ca = Math.min(ca + 0.002 * mt.Timer.tmod, 1);
-
-					va += Num.hMod(ta - a, 3.14) * ca;
-					va *= Math.pow(0.8, mt.Timer.tmod);
-
-					a += va; //*mt.Timer.tmod;
-
-					vx = Math.cos(a) * speed;
-					vy = Math.sin(a) * speed;
-
-					if (Math.random() * 60 / mt.Timer.tmod < 1)
-						trg = null;
+					// Original Flash ran at 40 fps, where mt.Timer.tmod is 32/40 = 0.8.
+					// The heading impulse and "a += va" were applied once per frame and
+					// were not scaled by tmod (see the commented *mt.Timer.tmod).
+					// The port updates once per display frame, so at 60/144 Hz the ball
+					// turns more times per second, its turning circle shrinks, and it can
+					// loop inside a gap beside a block without touching it.
+					// Run the original steering step on a 40 fps clock instead.
+					if (kamikazeSteer == null)
+						kamikazeSteer = 0;
+					kamikazeSteer += mt.Timer.tmod;
+					var guard = 0;
+					while (kamikazeSteer >= 0.8 && guard < 8) {
+						guard++;
+						kamikazeSteer -= 0.8;
+						var a = Math.atan2(vy, vx);
+						var dx = Cs.getX(trg.x + 0.5) - x;
+						var dy = Cs.getY(trg.y + 0.5) - y;
+						var ta = Math.atan2(dy, dx);
+						ca = Math.min(ca + 0.002 * 0.8, 1);
+						va += Num.hMod(ta - a, 3.14) * ca;
+						va *= Math.pow(0.8, 0.8);
+						a += va;
+						vx = Math.cos(a) * speed;
+						vy = Math.sin(a) * speed;
+						if (Math.random() * 60 / 0.8 < 1) {
+							trg = null;
+							break;
+						}
+					}
 				}
 				Game.me.plasmaDraw(root);
 
@@ -366,6 +379,7 @@ class Ball extends Element { // }
 			case Cs.BALL_KAMIKAZE:
 				ray = 5;
 				va = 0;
+				kamikazeSteer = 0;
 			case Cs.BALL_HALO:
 				ray = 4;
 		}
