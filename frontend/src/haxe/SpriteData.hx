@@ -229,6 +229,7 @@ class SpriteData {
 		"landerDecor/21" => [52, 56],
 		"landerDecor/22" => [1, 1],
 		"landerDecor/23" => [146, 51],
+		"landerDecor/24" => [146, 51],
 		"landerDecor/3" => [348, 162],
 		"landerDecor/4" => [733, 344],
 		"landerDecor/5" => [64, 15],
