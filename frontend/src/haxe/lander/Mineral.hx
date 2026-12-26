@@ -15,7 +15,7 @@ class Mineral { // }
 	public function new(seed:mt.OldRandom) {
 		flDeath = false;
 		lander.Game.me.minerals.push(this);
-		root = lander.Game.me.gdm.attach("mcCrystal", lander.Game.DP_MINERALS);
+		root = HiResSprite.attachDM(lander.Game.me.gdm, "mcCrystal", lander.Game.DP_MINERALS);
 		life = 100;
 		root._rotation = seed.rand() * 360;
 	}
@@ -53,7 +53,7 @@ class Mineral { // }
 		for (i in 0...max) {
 			var pos = getPosModifier();
 
-			var p = new Phys(lander.Game.me.bdm.attach("partTwinkle", lander.Game.DP_PARTS));
+			var p = new Phys(HiResSprite.attachDM(lander.Game.me.bdm, "partTwinkle", lander.Game.DP_PARTS));
 			// var a = i/max * 6.28;
 			// var ray = 5+Math.random()*20;
 			// p.x = Cs.getX(x+0.5) + Math.cos(a)*ray ;

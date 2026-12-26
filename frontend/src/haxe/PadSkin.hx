@@ -90,11 +90,15 @@ class PadSkin extends Phys { // }
 	public function setReactor(fl) {
 		if (fl) {
 			mcReactor = dm.attach("mcReactor", 0);
-			mcReactor.anchor.set(0, 0);
-			mcReactor.smc = mcReactor.attachMovie('mcReactorSmc');
-			mcReactor.smc.anchor.set(0, 0);
+			mcReactor.anchor.set(0.5, 0);
+			mcReactor.smc = HiResSprite.attach(mcReactor, "mcReactorSmc");
+			mcReactor.smc.anchor.set(0.5, 0);
 			mcReactor.smc.position.set(0, 2);
+			mcReactor.smc.loop = true;
 			mcReactor.smc._visible = true;
+			mcReactor.smc.blendMode = BlendModes.ADD;
+			Filt.glow(mcReactor.smc, 8, 4, 0xFF9900);
+			FlashAnim.control(mcReactor.smc);
 			mcReactor._y = 10.5;
 		} else {
 			mcReactor.removeMovieClip();
