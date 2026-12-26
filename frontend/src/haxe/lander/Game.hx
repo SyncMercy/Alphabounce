@@ -721,8 +721,21 @@ class Game extends Module { // }
 		mcInter = cast dm.empty(DP_INTER);
 		mcInter._x = Cs.mcw;
 		var dm = new mt.DepthManager(mcInter);
-		mcInter.fuel = HiResSprite.attachDM(dm, "mcInterFuel", 0);
-		mcInter.fuel.anchor.set(0, 0);
+		// Side fuel capsule (original mcInterFuel). Its registration point sits just
+		// right of the artwork, so the flattened sprite anchored at (0, 0) on
+		// mcInter (x = Cs.mcw) was drawn entirely past the right edge of the screen.
+		// Rebuild it from the original layers: the red fill "smc" (sprite 495, placed
+		// at (-16.5, 35.1), scaled vertically from its bottom by Pad.incFuel) behind
+		// the capsule shell, both offset so the registration point is the origin.
+		var gauge = dm.empty(0);
+		var fill = HiResSprite.attach(gauge, "mcInterFuelFill", "smc", 0);
+		fill.anchor.set(24.6 / 51, 66 / 69);
+		fill.position.set(-16.5, 35.1);
+		var shell = HiResSprite.attach(gauge, "mcInterFuelShell", "shell", 1);
+		shell.anchor.set(0, 0);
+		shell.position.set(-31.35, 2.25);
+		gauge.smc = fill;
+		mcInter.fuel = gauge;
 	}
 
 	public function incMinerai(n:Int) {
