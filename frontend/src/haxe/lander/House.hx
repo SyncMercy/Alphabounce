@@ -32,6 +32,7 @@ class House { // }
 	public var eventSeed:mt.OldRandom;
 
 	static var maskPx:PixelHelper;
+	static var shellPx:PixelHelper;
 	static inline var MASK_W = 234;
 	static inline var MASK_H = 168;
 	static inline var ANCHOR_X = 88;
@@ -40,6 +41,20 @@ class House { // }
 	public var mask:display.ASprite;
 	public var mcAlien:display.ASprite;
 	var cutTex:pixi.core.textures.Texture;
+
+	static function getShellPx():PixelHelper {
+		if (shellPx == null) {
+			var rt = pixi.core.textures.RenderTexture.create(MASK_W, MASK_H);
+			var mc = BmpTextureHelper.getASprite("mcHouse");
+			mc.anchor.set(0, 0);
+			mc.gotoAndStop(1);
+			rt.draw(mc, new Matrix());
+			shellPx = rt.extract();
+			rt.destroy(true);
+			mc.removeMovieClip();
+		}
+		return shellPx;
+	}
 
 	static function getMaskPx():PixelHelper {
 		if (maskPx == null) {
@@ -121,7 +136,7 @@ class House { // }
 			if (gy < 0 || gy >= gh)
 				continue;
 			for (u in 0...MASK_W) {
-				if (mp.getPixelAlpha(u, v) < 100)
+				if (mp.getPixelAlpha(u, v) < 20)
 					continue;
 				var gx = x + sx * (u - ANCHOR_X);
 				if (gx < 0 || gx >= gw)
@@ -193,7 +208,7 @@ class House { // }
 				if (fy < 0 || fy >= fh)
 					continue;
 				for (u in 0...MASK_W) {
-					if (mp.getPixelAlpha(u, v) < 100)
+					if (mp.getPixelAlpha(u, v) < 20)
 						continue;
 					var fx = x + sx * (u - ANCHOR_X);
 					if (fx < 0 || fx >= fw)
@@ -205,12 +220,110 @@ class House { // }
 					cutPixels[idx + 3] = 0;
 				}
 			}
+			// Ground is composited over the house shell, so the buried back-wall ends disappear.
+			// When inside, paint the shell (down to the interior floor) back on top of the ground.
+			var sp = getShellPx();
+			var shellPixels = sp.getPixels();
+			for (v in 0...MASK_H) {
+				if (v > ANCHOR_Y + 4)
+					continue;
+				var fy = fyBase + (v - ANCHOR_Y);
+				if (fy < 0 || fy >= fh)
+					continue;
+				for (u in 0...MASK_W) {
+					// Only the buried back wall (sprite left). The entrance sill is on the right
+					// and painting the shell there leaves a cream rectangle under the doorway.
+					if (u >= ANCHOR_X)
+						continue;
+					var si = (v * MASK_W + u) * 4;
+					if (shellPixels[si + 3] < 20)
+						continue;
+					if (mp.getPixelAlpha(u, v) >= 20)
+						continue;
+					var fx = x + sx * (u - ANCHOR_X);
+					if (fx < 0 || fx >= fw)
+						continue;
+					var idx = (fy * fw + fx) * 4;
+					var sa = shellPixels[si + 3] / 255;
+					cutPixels[idx] = Std.int(shellPixels[si] * sa + cutPixels[idx] * (1 - sa));
+					cutPixels[idx + 1] = Std.int(shellPixels[si + 1] * sa + cutPixels[idx + 1] * (1 - sa));
+					cutPixels[idx + 2] = Std.int(shellPixels[si + 2] * sa + cutPixels[idx + 2] * (1 - sa));
+					cutPixels[idx + 3] = Std.int(Math.max(cutPixels[idx + 3], shellPixels[si + 3]));
+				}
+			}
 			cutTex = new PixelHelper(cutPixels, fw, fh).getTexture();
 			game.bmpForegroundSprite.texture = cutTex;
+			fillEntranceNotch();
 		}
 	}
 
+
+	function fillEntranceNotch() {
+		// The interior art has a rectangular notch at the bottom of the entrance wall
+		// (rows 84-87, columns 156-163). The cutout mask does not cover it, so the ground
+		// stored in the decor bitmap shows through as a step. Paint the notch on the decor,
+		// behind the erased foreground, so the foreground glow does not outline a patch.
+		if (game.bmpDecor == null)
+			return;
+		var decor = BmpTextureHelper.getASprite("mcHouse");
+		decor.anchor.set(0, 0);
+		decor.gotoAndStop(3);
+		var drt = pixi.core.textures.RenderTexture.create(MASK_W, MASK_H);
+		drt.draw(decor, new Matrix());
+		var decorPx = drt.extract();
+		drt.destroy(true);
+		decor.removeMovieClip();
+
+		var gfx = new pixi.core.graphics.Graphics();
+		gfx.beginFill(0x7A4B1F);
+		gfx.drawRect(0, 0, 1, 1);
+		var fyBase = y - (lander.Game.HEIGHT - game.currentPlanet.dMax);
+		for (v in 84...88) {
+			var fy = fyBase + (v - ANCHOR_Y);
+			for (u in 156...164) {
+				if (decorPx.getPixelAlpha(u, v) >= 200)
+					continue;
+				var fx = x + sx * (u - ANCHOR_X);
+				var m = new Matrix();
+				m.translate(fx, fy);
+				PixelHelper.draw(game.bmpDecor, gfx, m);
+			}
+		}
+		gfx.destroy();
+		coverEntranceGlow();
+	}
+
+	var entranceCover:display.ASprite;
+
+	function coverEntranceGlow() {
+		// The foreground glow darkens the vertical cut edge at the bottom of the right entrance.
+		// Cover that 1px glow line with interior brown on a layer above the foreground.
+		if (entranceCover != null)
+			return;
+		var gfx2 = new pixi.core.graphics.Graphics();
+		gfx2.beginFill(0x7A4B1F);
+		gfx2.drawRect(0, 0, 2, 4);
+		var rt = pixi.core.textures.RenderTexture.create(2, 4);
+		PixelHelper.draw(rt, gfx2, new Matrix());
+		gfx2.destroy();
+		var spr = new pixi.core.sprites.Sprite(rt);
+		entranceCover = game.bdm.empty(lander.Game.DP_DRONES);
+		entranceCover.addChild(spr);
+		// Black glow line sits at the inner corner of the entrance step.
+		var u = 155;
+		var v = 85;
+		entranceCover._x = x + sx * (u - ANCHOR_X);
+		if (sx < 0)
+			entranceCover._x -= 2;
+		entranceCover._y = y + (v - ANCHOR_Y);
+	}
+
+
 	public function unactive() {
+		if (entranceCover != null) {
+			entranceCover.removeMovieClip();
+			entranceCover = null;
+		}
 		if (cutTex != null) {
 			if (game.bmpForegroundSprite != null && game.bmpForegroundBaseTex != null)
 				game.bmpForegroundSprite.texture = game.bmpForegroundBaseTex;
@@ -311,9 +424,9 @@ class House { // }
 		mcAlien.anchor.set(0.5, 1);
 		navi.menu.Shop.initAlien(mcAlien, seed.clone());
 		mcAlien._x = x + (eventSeed.rand() * 2 - 1) * 30;
-		mcAlien._y = y;
+		// Stand on the dug interior floor (same level as the hero's feet), not the pre-dig ground line.
+		mcAlien._y = game.getGround(Std.int(mcAlien._x));
 		mcAlien._xscale = sx * 100;
-		Filt.glow(mcAlien, 2, 4, 0);
 		navi.Map.me.newMenu(0, launchScreen, seed.clone());
 	}
 
