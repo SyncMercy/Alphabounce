@@ -109,6 +109,8 @@ class SpriteData {
 		"mcInsectP" => [18, 18],
 		"mcInsectBlock" => [8, 8],
 		"mcInterFuel" => [30, 44],
+		"mcInterFuelFill" => [17, 23],
+		"mcInterFuelShell" => [30, 44],
 		"mcInterMissile" => [66, 16],
 		"mcJavelot" => [28, 247],
 		"mcJumper" => [15, 15],
