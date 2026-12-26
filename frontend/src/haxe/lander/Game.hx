@@ -567,7 +567,15 @@ class Game extends Module { // }
 
 		var finalRenderTexture = RenderTexture.create(WIDTH, currentPlanet.gMax);
 		finalRenderTexture.draw(s, new Matrix());
-		bmpGround = cast finalRenderTexture.extract().getTexture();
+		// The original applies the planet's GlowFilters in place on bmpGround, so the
+		// ground used for collision / getGround() is the glowed one that is displayed
+		// (its crust extends several pixels above the raw terrain shape). Keep the
+		// collision pixels in sync with the displayed ground, otherwise surface
+		// minerals (and anything placed with getGround) sit on the raw shape and end
+		// up buried under the glowed crust drawn in the foreground.
+		var finalPx = finalRenderTexture.extract();
+		bmpGroundPx = finalPx;
+		bmpGround = cast finalPx.getTexture();
 	}
 
 	public function drawDecor() {
