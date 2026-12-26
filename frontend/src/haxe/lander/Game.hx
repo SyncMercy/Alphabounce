@@ -323,6 +323,62 @@ class Game extends Module { // }
 	}
 
 	// PLANS
+	// Exact Flash game.swf landerPlan frame counts & nested smc.smc / smc.smc.smc RNG structure (zid 0..23)
+	static var PLAN_MAX:Array<Int> = [76, 131, 81, 53, 63, 63, 0, 46, 32, 52, 60, 45, 78, 70, 69, 56, 41, 76, 45, 45, 131, 48, 52, 41];
+	// Each entry per zid is RLE segments [count, n, s2Start, s2End] (n=0 => no smc.smc; s2Start=-1 => no smc.smc.smc)
+	static var PLAN_SUB_RLE:Array<Array<Array<Int>>> = [
+		[[75, 48, -1, -1]], // 0 Moltear
+		[[54, 0, -1, -1], [1, 1, -1, -1], [15, 0, -1, -1], [1, 1, -1, -1], [18, 0, -1, -1], [41, 1, -1, -1]], // 1 Soupaline
+		[[80, 0, -1, -1]], // 2 Lycans
+		[[52, 42, -1, -1]], // 3 Samosa
+		[[62, 119, -1, -1]], // 4 Tiboon
+		[[62, 91, 72, 91]], // 5 Balixt
+		[], // 6 Karbonis
+		[[12, 36, -1, -1], [12, 0, -1, -1], [21, 77, -1, -1]], // 7 Spignysos
+		[[17, 21, -1, -1], [3, 0, -1, -1], [1, 1, -1, -1], [2, 0, -1, -1], [1, 1, -1, -1], [2, 0, -1, -1], [1, 1, -1, -1], [2, 0, -1, -1], [1, 1, -1, -1], [1, 0, -1, -1]], // 8 Pofiak
+		[[51, 57, -1, -1]], // 9 Senegarde
+		[[54, 57, -1, -1], [5, 0, -1, -1]], // 10 Douriv
+		[[44, 39, -1, -1]], // 11 Grimorn
+		[[77, 36, -1, -1]], // 12 D-Tritus
+		[[69, 29, -1, -1]], // 13 Asteroide
+		[[59, 28, -1, -1], [9, 0, -1, -1]], // 14 Nalikors
+		[[55, 29, -1, -1]], // 15 Holovan
+		[[33, 24, -1, -1], [7, 1, -1, -1]], // 16 Khorlan
+		[[19, 0, -1, -1], [1, 5, -1, -1], [17, 0, -1, -1], [1, 5, -1, -1], [18, 0, -1, -1], [19, 5, -1, -1]], // 17 Cilorile
+		[[44, 39, -1, -1]], // 18 Tarciturne
+		[[44, 39, -1, -1]], // 19 Chagarina
+		[[54, 0, -1, -1], [1, 6, -1, -1], [15, 0, -1, -1], [1, 6, -1, -1], [18, 0, -1, -1], [41, 6, -1, -1]], // 20 Volcer
+		[[47, 21, 0, 21]], // 21 Balmanch
+		[[51, 57, -1, -1]], // 22 Folket
+		[[22, 1, -1, -1], [18, 6, -1, -1]], // 23 Terre
+	];
+	// Exact Flash game.swf landerDecor [n, s2Start, s2End] per zid 0..23
+	static var DECOR_RNG:Array<Array<Int>> = [
+		[0, -1, -1], [73, -1, -1], [95, -1, -1], [70, -1, -1], [1, -1, -1], [72, -1, -1],
+		[0, -1, -1], [80, 0, 76], [42, -1, -1], [0, -1, -1], [41, -1, -1], [18, -1, -1],
+		[39, 0, 39], [186, 181, 184], [129, -1, -1], [37, 0, 37], [53, 0, 29], [44, 0, 24],
+		[19, 0, 19], [19, 0, 19], [8, -1, -1], [31, 0, 31], [14, 0, 14], [14, 0, 14],
+	];
+
+	function stepPlanSubRng(zid:Int, idx:Int) {
+		var segs = PLAN_SUB_RLE[zid];
+		if (segs == null)
+			return;
+		var cur = idx;
+		for (seg in segs) {
+			if (cur < seg[0]) {
+				var n = seg[1];
+				if (n > 0) {
+					var fr = seed.random(n);
+					if (seg[2] >= 0 && fr >= seg[2] && fr < seg[3])
+						seed.random(1);
+				}
+				return;
+			}
+			cur -= seg[0];
+		}
+	}
+
 	function initPlans() {
 		plans = [];
 
@@ -339,11 +395,7 @@ class Game extends Module { // }
 
 		// PLANS
 
-		var numFrames = [
-			76, 132, 81, 53, 63, 63, 46, 32, 52, 60, 45, 78, 70, 69, 56, 41, 76, 45, 131, 48, 52, 41
-		];
-
-		var max = numFrames[level.zid]; // Not +1 because we start at 0 here
+		var max = PLAN_MAX[level.zid];
 
 		var obx:Float;
 		for (i in 0...max) {
@@ -358,7 +410,7 @@ class Game extends Module { // }
 				bdm = new mt.DepthManager(mc);
 				base = mc;
 			} else {
-				mc = cast dm.attachMovieImage("landerPlan" + (level.zid + 1), Std.string(i + 1), DP_PLAN);
+				mc = cast (level.zid == 19 ? dm.empty(DP_PLAN) : dm.attachMovieImage("landerPlan" + (level.zid + 1), Std.string(i + 1), DP_PLAN));
 
 				var xmax = WIDTH * c + Cs.mcw * (1 - c);
 				var ymax = -GMIN * c + currentPlanet.hor * (1 - c);
@@ -378,10 +430,7 @@ class Game extends Module { // }
 
 				// mc.smc.gotoAndStop(i + 1);
 
-				/*if (mc.smc.smc != null)
-						mc.smc.smc.gotoAndStop(seed.random(mc.smc.smc._totalframes) + 1);
-					if (mc.smc.smc.smc != null)
-						mc.smc.smc.smc.gotoAndStop(seed.random(mc.smc.smc.smc._totalframes) + 1); */
+				stepPlanSubRng(level.zid, i);
 				mc._xscale = mc._yscale = c * 100;
 			}
 
@@ -537,10 +586,14 @@ class Game extends Module { // }
 			var m = new Matrix();
 			m.rotate(a + 1.57);
 			m.translate(x, y);
-			mc.gotoAndStop(seed.random(mc._totalframes) + 1);
-			/*if (mc.smc.smc != null)
-				mc.smc.smc.gotoAndStop(seed.random(mc.smc.smc._totalframes) + 1); */
-			bmpDecor.draw(mc, m);
+			var dr = DECOR_RNG[level.zid];
+			if (dr != null && dr[0] > 0) {
+				var fr = seed.random(dr[0]);
+				if (dr[1] >= 0 && fr >= dr[1] && fr < dr[2])
+					seed.random(1);
+				mc.gotoAndStop((fr % mc._totalframes) + 1);
+				bmpDecor.draw(mc, m);
+			}
 		}
 
 		// GROUND

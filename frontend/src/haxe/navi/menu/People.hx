@@ -57,13 +57,14 @@ class People extends navi.Menu { // }
 		mc.anchor.set(0, 0);
 		mc.initTextField('field', {
 			x: 50,
-			y: 0,
+			y: 14,
 			align: "center",
 			font: "GAU_font_cube_B",
 			size: 15,
 			color: 0xFFFFFF
 		});
 		var field:pixi.core.text.Text = (cast mc).field;
+		field.anchor.set(0.5, 0.5);
 		field.text = Text.get.BUTTON_PEOPLE[id];
 		// mc.smc._xscale = field.width;
 
