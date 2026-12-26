@@ -38,7 +38,7 @@ class Mineral { // }
 		root._y = lander.Game.me.getGround(root._x);
 	}
 
-	public function consume(n) {
+	public function consume(n:Float) {
 		life -= n;
 		if (life <= 0)
 			collect();

@@ -122,6 +122,12 @@ class Game extends Module { // }
 	public var bmpGroundPx:PixelHelper;
 
 	public var bmpForeground:RenderTexture;
+	public var bmpForegroundSprite:pixi.core.sprites.Sprite;
+	public var bmpForegroundBaseTex:pixi.core.textures.Texture;
+	public var bmpForegroundPx:PixelHelper;
+
+	var heroAcc:Float = 0;
+	var pendingHeroClick:Bool = false;
 
 	public var bmpDecor:RenderTexture;
 	public var bmpDecorPx:PixelHelper;
@@ -201,7 +207,7 @@ class Game extends Module { // }
 			mc.attachBitmap(bmpDecor, 0);
 
 			// COL BMP
-			// genColBmp(); // Useless ???
+			genColBmp();
 
 			// FOREGROUND
 			mcForeground = bdm.empty(DP_FOREGROUND);
@@ -209,9 +215,11 @@ class Game extends Module { // }
 			var m = new Matrix();
 			m.translate(0, currentPlanet.dMax - currentPlanet.gMax);
 			bmpForeground.draw(new pixi.core.sprites.Sprite(bmpGround), m);
+			bmpForegroundPx = bmpForeground.extract();
+			bmpForegroundBaseTex = bmpForeground;
 
 			var mc = fdm.empty(0);
-			mc.attachBitmap(bmpForeground, 0);
+			bmpForegroundSprite = mc.attachBitmap(bmpForeground, 0);
 			mc._y = HEIGHT - currentPlanet.dMax;
 			Filt.glow(mc, 1, 1, 0);
 
@@ -272,12 +280,34 @@ class Game extends Module { // }
 		super.update();
 		if (pauseCoef != null)
 			return;
+		FlashAnim.update();
 		switch (step) {
 			case Play:
 				updatePlans();
 
-				if (hero != null)
-					hero.update();
+				if (hero != null) {
+					if (flClick)
+						pendingHeroClick = true;
+					heroAcc += FlashAnim.frames();
+					var steps = Math.floor(heroAcc);
+					if (steps > 4) {
+						steps = 4;
+						heroAcc = 0;
+					} else {
+						heroAcc -= steps;
+					}
+					for (s in 0...steps) {
+						if (hero == null)
+							break;
+						flClick = pendingHeroClick;
+						pendingHeroClick = false;
+						hero.update();
+						flClick = false;
+					}
+				} else {
+					heroAcc = 0;
+					pendingHeroClick = false;
+				}
 
 				if (pad.y < -(pad.ray + 10) && pad.vy < 0)
 					initEnding(true);
@@ -521,6 +551,64 @@ class Game extends Module { // }
 		bmpDecorPx = bmpDecor.extract();
 	}
 
+	public function genColBmp() {
+		if (bmpDecorPx == null)
+			return;
+		var w = bmpDecorPx.width;
+		var h = bmpDecorPx.height;
+		var src = bmpDecorPx.getPixels();
+		var rad = 4;
+		// Separable 1D dilation of alpha >= 100 (approximates Flash's 8px GlowFilter collision margin)
+		var horiz = new js.lib.Uint8Array(w * h);
+		for (y in 0...h) {
+			var rowOff = y * w;
+			var run = 0;
+			for (x in 0...w) {
+				if (src[(rowOff + x) * 4 + 3] >= 100)
+					run = rad + 1;
+				if (run > 0) {
+					horiz[rowOff + x] = 1;
+					run--;
+				}
+			}
+			run = 0;
+			var x = w - 1;
+			while (x >= 0) {
+				if (src[(rowOff + x) * 4 + 3] >= 100)
+					run = rad + 1;
+				if (run > 0) {
+					horiz[rowOff + x] = 1;
+					run--;
+				}
+				x--;
+			}
+		}
+		var out = new js.lib.Uint8Array(w * h * 4);
+		for (x in 0...w) {
+			var run = 0;
+			for (y in 0...h) {
+				if (horiz[y * w + x] != 0)
+					run = rad + 1;
+				if (run > 0) {
+					out[(y * w + x) * 4 + 3] = 255;
+					run--;
+				}
+			}
+			run = 0;
+			var y = h - 1;
+			while (y >= 0) {
+				if (horiz[y * w + x] != 0)
+					run = rad + 1;
+				if (run > 0) {
+					out[(y * w + x) * 4 + 3] = 255;
+					run--;
+				}
+				y--;
+			}
+		}
+		bmpCol = new PixelHelper(out, w, h);
+	}
+
 	// PAD
 	public function newHero() {
 		var skinId = 0;
@@ -552,8 +640,13 @@ class Game extends Module { // }
 
 		var px = Std.int(x);
 		var py = Std.int(y - lim);
-		if (col != null)
-			return col != bmp.getPixel(px, py);
+		if (px < 0 || px >= bmp.width || py < 0 || py >= bmp.height)
+			return true;
+		if (col != null) {
+			var targetA = (col >>> 24) & 0xFF;
+			var targetRGB = col & 0xFFFFFF;
+			return !(bmp.getPixelAlpha(px, py) == targetA && bmp.getPixel(px, py) == targetRGB);
+		}
 
 		return bmp.getPixelAlpha(px, py) < 100;
 	}

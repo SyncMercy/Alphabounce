@@ -31,8 +31,29 @@ class House { // }
 	public var seed:mt.OldRandom;
 	public var eventSeed:mt.OldRandom;
 
+	static var maskPx:PixelHelper;
+	static inline var MASK_W = 234;
+	static inline var MASK_H = 168;
+	static inline var ANCHOR_X = 88;
+	static inline var ANCHOR_Y = 84;
+
 	public var mask:display.ASprite;
 	public var mcAlien:display.ASprite;
+	var cutTex:pixi.core.textures.Texture;
+
+	static function getMaskPx():PixelHelper {
+		if (maskPx == null) {
+			var rt = pixi.core.textures.RenderTexture.create(MASK_W, MASK_H);
+			var mc = BmpTextureHelper.getASprite("mcHouse");
+			mc.anchor.set(0, 0);
+			mc.gotoAndStop(4);
+			rt.draw(mc, new Matrix());
+			maskPx = rt.extract();
+			rt.destroy(true);
+			mc.removeMovieClip();
+		}
+		return maskPx;
+	}
 
 	public function new(rnd, scn) {
 		game = lander.Game.me;
@@ -88,15 +109,30 @@ class House { // }
 	}
 
 	public function dig() {
-		var mc = BmpTextureHelper.getASprite("mcHouse");
-		mc.anchor.set(88 / 234, 0.5);
-		mc.gotoAndStop(4);
-		var m = new Matrix();
-		m.scale(sx, 1);
-		m.translate(x, y - (lander.Game.HEIGHT - game.currentPlanet.gMax));
-		// game.bmpGround.draw(mc, m, null, "erase"); // OUch
-		trace('FIXME');
-		mc.removeMovieClip();
+		if (game.bmpGroundPx == null)
+			return;
+		var mp = getMaskPx();
+		var gPixels = game.bmpGroundPx.getPixels();
+		var gw = game.bmpGroundPx.width;
+		var gh = game.bmpGroundPx.height;
+		var gyBase = y - (lander.Game.HEIGHT - game.currentPlanet.gMax);
+		for (v in 0...MASK_H) {
+			var gy = gyBase + (v - ANCHOR_Y);
+			if (gy < 0 || gy >= gh)
+				continue;
+			for (u in 0...MASK_W) {
+				if (mp.getPixelAlpha(u, v) < 100)
+					continue;
+				var gx = x + sx * (u - ANCHOR_X);
+				if (gx < 0 || gx >= gw)
+					continue;
+				var idx = (gy * gw + gx) * 4;
+				gPixels[idx] = 0;
+				gPixels[idx + 1] = 0;
+				gPixels[idx + 2] = 0;
+				gPixels[idx + 3] = 0;
+			}
+		}
 	}
 
 	//
@@ -145,19 +181,42 @@ class House { // }
 				initAlien();
 		}
 
-		// MASK
-		if (mask == null) {
-			mask = game.fdm.attach("mcHouse", 1);
-			mask.anchor.set(88 / 234, 0.5);
-			mask._x = x;
-			mask._y = y;
-			mask.gotoAndStop(4);
-			// mask.blendMode = pixi.core.Pixi.BlendModes.EXCLUSION; // fixme : ERASE
-			mask._xscale = sx * 100;
+		// MASK: erase the house exterior cutout from the foreground texture so interior + hero + alien are visible
+		if (cutTex == null && game.bmpForegroundPx != null && game.bmpForegroundSprite != null) {
+			var mp = getMaskPx();
+			var fw = game.bmpForegroundPx.width;
+			var fh = game.bmpForegroundPx.height;
+			var cutPixels = new js.lib.Uint8Array(game.bmpForegroundPx.getPixels());
+			var fyBase = y - (lander.Game.HEIGHT - game.currentPlanet.dMax);
+			for (v in 0...MASK_H) {
+				var fy = fyBase + (v - ANCHOR_Y);
+				if (fy < 0 || fy >= fh)
+					continue;
+				for (u in 0...MASK_W) {
+					if (mp.getPixelAlpha(u, v) < 100)
+						continue;
+					var fx = x + sx * (u - ANCHOR_X);
+					if (fx < 0 || fx >= fw)
+						continue;
+					var idx = (fy * fw + fx) * 4;
+					cutPixels[idx] = 0;
+					cutPixels[idx + 1] = 0;
+					cutPixels[idx + 2] = 0;
+					cutPixels[idx + 3] = 0;
+				}
+			}
+			cutTex = new PixelHelper(cutPixels, fw, fh).getTexture();
+			game.bmpForegroundSprite.texture = cutTex;
 		}
 	}
 
 	public function unactive() {
+		if (cutTex != null) {
+			if (game.bmpForegroundSprite != null && game.bmpForegroundBaseTex != null)
+				game.bmpForegroundSprite.texture = game.bmpForegroundBaseTex;
+			cutTex.destroy(true);
+			cutTex = null;
+		}
 		if (mask != null) {
 			mask.removeMovieClip();
 			mask = null;

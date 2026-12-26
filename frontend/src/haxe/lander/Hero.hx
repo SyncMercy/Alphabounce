@@ -14,6 +14,7 @@ class Hero extends lander.pix.Phys { // }
 	public static var WALK_SPEED = 2;
 
 	public var flWalk:Bool;
+	public var flStopRun:Bool;
 	public var flJump:Bool;
 	public var flLandingReady:Bool;
 	public var flControl:Bool;
@@ -55,6 +56,9 @@ class Hero extends lander.pix.Phys { // }
 				updateLanding();
 		}
 
+		if (lander.Game.me.hero != this)
+			return;
+
 		if (currentHouse != null)
 			currentHouse.update();
 
@@ -83,7 +87,12 @@ class Hero extends lander.pix.Phys { // }
 
 		root.smc = root.attachMovie(spriteName);
 		root.smc.anchor.set(0.5, 1);
-		root.smc.play();
+		flStopRun = false;
+		if (label == "Run") {
+			root.smc.stop();
+		} else {
+			FlashAnim.control(root.smc);
+		}
 	}
 
 	// FLY
@@ -115,7 +124,7 @@ class Hero extends lander.pix.Phys { // }
 			if (lander.Game.me.flPress && flControl) {
 				if (fuel > 0) {
 					weight = WEIGHT;
-					fuel -= mt.Timer.tmod;
+					fuel -= 0.8;
 					ta = getMouseAngle();
 					vx += Math.cos(ta) * acc;
 					vy += Math.sin(ta) * acc;
@@ -192,6 +201,7 @@ class Hero extends lander.pix.Phys { // }
 				var pb = lander.Game.me.pad.root.getBounds();
 				if (rx >= pb.x && rx <= pb.x + pb.width && ry >= pb.y && ry <= pb.y + pb.height) {
 					lander.Game.me.pad.receiveHero();
+					return;
 				}
 			}
 		} else {
@@ -255,16 +265,24 @@ class Hero extends lander.pix.Phys { // }
 
 	function updateLanding() {
 		if (lander.Game.me.flPress && flControl) {
+			flStopRun = false;
 			updateWalk();
 		} else {
 			if (flWalk) {
 				var fr = root.smc._currentframe;
 				if (fr < 5 || (fr >= 17 && fr < 22)) {
 					root.smc.gotoAndStop(1);
+					flStopRun = false;
 				} else {
-					root.smc.play();
+					flStopRun = true;
 				}
 				flWalk = false;
+			} else if (flStopRun) {
+				root.smc.nextFrame();
+				var fr = root.smc._currentframe;
+				if (fr == 1 || fr == 17) {
+					flStopRun = false;
+				}
 			}
 		}
 		checkJump();
