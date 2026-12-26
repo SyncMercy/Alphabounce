@@ -199,6 +199,7 @@ class House { // }
 		// MASK: erase the house exterior cutout from the foreground texture so interior + hero + alien are visible
 		if (cutTex == null && game.bmpForegroundPx != null && game.bmpForegroundSprite != null) {
 			var mp = getMaskPx();
+			var shellCut = getShellPx();
 			var fw = game.bmpForegroundPx.width;
 			var fh = game.bmpForegroundPx.height;
 			var cutPixels = new js.lib.Uint8Array(game.bmpForegroundPx.getPixels());
@@ -209,6 +210,11 @@ class House { // }
 					continue;
 				for (u in 0...MASK_W) {
 					if (mp.getPixelAlpha(u, v) < 20)
+						continue;
+					// Frame 4's mask sticks out past the shell on the entrance side
+					// (a diagonal wedge over the grass). Erasing those foreground pixels
+					// cuts the grass, and the foreground glow draws that diagonal edge black.
+					if (shellCut.getPixelAlpha(u, v) < 20)
 						continue;
 					var fx = x + sx * (u - ANCHOR_X);
 					if (fx < 0 || fx >= fw)
@@ -420,6 +426,9 @@ class House { // }
 	}
 
 	public function initAlien() {
+		// Never stack a second NPC or a second dialog button if the house is activated again.
+		if (mcAlien != null)
+			return;
 		mcAlien = game.bdm.attach("landerAlien", lander.Game.DP_HERO);
 		mcAlien.anchor.set(0.5, 1);
 		navi.menu.Shop.initAlien(mcAlien, seed.clone());
@@ -427,6 +436,7 @@ class House { // }
 		// Stand on the dug interior floor (same level as the hero's feet), not the pre-dig ground line.
 		mcAlien._y = game.getGround(Std.int(mcAlien._x));
 		mcAlien._xscale = sx * 100;
+		navi.Map.me.removeMenu(0);
 		navi.Map.me.newMenu(0, launchScreen, seed.clone());
 	}
 
