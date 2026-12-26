@@ -434,6 +434,19 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 		return p;
 	}
 
+	// Players who completed Salmeen Step 2 before it stopped sacrificing an envelope
+	// lost one spare envelope. If Mission 30 is done and the Interstellar Bank
+	// spare-envelope flag (LIFE_TODO) is unset, restore that envelope once.
+	public function compensateSalmeenEnvelope():Bool {
+		if (missions == null || missions[30] == null || missions[30].status != 1)
+			return false;
+		if (gotItem(MissionInfo.LIFE_TODO))
+			return false;
+		life++;
+		items[MissionInfo.LIFE_TODO] = MissionInfo.COLLECTED_INV;
+		return true;
+	}
+
 	// Vérifie les missions - a appeler apres chaque endGame
 	public function checkMission() {
 		var changed = false;

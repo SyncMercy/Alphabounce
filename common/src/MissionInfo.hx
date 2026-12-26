@@ -506,7 +506,8 @@ class MissionInfo { // }
 			startConditions: [[GOT_MISSION, 29], [GOT_MISSION, 5]],
 			conditions: [[GOT_SHOPITEM, ShopInfo.PODS]],
 			startItem: [],
-			endItem: []
+			// Mark the Interstellar Bank spare-envelope flag (item 17) without granting a life.
+			endItem: [[LIFE_TODO, COLLECTED_INV]]
 		},
 		{ // 31 ESCORP - COMBINAISON GRATUITE
 			name: "mission_name_31",

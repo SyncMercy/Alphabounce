@@ -202,6 +202,10 @@ class Api implements IJSAsync {
 		}
 
 		pi.pid = uid;
+		if (pi.compensateSalmeenEnvelope()) {
+			writeUserInfos(pi).jsawait();
+			trace('Compensated spare envelope for completed Salmeen Step 2, user ${pi.pid}');
+		}
 		req.locals.player = pi;
 		next();
 	}
