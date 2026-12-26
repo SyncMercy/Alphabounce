@@ -611,9 +611,7 @@ class Game extends Module { // }
 
 	// PAD
 	public function newHero() {
-		var skinId = 0;
-		if (currentPlanet.type == 1 && !Cs.pi.gotItem(MissionInfo.COMBINAISON))
-			skinId = 1;
+		var skinId = Cs.pi.gotItem(MissionInfo.COMBINAISON) ? 0 : 1;
 		hero = new lander.Hero(skinId);
 		lander.Game.me.focus = cast hero;
 

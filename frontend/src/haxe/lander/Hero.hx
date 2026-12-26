@@ -83,8 +83,7 @@ class Hero extends lander.pix.Phys { // }
 			return;
 		curAnim = label;
 		var spriteName = "mcHero" + label;
-		if (skinId == 2)
-			spriteName += "_2";
+		var file = Cs.pi.gotItem(MissionInfo.COMBINAISON) ? "sprite_suit_3x.png" : "sprite_3x.png";
 
 		if (root.smc != null) {
 			root.smc.removeMovieClip();
@@ -95,7 +94,7 @@ class Hero extends lander.pix.Phys { // }
 			root.removeChild(ch);
 		}
 
-		root.smc = skinId == 2 ? root.attachMovie(spriteName) : HiResSprite.attach(root, spriteName);
+		root.smc = HiResSprite.attach(root, spriteName, "smc", 0, file);
 		root.smc.anchor.set(0.5, 1);
 		root.smc.loop = (label == "Stand" || label == "Fly");
 		flStopRun = false;

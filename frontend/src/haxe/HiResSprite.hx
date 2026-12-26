@@ -1,13 +1,13 @@
 import pixi.core.textures.Texture;
 
 class HiResSprite {
-	public static function attach(parent:display.ASprite, identifier:String, ?newName:String = "smc", ?depth:Int = 0):display.ASprite {
+	public static function attach(parent:display.ASprite, identifier:String, ?newName:String = "smc", ?depth:Int = 0, ?file:String = "sprite_3x.png"):display.ASprite {
 		var data = SpriteData.data.get(identifier);
 		if (data == null)
 			throw 'Trying to load an unknown sprite "$identifier"';
 		var a = new display.ASprite(data);
 		var t:js.lib.Promise<Texture> = (untyped Texture).fromURL(
-			'images/$identifier/sprite_3x.png?v=${SpriteData.spriteVersion}',
+			'images/$identifier/$file?v=${SpriteData.spriteVersion}',
 			{resolution: 3}
 		);
 		t.then((texture) -> {
