@@ -68,7 +68,8 @@ class Drone extends Phys { // }
 		var oy = y;
 
 		// MOVE
-		c = Num.mm(0, c + sens * 0.05, 1);
+		var f = FlashAnim.frames();
+		c = Num.mm(0, c + sens * 0.05 * f, 1);
 		x = pad.x * (1 - c) + tx * c;
 		y = pad.y * (1 - c) + ty * c - Math.sin(c * 3.14) * 40;
 
@@ -95,7 +96,8 @@ class Drone extends Phys { // }
 	}
 
 	function updateConsume() {
-		var coef = 0.1;
+		var f = FlashAnim.frames();
+		var coef = 1 - Math.pow(0.9, f);
 
 		var dx = tx - x;
 		var dy = ty - y;
@@ -104,17 +106,17 @@ class Drone extends Phys { // }
 		y += dy * coef;
 
 		var move = Math.abs(dx) + Math.abs(dy);
-		if (Std.random(14) == 0 || move < 1)
+		if (Math.random() < 1 - Math.pow(13 / 14, f) || move < 1)
 			getMinPos();
 
 		// GFX
-		frame = (frame + move * 0.25) % 12;
+		frame = (frame + move * 0.25 * f) % 12;
 		root.gotoAndStop(Std.int(frame) + 1);
 		root._rotation = Math.atan2(dy, dx) / 0.0174;
 
 		//
 		if (!min.flDeath)
-			min.consume(1);
+			min.consume(f);
 		if (min.flDeath) {
 			minVal = min.val;
 			min.val = 0;

@@ -31,6 +31,7 @@ class Pad extends PadSkin { // }
 
 	var droneTimer:Float;
 	var landTimer:Float;
+	var sparkAcc:Float = 0;
 
 	var landAngleMax:Float;
 	var landPodLength:Float;
@@ -42,7 +43,7 @@ class Pad extends PadSkin { // }
 	public var minList:Array<lander.Mineral>;
 
 	public function new() {
-		var mc = lander.Game.me.bdm.attach("mcPad", lander.Game.DP_PAD);
+		var mc = lander.Game.me.bdm.empty(lander.Game.DP_PAD);
 
 		super(mc);
 
@@ -140,14 +141,15 @@ class Pad extends PadSkin { // }
 		control();
 		checkLanding();
 
+		var f = FlashAnim.frames();
 		var rec = 1;
 		if (x < 0) {
-			vx *= 0.6;
-			vx += rec;
+			vx *= Math.pow(0.6, f);
+			vx += rec * f;
 		}
 		if (x > lander.Game.WIDTH) {
-			vx *= 0.6;
-			vx -= rec;
+			vx *= Math.pow(0.6, f);
+			vx -= rec * f;
 		}
 		if (y > lander.Game.HEIGHT + 30) {
 			explode(null);
@@ -161,8 +163,9 @@ class Pad extends PadSkin { // }
 		if (y < 150)
 			ta = -1.57;
 
+		var f = FlashAnim.frames();
 		var da = Num.hMod(ta - angle, 3.14);
-		angle += da * 0.1;
+		angle += da * (1 - Math.pow(0.9, f));
 		skin._rotation = angle / 0.0174 + 90;
 
 		// THRUST
@@ -174,36 +177,47 @@ class Pad extends PadSkin { // }
 	}
 
 	function thrust() {
+		var f = FlashAnim.frames();
 		var ca = Math.cos(angle);
 		var sa = Math.sin(angle);
-		vx += ca * acc;
-		vy += sa * acc;
+		vx += ca * acc * f;
+		vy += sa * acc * f;
 
 		incFuel(-fuelConsume * mt.Timer.tmod);
 
-		// PARTS
-		var ec = 16;
-		var sp = 2 + Math.random() * 8;
-		var p = new Phys(lander.Game.me.bdm.attach("partReactorSpark", lander.Game.DP_UNDERPARTS));
-		var a = Math.random() * 6.28;
-		var d = 2 + Math.random() * 16;
-		p.x = (x - ca * ec) - Math.cos(a) * d;
-		p.y = (y - sa * ec) - Math.sin(a) * d;
-		p.vx = vx - ca * sp;
-		p.vy = vy - sa * sp;
+		// PARTS (rate-limited to original 40 fps)
+		sparkAcc += f;
+		var count = Math.floor(sparkAcc);
+		if (count > 2) {
+			count = 2;
+			sparkAcc = 0;
+		} else {
+			sparkAcc -= count;
+		}
+		for (i in 0...count) {
+			var ec = 16;
+			var sp = 2 + Math.random() * 8;
+			var p = new Phys(lander.Game.me.bdm.attach("partReactorSpark", lander.Game.DP_UNDERPARTS));
+			var a = Math.random() * 6.28;
+			var d = 2 + Math.random() * 16;
+			p.x = (x - ca * ec) - Math.cos(a) * d;
+			p.y = (y - sa * ec) - Math.sin(a) * d;
+			p.vx = vx - ca * sp;
+			p.vy = vy - sa * sp;
 
-		if (p.root.smc != null)
-			p.root.smc._x = d;
+			if (p.root.smc != null)
+				p.root.smc._x = d;
 
-		p.root._rotation = a / 0.0174;
-		p.vr = (Math.random() * 2 - 1) * 20;
-		p.fr = 0.95;
-		p.fadeType = 0;
-		p.timer = 10 + Math.random() * 10;
-		p.setScale(50 + Math.random() * 100);
+			p.root._rotation = a / 0.0174;
+			p.vr = (Math.random() * 2 - 1) * 20;
+			p.fr = 0.95;
+			p.fadeType = 0;
+			p.timer = 10 + Math.random() * 10;
+			p.setScale(50 + Math.random() * 100);
 
-		Filt.glow(p.root, 16, 6, 0xFFFF44);
-		p.root.blendMode = pixi.core.Pixi.BlendModes.ADD;
+			Filt.glow(p.root, 16, 6, 0xFFFF44);
+			p.root.blendMode = pixi.core.Pixi.BlendModes.ADD;
+		}
 	}
 
 	function incFuel(inc) {
@@ -292,6 +306,7 @@ class Pad extends PadSkin { // }
 		lander.Game.me.focus = this;
 		controlType = 0;
 
+		navi.Map.me.removeMenu(7);
 		if (lander.Game.me.currentPlanet.type == 1 || Cs.pi.gotItem(MissionInfo.COMBINAISON)) {
 			navi.Map.me.newMenu(7, dropHero);
 		}
@@ -336,6 +351,8 @@ class Pad extends PadSkin { // }
 	}
 
 	function dropHero() {
+		if (lander.Game.me.hero != null)
+			return;
 		controlType = 1;
 		var h = lander.Game.me.newHero();
 		h.x = Std.int(x);
@@ -360,11 +377,18 @@ class Pad extends PadSkin { // }
 	}
 
 	function removePods() {
-		while (pods != null && pods.length > 0)
-			pods.pop().removeMovieClip();
+		while (pods != null && pods.length > 0) {
+			var mc = pods.pop();
+			if (mc.p != null)
+				mc.p.kill();
+			mc.removeMovieClip();
+		}
 	}
 
 	function updatePods() {
+		if (pods == null || pods.length < 2)
+			return;
+		var f = FlashAnim.frames();
 		// STRING
 		for (mc in pods) {
 			var tx = mc._x;
@@ -373,7 +397,7 @@ class Pad extends PadSkin { // }
 			var dx = tx - mc.p.x;
 			var dy = ty - mc.p.y;
 
-			var c = 0.1;
+			var c = 0.1 * f;
 			mc.p.vx += dx * c;
 			mc.p.vy += dy * c;
 		}
@@ -444,7 +468,10 @@ class Pad extends PadSkin { // }
 
 	public function receiveHero() {
 		var hero = lander.Game.me.hero;
+		if (hero == null)
+			return;
 
+		landTimer = 10;
 		initLandingControl();
 
 		if (hero.min > 0) {
