@@ -247,37 +247,151 @@ class Game extends Module { // }
 
 	function drawPlanet(zid, mc:ASprite) {
 		mc.gotoAndStop(zid + 1);
-		var zi = ZoneInfo.list[zid];
+		mc.filters = [];
 
+		// The high-res mcZone frames are pre-scaled by each planet's radius, so a
+		// fixed 20x zoom matches the original radius-dependent scale
+		// (radius * 2 * mcw * 0.01 on a ~100px planet sprite).
 		var m = new Matrix();
 		m.scale(20, 20);
-		m.translate((zi.pos[0] - wx) * Cs.mcw + Module.Margin, (zi.pos[1] - wy) * Cs.mch + Module.Margin);
-		var c = 1;
+		m.translate((ZoneInfo.list[zid].pos[0] - wx) * Cs.mcw + Module.Margin, (ZoneInfo.list[zid].pos[1] - wy) * Cs.mch + Module.Margin);
 
-		//Col.setColor(mc, spaceColor);
-		bmpBg.draw(mc, m);
+		// Original Flash pipeline (Game.drawPlanet): draw the zoomed planet into
+		// its own bitmap, blur it by 8, add grayscale perlin noise at 40%, then
+		// draw it onto the background darkened by 30. The port used to draw the
+		// raw sprite straight onto the background, which left bright planets such
+		// as Lycans and Samosa washed out.
+		var w = Std.int(bmpBg.width);
+		var h = Std.int(bmpBg.height);
+		var bmp = RenderTexture.create(w, h);
+		bmp.draw(mc, m);
+		var px = bmp.extract();
+		StackBlur.__stackBlurCanvasRGBA(px, px.width, px.height, 8, 8, 2);
 
-		// BASE
-		var fl = new BlurFilter();
-		fl.blurX = 0.4;
-		fl.blurY = 0.4;
-		mc.filters = [fl];
-		// fl.apply(##, bmp, bmp, PIXI.CLEAR_MODES.AUTO); // bmp.applyFilter(bmp, bmp.rectangle, new flash.geom.Point(0, 0), fl);
+		var data = px.getPixels();
+		var noise = planetNoise(w, h, level.wx * 10000 + level.wy);
+		for (i in 0...w * h) {
+			var o = i * 4;
+			var a = data[o + 3];
+			if (a == 0)
+				continue;
+			// Pixels are premultiplied, so offsets scale with alpha.
+			var add = noise[i] * 0.4 * a / 255;
+			var sub = 30 * a / 255;
+			for (c in 0...3)
+				data[o + c] = Std.int(Math.max(0, Math.min(a, data[o + c] + add - sub)));
+		}
+		bmpBg.draw(new pixi.core.sprites.Sprite(px.getTexture()), new Matrix());
+		bmp.destroy(true);
 
-		/*// TEXTURE
-		var text = RenderTexture.create(Cs.mcw, Cs.mch);
-		var seed = new mt.OldRandom(level.wx * 10000 + level.wy);
-		// text.perlinNoise(Cs.mcw, Cs.mch, 4, seed.random(1000), false, false, null, true);
-
-		// var ct = new flash.geom.ColorTransform(1, 1, 1, 0.4, 0, 0, 0, 0);
-		// bmp.draw(text, new Matrix(), ct, "add");
-
-		// DRAW
-		var inc = -30;
-		// var ct = new flash.geom.ColorTransform(1, 1, 1, 1, inc, inc, inc, 0);*/
-		bmpBg.draw(mc, m);
-		//text.destroy();
+		shadeBrightBackground();
 	}
+
+	// Soft cloudy grayscale noise, standing in for BitmapData.perlinNoise
+	// (4 octaves, gray scale) which has no Pixi equivalent.
+	function planetNoise(w:Int, h:Int, seed:Int):Array<Float> {
+		var rnd = new mt.OldRandom(seed);
+		var out = [for (i in 0...w * h) 0.0];
+		var amp = 1.0;
+		var total = 0.0;
+		var cell = 64.0;
+		for (oct in 0...4) {
+			var gw = Math.ceil(w / cell) + 2;
+			var gh = Math.ceil(h / cell) + 2;
+			var grid = [for (i in 0...gw * gh) (rnd.int() % 10000) / 10000];
+			for (y in 0...h) {
+				var gy = y / cell;
+				var y0 = Std.int(gy);
+				var fy = gy - y0;
+				fy = fy * fy * (3 - 2 * fy);
+				for (x in 0...w) {
+					var gx = x / cell;
+					var x0 = Std.int(gx);
+					var fx = gx - x0;
+					fx = fx * fx * (3 - 2 * fx);
+					var v00 = grid[y0 * gw + x0];
+					var v10 = grid[y0 * gw + x0 + 1];
+					var v01 = grid[(y0 + 1) * gw + x0];
+					var v11 = grid[(y0 + 1) * gw + x0 + 1];
+					var v = (v00 * (1 - fx) + v10 * fx) * (1 - fy) + (v01 * (1 - fx) + v11 * fx) * fy;
+					out[y * w + x] += v * amp;
+				}
+			}
+			total += amp;
+			amp *= 0.5;
+			cell *= 0.5;
+		}
+		for (i in 0...w * h)
+			out[i] = out[i] / total * 255;
+		return out;
+	}
+
+	// Contrast protection for every planet: even after the original -30
+	// darkening, bright planet surfaces (Samosa, Tiboon, Khorlan, Spignysos,
+	// Folket, Lycans, Moltear...) stay close in luminance to the white ball, its
+	// trail and the pale bottom HUD icons. If the brighter part of the finished
+	// background does not reach BG_MIN_CONTRAST against white, darken the whole
+	// background in linear light while keeping its hue. Space levels never go
+	// through here.
+	static var BG_MIN_CONTRAST = 7.0;
+
+	function shadeBrightBackground() {
+		var px = bmpBg.extract();
+		var data = px.getPixels();
+		var w = px.width;
+		var h = px.height;
+		// Work in linear light so the decision follows real contrast against the
+		// white ball / pale HUD icons (saturated reds such as Moltear are bright
+		// to the eye but have a modest weighted luminance).
+		var lin = [for (i in 0...256) {
+			var c = i / 255;
+			c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+		}];
+		// Histogram of linear luminance, so the brighter cloudy patches (not just
+		// the average) decide whether the ball and HUD icons stay readable.
+		var hist = [for (i in 0...1024) 0];
+		var n = 0;
+		for (y in Module.Margin...h - Module.Margin) {
+			for (x in Module.Margin...w - Module.Margin) {
+				var o = (y * w + x) * 4;
+				var l = 0.2126 * lin[data[o]] + 0.7152 * lin[data[o + 1]] + 0.0722 * lin[data[o + 2]];
+				var bin = Std.int(l * 1023);
+				if (bin > 1023)
+					bin = 1023;
+				hist[bin]++;
+				n++;
+			}
+		}
+		var want = Std.int(n * 0.80);
+		var acc = 0;
+		var brightL = 0.0;
+		for (b in 0...1024) {
+			acc += hist[b];
+			if (acc >= want) {
+				brightL = b / 1023;
+				break;
+			}
+		}
+		// Contrast of white (L = 1) against the brighter part of the background.
+		var contrast = 1.05 / (brightL + 0.05);
+		if (contrast >= BG_MIN_CONTRAST || brightL <= 0)
+			return;
+		var targetL = 1.05 / BG_MIN_CONTRAST - 0.05;
+		// Scale linear light, then convert back through the sRGB curve.
+		var k = targetL / brightL;
+		var lut = [for (i in 0...256) {
+			var v = lin[i] * k;
+			var s = v <= 0.0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - 0.055;
+			Std.int(Math.max(0, Math.min(255, Math.round(s * 255))));
+		}];
+		for (i in 0...w * h) {
+			var o = i * 4;
+			for (c in 0...3)
+				data[o + c] = lut[data[o + c]];
+		}
+		bmpBg.draw(new pixi.core.sprites.Sprite(px.getTexture()), new Matrix());
+	}
+
 
 	// INTER
 	function initInter() {
