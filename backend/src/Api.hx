@@ -520,6 +520,8 @@ class Api implements IJSAsync {
 					var savedAdmin = player.flAdmin;
 					var savedEditor = player.flEditor;
 					var savedCreatedAt = player.createdAt;
+					// Wiki (Terre): Solid Hydrogen Capsules carry over into Nightmare mode.
+					var savedChs = player.chs;
 					player.setToDefault();
 					player.pid = savedPid;
 					player.nick = savedNick;
@@ -529,6 +531,10 @@ class Api implements IJSAsync {
 					player.addItem(MissionInfo.MODE_DIF);
 					if (itemId != null && itemId != MissionInfo.MODE_DIF)
 						player.addItem(itemId);
+					// Free branch: CHS rewards are minerals (1 CHS = 20 minerals), so the
+					// 100 SHC Nightmare reward becomes 2000 minerals, granted after the wipe.
+					player.chs = savedChs;
+					player.minerai = 2000;
 					player.checkMission();
 					RedisClient.set('alphabounce:level:user:$uid', Serializer.run(new StringMap<Int>())).jsawait();
 					writeUserInfos(player).jsawait();
@@ -542,6 +548,11 @@ class Api implements IJSAsync {
 						}
 						player.addItem(itemId);
 					}
+					// Wiki (Terre): after going back to outer space, Terre appears as
+					// completely explored on the profile.
+					var earthSquares = ZoneInfo.getSquares(ZoneInfo.EARTH).length;
+					if (player.comp[ZoneInfo.EARTH] == null || player.comp[ZoneInfo.EARTH] < earthSquares)
+						player.comp[ZoneInfo.EARTH] = earthSquares;
 					player.tasks = [];
 					checkTravels(player);
 					player.checkMission();

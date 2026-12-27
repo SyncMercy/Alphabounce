@@ -176,7 +176,7 @@ class SpriteData {
 		"mcStar" => [41, 41],
 		"mcStartClick" => [159, 45],
 		"mcSubmit" => [26, 20],
-		"mcTable" => [1130, 1236],
+		"mcTable" => [377, 412],
 		"shopIcon" => [61, 60],
 		"mcTextField" => [19, 17],
 		"mcThink" => [35, 31],
