@@ -516,6 +516,8 @@ class Api implements IJSAsync {
 					var savedAdmin = player.flAdmin;
 					var savedEditor = player.flEditor;
 					var savedCreatedAt = player.createdAt;
+					// Wiki (Terre): Solid Hydrogen Capsules carry over into Nightmare mode.
+					var savedChs = player.chs;
 					player.setToDefault();
 					player.pid = savedPid;
 					player.nick = savedNick;
@@ -525,6 +527,8 @@ class Api implements IJSAsync {
 					player.addItem(MissionInfo.MODE_DIF);
 					if (itemId != null && itemId != MissionInfo.MODE_DIF)
 						player.addItem(itemId);
+					// Reward granted after the wipe: 100 SHC in addition to carried-over SHC.
+					player.chs = savedChs + 100;
 					player.checkMission();
 					RedisClient.set('alphabounce:level:user:$uid', Serializer.run(new StringMap<Int>())).jsawait();
 					writeUserInfos(player).jsawait();
@@ -538,6 +542,11 @@ class Api implements IJSAsync {
 						}
 						player.addItem(itemId);
 					}
+					// Wiki (Terre): after going back to outer space, Terre appears as
+					// completely explored on the profile.
+					var earthSquares = ZoneInfo.getSquares(ZoneInfo.EARTH).length;
+					if (player.comp[ZoneInfo.EARTH] == null || player.comp[ZoneInfo.EARTH] < earthSquares)
+						player.comp[ZoneInfo.EARTH] = earthSquares;
 					player.tasks = [];
 					checkTravels(player);
 					player.checkMission();

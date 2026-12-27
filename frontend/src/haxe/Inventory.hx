@@ -369,9 +369,9 @@ class Inventory {
 		// Same formula/seed as the real Earth placement in navi/Map.hx's
 		// setInfos()
 		// TODO factor this code into a common function
+		// The original inventory SWF never shifts the seed in Nightmare mode, so the
+		// completed PID map keeps showing the same coordinates as in Normal mode.
 		var coordSeed = new mt.Rand(Std.parseInt(Cs.pi.pid));
-		if (Cs.pi.gotItem(MissionInfo.MODE_DIF))
-			coordSeed.random(100);
 		var ray = 1500 + coordSeed.random(500);
 		var ex = coordSeed.random(ray) * (coordSeed.random(2) * 2 - 1);
 		var ey = (ray - Std.int(Math.abs(ex))) * (coordSeed.random(2) * 2 - 1);

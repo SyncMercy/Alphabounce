@@ -41,6 +41,10 @@ class Air extends display.ASprite {
 	public var c:Float;
 }
 
+class Table extends display.ASprite {
+	public var field:pixi.core.text.Text;
+}
+
 class Choice extends display.ASprite {
 	public var fieldTitle:pixi.core.text.Text;
 	public var field:pixi.core.text.Text;
@@ -783,8 +787,13 @@ class Game extends Module { // }
 		step = Outro;
 		fadeCoef = 0;
 		bmpScreen = RenderTexture.create(Cs.mcw, Cs.mch);
-		// bmpScreen.draw(root);
-		trace("FIXME");
+		// Snapshot the landed scene (original: bmpScreen.draw(root)) so the photo on
+		// the outro table shows the Earth surface.
+		try {
+			(untyped Manager.app.renderer).render(root, bmpScreen, true);
+		} catch (e:Dynamic) {
+			trace("outro snapshot failed: " + Std.string(e));
+		}
 		dm.destroy();
 
 		mcScreen = dm.empty(0);
@@ -798,8 +807,33 @@ class Game extends Module { // }
 			if (fadeCoef == 1) {
 				// bmpScreen.draw(root._parent);
 				mcScreen.removeMovieClip();
+				// The landing screenshot is not captured in this port, so hide the space
+				// map behind the outro with a black backdrop.
+				var backdrop = dm.empty(0);
+				backdrop.beginFill(0x000000);
+				backdrop.drawRect(0, 0, Cs.mcw, Cs.mch);
 				table = cast dm.attach("mcTable", 1);
-				table.smc.smc.attachBitmap(bmpScreen, 10);
+				table.play();
+				// The exported mcTable sheet is flattened, so rebuild the nested "smc" clips
+				// (the photo holder) that the original game.swf clip exposed.
+				if (table.smc == null)
+					table.smc = table.createEmptyMovieClip("smc", 94);
+				if (table.smc.smc == null)
+					table.smc.smc = table.smc.createEmptyMovieClip("smc", 2);
+				table.smc.smc.attachBitmap(bmpScreen, 0);
+				// Original text field sits at (1.2, 400.5), 20px white, centered, ~398px wide.
+				var tf:Table = cast table;
+				tf.field = table.initTextField("field", {
+					align: "center",
+					size: 20,
+					font: "Verdana",
+					color: 0xFFFFFF,
+					x: 200,
+					y: 400,
+				});
+				tf.field.style.wordWrap = true;
+				tf.field.style.wordWrapWidth = 398;
+				tf.field.style.align = "center";
 
 				root.filters = null;
 
@@ -825,7 +859,34 @@ class Game extends Module { // }
 					table.field.y--;
 					for (i in 0...2) {
 						var mc:Choice = cast dm.attach("mcChoice", 5);
+						if (mc.smc == null)
+							mc.smc = mc.createEmptyMovieClip("smc", 0);
 						mc._y = 65 + 150 * i;
+						// Flattened mcChoice sheet: recreate the title and body text fields
+						// (original positions (7, 4.75) and (7, 62), centered, ~389px wide).
+						if (mc.fieldTitle == null) {
+							mc.fieldTitle = mc.initTextField("fieldTitle", {
+								align: "center",
+								size: 20,
+								font: "Verdana",
+								color: 0xFFFFFF,
+								x: 201,
+								y: 3,
+							});
+						}
+						if (mc.field == null) {
+							mc.field = mc.initTextField("field", {
+								align: "center",
+								size: 10,
+								font: "Verdana",
+								color: 0xFFFFFF,
+								x: 201,
+								y: 60,
+							});
+							mc.field.style.wordWrap = true;
+							mc.field.style.wordWrapWidth = 389;
+							mc.field.style.align = "center";
+						}
 						mc.fieldTitle.text = a[i][0];
 						var txt = a[i][1];
 						if (i == 0 && !Cs.pi.gotItem(MissionInfo.MODE_DIF))
@@ -833,7 +894,7 @@ class Game extends Module { // }
 						if (i == 1 && !Cs.pi.gotItem(MissionInfo.EARTH_PASS))
 							txt += "\n<b>" + a[i][2] + "</b>";
 						// txt+="</b>";
-						mc.field.text = txt; // Fixme : HTML
+						mc.field.text = stripHtml(txt);
 						mc.field.y = 60 - mc.field.height * 0.5;
 						mc.smc._alpha = 20;
 						mc.onRollOver = function() {
@@ -849,6 +910,13 @@ class Game extends Module { // }
 				}
 			}
 		}
+	}
+
+	static function stripHtml(s:String):String {
+		if (s == null)
+			return "";
+		var r = new EReg("<[^>]*>", "g");
+		return r.replace(s, "");
 	}
 
 	public function choice(n) {
