@@ -853,9 +853,7 @@ class TextFr { // }
 		<p>Il fut alors pourchassé par les races antekemiliennes dominantes de l'époque. Son métabolisme fut déstabilisé par l'injection de substance nocives et sa structure se désagrégea progressivement. <em>Sept organes en forme d'étoiles</em> furent préservés de la destruction, ils dérivent actuellement dans l'univers. La légende dit que celui qui les réunira pourra manipuler le coeur de l'univers...</p>
 	",
 		"mission_end_16" =>
-		"<p>Félicitations. Vous avez désormais accès au pouvoir de manipulation de l'univers. En cliquant sur l'icône d'édition vous pourrez manipuler les conglomérats du secteur et proposer votre nouveau décor à hum... disons... Dieu.</p>
-	<p><em>Il vous est donc possible de changer l'apparence de l'univers sous réserve d'acceptation de l'équipe de modération d'Alphabounce, ne faites pas n'importe quoi vous risqueriez de perdre ce précieux pouvoir :)</em></p>
-	",
+		"Félicitations. Les étoiles ont poussé votre enveloppe au-delà de sa limite et l'ont étendue.",
 		"mission_name_17" => "Le médaillon Zonkérien",
 		"mission_desc_17" => "",
 		"mission_end_17" =>

@@ -911,7 +911,7 @@ Well done. The missile contains enough information to be used by your envelope's
 		</p>
 	",
 	 "mission_end_16" => "
-Congratulations. You have access to the power of manipulation of the world consequently. By clicking on the icon of edition you will be able to manipulate the conglomerates of the area and offer your new decor to humph... let us say... God.
+Congratulations. The stars pushed your envelope past its limit and extended it.
 	",
 
 	 "mission_name_17" => "The Zonkerian medallion",

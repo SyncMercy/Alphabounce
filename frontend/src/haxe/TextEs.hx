@@ -891,7 +891,7 @@ class TextEs /*implements mt.Protect*/ {//}
 		</p>		
 	",
 		"mission_end_16" => "
-		Enhorabuena. Ahora tienes acceso al poder de la manipulación del mundo. Si haces clic en el icono de edición pordrás manipular el conglomerado del área y ofrecer tu nueva decoración a mmm... esto... Dios.
+		Enhorabuena. Las estrellas han llevado tu envoltorio más allá de su límite y lo han extendido.
 	",
 		"mission_name_17" => "El medallón Zonkeriano",
 		"mission_desc_17" => "",

@@ -371,7 +371,7 @@ class MissionInfo { // }
 				[STAR_BLUE, VISIBLE],
 				[STAR_PURPLE, VISIBLE]
 			],
-			endItem: [[EDITOR, COLLECTED_INV]]
+			endItem: [[EXTENSION_3, COLLECTED_INV]]
 		},
 		{ // 17 Pre-Moltear
 			name: "mission_name_17",

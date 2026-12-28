@@ -68,7 +68,16 @@ class Inventory {
 		var padCenterX = 53.5;
 		var padTopY = 2.0;
 
-		var sr = Cs.pi.getRay();
+		// Inventory-only pad scale: each owned envelope extension fills one notch of mcShade.
+		// Gameplay pad width stays on Cs.pi.getRay().
+		var extensions = 0;
+		if (Cs.pi.gotItem(MissionInfo.EXTENSION))
+			extensions++;
+		if (Cs.pi.gotItem(MissionInfo.EXTENSION_2))
+			extensions++;
+		if (Cs.pi.gotItem(MissionInfo.EXTENSION_3))
+			extensions++;
+		var sr = [29, 35, 42, 50][extensions];
 		var w = sr - 12;
 
 		var hasMedal = Cs.pi.gotItem(MissionInfo.MEDAL);
