@@ -223,6 +223,10 @@ class Api implements IJSAsync {
 			writeUserInfos(pi).jsawait();
 			trace('Compensated spare envelope for completed Salmeen Step 2, user ${pi.pid}');
 		}
+		if (pi.migrateStarDustExtension()) {
+			writeUserInfos(pi).jsawait();
+			trace('Migrated Star Dust reward to envelope extension 3, user ${pi.pid}');
+		}
 		req.locals.player = pi;
 		next();
 	}

@@ -853,7 +853,7 @@ class TextFr { // }
 		<p>Il fut alors pourchassé par les races antekemiliennes dominantes de l'époque. Son métabolisme fut déstabilisé par l'injection de substance nocives et sa structure se désagrégea progressivement. <em>Sept organes en forme d'étoiles</em> furent préservés de la destruction, ils dérivent actuellement dans l'univers. La légende dit que celui qui les réunira pourra manipuler le coeur de l'univers...</p>
 	",
 		"mission_end_16" =>
-		"Félicitations. Les étoiles ont poussé votre enveloppe au-delà de sa limite et l'ont étendue.",
+		"Félicitations. Malheureusement, il semble que les pouvoirs des étoiles se soient grandement affaiblis au fil des années. Par pur miracle, elles ont poussé votre enveloppe au-delà de ses limites et l'ont étendue physiquement. Leurs pouvoirs semblent entièrement consumés, du moins pour l'instant...",
 		"mission_name_17" => "Le médaillon Zonkérien",
 		"mission_desc_17" => "",
 		"mission_end_17" =>

@@ -905,7 +905,7 @@ class TextDe /*implements mt.Protect*/ {//}
 		<p>Einer zonkerianischen Legende zufolge lebte einst ein <strong>gigantischer interstellarer Blob</strong> in dieser Galaxie. Er war immens groß und seine Bewegungen im Weltall verursachten richtige Sternenfinsternisse. Sein Wachstum war so riesig, dass ihm das Asteroplankton irgendwann nicht mehr genügte. Der Blob fing daraufhin an, die ihn umgebenden Planeten zu verschlingen, was eine riesige Panik in der Galaxie verursachte.</p>
 		<p>Die Folge war, dass er von den zur der damaligen Zeit herrschenden prä-kemilianischen Rassen gejagt und zerstört wurde. Sein Metabolismus wurde durch die Injektion einer Substanz aus dem Gleichgewicht gebracht und sein Struktur begann sich daraufhin kontinuierlich zu zersetzen. <em>Sieben sternenförmige Organe</em> sind von seiner Auslöschung noch übrig geblieben. Sie treiben aktuell im Weltraum umher. Die Legende besagt, dass derjenige, dem es gelingt, sie alle zu vereinen, in der Lage sei, den Kern des Universums zu beeinflussen...</p>
 	",
-	 "mission_end_16" => "Herzlichen Glückwunsch. Die Sterne haben dein Raumschiff über seine Grenzen hinaus gebracht und es erweitert.",
+	 "mission_end_16" => "Herzlichen Glückwunsch. Leider scheinen die Kräfte der Sterne im Laufe der Jahre stark nachgelassen zu haben. Wie durch ein Wunder haben sie dein Raumschiff über seine Grenzen hinaus gebracht und es physisch erweitert. Ihre Kräfte scheinen völlig aufgebraucht zu sein, zumindest vorerst...",
 
 	 "mission_name_17" => "Das zonkerianische Medaillon",
 	 "mission_desc_17" => "",

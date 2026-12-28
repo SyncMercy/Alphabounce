@@ -911,7 +911,7 @@ Well done. The missile contains enough information to be used by your envelope's
 		</p>
 	",
 	 "mission_end_16" => "
-Congratulations. The stars pushed your envelope past its limit and extended it.
+Congratulations. Sadly, it seems that the stars' powers were greatly diminished over the years. By sheer miracle, they pushed your envelope past its limits and extended it physically. Their powers seem to be fully consumed, at least for now...
 	",
 
 	 "mission_name_17" => "The Zonkerian medallion",

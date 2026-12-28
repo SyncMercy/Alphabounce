@@ -447,6 +447,20 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 		return true;
 	}
 
+	// Players who completed Star Dust (mission 16) before it granted the third
+	// envelope extension received the editor icon (item 70) instead. If mission 16
+	// is done and either the editor icon is still owned or the third extension
+	// (item 111) is missing, swap the editor icon for the extension once.
+	public function migrateStarDustExtension():Bool {
+		if (missions == null || missions[16] == null || missions[16].status != 1)
+			return false;
+		if (!gotItem(MissionInfo.EDITOR) && gotItem(MissionInfo.EXTENSION_3))
+			return false;
+		items[MissionInfo.EDITOR] = 0;
+		items[MissionInfo.EXTENSION_3] = MissionInfo.COLLECTED_INV;
+		return true;
+	}
+
 	// Vérifie les missions - a appeler apres chaque endGame
 	public function checkMission() {
 		var changed = false;

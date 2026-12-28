@@ -891,7 +891,7 @@ class TextEs /*implements mt.Protect*/ {//}
 		</p>		
 	",
 		"mission_end_16" => "
-		Enhorabuena. Las estrellas han llevado tu envoltorio más allá de su límite y lo han extendido.
+		Enhorabuena. Lamentablemente, parece que los poderes de las estrellas se han debilitado mucho con el paso de los años. Por puro milagro, han llevado tu envoltorio más allá de sus límites y lo han extendido físicamente. Sus poderes parecen estar completamente agotados, al menos por ahora...
 	",
 		"mission_name_17" => "El medallón Zonkeriano",
 		"mission_desc_17" => "",
