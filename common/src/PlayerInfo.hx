@@ -21,6 +21,9 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 
 	public var flAdmin:Bool;
 	public var flEditor:Bool;
+	// Spy flag for the future faction spy questline: off before the spy mission, on afterwards.
+	// While on, the EVASION (86) envelope length penalty is skipped.
+	public var flSpy:Bool;
 
 	public var pid:String;
 
@@ -95,6 +98,7 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 		var outObj = {
 			_flAdmin: flAdmin,
 			_flEditor: flEditor,
+			_flSpy: flSpy,
 			_version: version,
 			_nick: nick,
 			_pid: pid,
@@ -140,6 +144,8 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 		flAdmin = info._flAdmin;
 
 		flEditor = info._flEditor;
+		// Saves written before the spy flag existed have no _flSpy: load them as off.
+		flSpy = info._flSpy == true;
 
 		version = info._version;
 
@@ -203,6 +209,7 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 
 		flAdmin = false;
 		flEditor = false;
+		flSpy = false;
 		version = LATEST_VERSION;
 
 		nick = null;
@@ -281,7 +288,7 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 			sr += 8;
 		if (gotItem(MissionInfo.EXTENSION_3))
 			sr += 10;
-		if (gotItem(MissionInfo.EVASION))
+		if (gotItem(MissionInfo.EVASION) && !flSpy)
 			sr -= 10;
 
 		return sr;
