@@ -1018,7 +1018,7 @@ class TextDe /*implements mt.Protect*/ {//}
 	 "vig38" => "rose",
 
 	 "mission_name_39" => "Der syntrogenetische Beschleuniger",
-	 "mission_desc_39" => "<p>Guten Tag Kamerad ::name::. Ein paar Mitglieder der karbonitischen Diaspora auf Nalikors haben uns erzählt, dass ihr Volk schon seit langem die <strong>Wasserstoffsynthese</strong> beherrschen würde. Wenn wir an diese Informationen kämen, könnten wir vielleicht mehr flüssigen Wasserstoff herstellen...</p><p>Wir haben dir soeben die Positionen der 8 Asteroiden des Karbonisgürtels übermittelt. Versuche so viele Informationen wie möglich zu sammeln, indem du alle 8 Asteroiden besuchst.</p>",
+	 "mission_desc_39" => "<p>Guten Tag Kamerad ::name::. Ein paar Mitglieder der karbonitischen Diaspora auf Nalikors haben uns erzählt, dass ihr Volk schon seit langem die <strong>Synthese von Mineralien</strong> beherrschen würde. Wenn wir an diese Informationen kämen, könnten wir vielleicht einige Mineralien erzeugen...</p><p>Wir haben dir soeben die Positionen der 8 Asteroiden des Karbonisgürtels übermittelt. Versuche so viele Informationen wie möglich zu sammeln, indem du alle 8 Asteroiden besuchst.</p>",
 	 "mission_end_39" => "Wir haben endlich alle Dokumente! Kehre so schnell wie möglich nach <em>Nalikors</em> zurück, um dir deine Belohnung abzuholen !",
 	 "vig39" => "syntro",
 

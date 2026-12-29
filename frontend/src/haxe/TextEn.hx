@@ -1081,7 +1081,7 @@ Hello prisoner ::name::, the new CHMK study cell found an extremely rare crystal
 
 	 "mission_name_39" => "The Syntrogenic Accelerator",
 	 "mission_desc_39" => "
-		<p>Hello companion ::name::. Some members of Nalikors' Karbonite diaspora explained that their people have been controlling <strong>hydrogen synthesis</strong> for a long time. Perhaps we shall be able to find a way to produce more liquid hydrogen if we can find information on this technology...</p>
+		<p>Hello companion ::name::. Some members of Nalikors' Karbonite diaspora explained that their people have been controlling <strong>mineral synthesis</strong> for a long time. Perhaps we shall be able to find a way to generate some minerals if we can find information on this technology...</p>
 		<p>We transferred the positions of 8 asteroids of the Karbonis' belt to your envelope, try to find information by visiting them all.</p>
 	",
 	 "mission_end_39" => "We finally have all the documents! Get back as soon as possible to Nalikors to get your reward!",
