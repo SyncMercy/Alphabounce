@@ -990,7 +990,7 @@ class TextEs /*implements mt.Protect*/ {//}
 		Prisionero ::name::, hemos detectado una modificación no autorizada de tu envoltorio. Sin embargo, el ESCorp no te castigará, pues ha decidido montar una <strong>célula de mineros de superficie</strong>. En este momento sólo puedes aterrizar tu envoltorio en Supaline, donde la atmósfera es correcta para la especie humana. El ESCorp te permitirá probar su nuevo traje espacial DCC-EXT, el cual te permitirá explorar libremente la superficie de cualquier planeta. Busca a nuestro agente localizado en <em>[76][-20]</em> para obtener tu traje.		
 	",
 		"mission_end_31" => "
-		Enhorabuena, prisionero ::name::, has optado por la mejor elección. Ahora eres miembro de la célula de mineros de superficie del ESCorp. Aquí tienes <strong>400 Minerales</strong>, que te permitirán comenzar tu entrenamiento en la superficie del planeta más cercano.		
+		Enhorabuena, prisionero ::name::, has optado por la mejor elección. Ahora eres miembro de la célula de mineros de superficie del ESCorp. Aquí tienes <strong>400 Minerales</strong> como bono de incorporación para compensar el costo de tu equipo.		
 	",
 		"vig31" => "combi",
 		"mission_name_32" => "El traje espacial Gregune ",
