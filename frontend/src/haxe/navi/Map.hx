@@ -762,6 +762,10 @@ class Map { // }
 		if (Cs.pi.gotItem(MissionInfo.RETROFUSER))
 			newMenu(8, initHole);
 
+		// SPY SIGNAL
+		if (hasActiveSpySignal())
+			newMenu(9);
+
 		if (Cs.pi.flAdmin) {
 			// WORLD MAP
 			newMenu(3);
@@ -859,7 +863,21 @@ class Map { // }
 				Api.playLander(Cs.pi.x, Cs.pi.y);
 				playMode = 1;
 				initConnexion();
+			case 9:
+				menu = new navi.menu.SpySignal(mc._x, mc._y);
 		}
+	}
+
+	function hasActiveSpySignal():Bool {
+		if (Cs.pi.flSpy)
+			return false;
+		var m50 = Cs.pi.missions[50];
+		var m51 = Cs.pi.missions[51];
+		if (m50 != null && m50.status == 0 && Cs.pi.x == 62 && Cs.pi.y == 146)
+			return true;
+		if (m51 != null && m51.status == 0 && Cs.pi.x == 2 && Cs.pi.y == 2)
+			return true;
+		return false;
 	}
 
 	public function switchView(vis) {

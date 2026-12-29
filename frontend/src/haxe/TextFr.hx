@@ -587,6 +587,11 @@ class TextFr { // }
 
 	public static var ITEM_GIVER_EMAP_0 = "Bienvenu terrien. Je pense que cette artefact ancien issu de ta civilisation pourrait t'aider a retrouver ta route. Je peux te l'échanger contre ::price:: minerais qu'en penses-tu ?  ";
 
+	public static var SPY_SIGNAL_TITLE = "SIGNAL D'INFILTRATION";
+	public static var SPY_SIGNAL_DESC = "Donner le signal maintenant et commencer votre mission d'infiltration ?";
+	public static var SPY_SIGNAL_CONFIRM = "SIGNAL";
+	public static var SPY_SIGNAL_CANCEL = "ANNULER";
+
 	public static var BUTTON_PEOPLE = ["ACCEPTER", "REFUSER", "PARTIR", "DENONCER",];
 
 	///////////////////
@@ -1014,6 +1019,14 @@ class TextFr { // }
 		"mission_name_49" => "Une preuve de bravoure",
 		"mission_desc_49" => "<p>Bonjour compagnon ::name::. Vous avez été jusqu'à présent un élément essentiel de la cause du FURI, mais votre prochaine mission est très dangereuse. Afin de nous assurer que vous êtes la bonne personne pour celle-ci, nous vous demanderons d'atteindre un total de 150 libérations de détenus, pour prouver votre bravoure sans fin dans la poursuite de notre combat. Nous reprendrons contact si vous y parvenez.</p>",
 		"mission_end_49" => "<p>Bien joué, compagnon ! Notre chef souhaite vous parler directement de votre nouvelle mission.</p>",
+
+		"mission_name_50" => "L'homme qu'il faut au mauvais endroit",
+		"mission_desc_50" => "<p>Bonjour détenu ::name::. Ici le général Durand, du département des opérations spéciales de l'ESCorp. Je serai bref : votre prochaine mission consiste à vous infiltrer en profondeur, à rejoindre les rangs du FURI pour nous et à gagner leur confiance. Nous vous fournirons une couverture pour votre expulsion de l'ESCorp, si crédible qu'en fait, moi seul connaîtrai la vérité. Si vous acceptez cette mission, rendez-vous en <em>[62][146]</em> et donnez le signal une fois sur place. Je mettrai alors publiquement en scène votre « trahison ».</p>",
+		"mission_end_50" => "<p>Votre mission d'infiltration commence maintenant. J'ai pu vous laisser garder votre logiciel d'extension, mais c'est tout le soutien que vous aurez. Je reprendrai contact lorsque j'estimerai que vous avez gagné la confiance des dirigeants du FURI.</p>",
+
+		"mission_name_51" => "En territoire ennemi",
+		"mission_desc_51" => "<p>Compagnon ::name:: ! Ici <strong>Kefrid Shelfis</strong>. Je suis ravi de vous reparler, car ce jour est véritablement glorieux. Nous vous renvoyons en infiltration profonde chez l'ESCorp. Vous y ferez votre chemin jusqu'à obtenir l'accès à leurs technologies les plus avancées et à leurs secrets les plus profonds. L'un de nos agents infiltrés sur place falsifiera le système avec une fausse identité pour vous, afin que l'ESCorp pense que vous êtes un détenu ordinaire. Rendez-vous en <em>[2][2]</em> et donnez le signal une fois sur place. Nous déclencherons alors une réinitialisation de l'ordinateur de votre enveloppe pour vous réintégrer dans les fichiers de l'ESCorp.</p>",
+		"mission_end_51" => "<p>Votre mission la plus dangereuse commence maintenant. N'oubliez pas que tant que vous n'avez pas le feu vert de l'ESCorp, vous ne devez PAS traverser la ceinture de Karbonis, sinon toute cette mission sera ruinée ! Nous reprendrons contact lorsqu'il sera temps de vous exfiltrer. Bonne chance !</p>",
 
 		"mission_name_X" => "La course au minerai",
 		"mission_desc_X" =>

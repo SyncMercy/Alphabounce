@@ -24,6 +24,8 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 	// Spy flag for the future faction spy questline: off before the spy mission, on afterwards.
 	// While on, the EVASION (86) envelope length penalty is skipped.
 	public var flSpy:Bool;
+	// Saved radiant-mission rank from the player's original faction when going undercover.
+	public var spyRank:Int;
 
 	public var pid:String;
 
@@ -99,6 +101,7 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 			_flAdmin: flAdmin,
 			_flEditor: flEditor,
 			_flSpy: flSpy,
+			_spyRank: spyRank,
 			_version: version,
 			_nick: nick,
 			_pid: pid,
@@ -146,6 +149,7 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 		flEditor = info._flEditor;
 		// Saves written before the spy flag existed have no _flSpy: load them as off.
 		flSpy = info._flSpy == true;
+		spyRank = info._spyRank != null ? info._spyRank : 0;
 
 		version = info._version;
 
@@ -221,6 +225,7 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 		flAdmin = false;
 		flEditor = false;
 		flSpy = false;
+		spyRank = 0;
 		version = LATEST_VERSION;
 
 		nick = null;
@@ -592,6 +597,13 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 
 			case MissionInfo.SPY_OFF:
 				return !flSpy;
+
+			case MissionInfo.NOT_MISSION_STARTED:
+				var m = missions[a[1]];
+				return m == null || m.status == -1;
+
+			case MissionInfo.MANUAL_COMPLETE:
+				return false;
 		}
 		return true;
 	}

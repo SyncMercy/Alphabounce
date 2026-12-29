@@ -16,6 +16,7 @@ enum _ServerRequest {
 	_EndStory(choice:Int, itemId:Int);
 
 	_Wrap;
+	_SpySignal;
 }
 
 enum _ServerResponse {
@@ -42,6 +43,7 @@ typedef _PlayerData = {
 	public var _flAdmin:Bool;
 	public var _flEditor:Bool;
 	@:optional public var _flSpy:Bool;
+	@:optional public var _spyRank:Int;
 	public var _version:Int;
 	public var _nick:String;
 	public var _pid:String;

@@ -24,6 +24,8 @@ class MissionInfo { // }
 	public inline static var IS_LEVEL = 9;
 	public inline static var IS_FACTION = 10; // player.faction equals a[1] (1 ESCorp, 2 FURI)
 	public inline static var SPY_OFF = 11; // the spy flag is off
+	public inline static var NOT_MISSION_STARTED = 12; // mission a[1] is neither active nor completed
+	public inline static var MANUAL_COMPLETE = 13; // completed only by a dedicated server action
 
 	// ITEM STATUS
 	public inline static var INVISIBLE = 0; // NON-VISIBLE	/ NON-COLLECTABLE
@@ -745,6 +747,34 @@ class MissionInfo { // }
 				[SPY_OFF]
 			],
 			conditions: [[IS_LEVEL, 150]],
+			startItem: [],
+			endItem: []
+		},
+		{ // 50 ESCORP -> FURI - SPY INFILTRATION: THE RIGHT MAN IN THE WRONG PLACE
+			name: "mission_name_50",
+			desc: "mission_desc_50",
+			end: "mission_end_50",
+			startConditions: [
+				[IS_FACTION, 1],
+				[GOT_MISSION, 48],
+				[SPY_OFF],
+				[NOT_MISSION_STARTED, 51]
+			],
+			conditions: [[MANUAL_COMPLETE]],
+			startItem: [],
+			endItem: []
+		},
+		{ // 51 FURI -> ESCORP - SPY INFILTRATION: BEHIND ENEMY LINES
+			name: "mission_name_51",
+			desc: "mission_desc_51",
+			end: "mission_end_51",
+			startConditions: [
+				[IS_FACTION, 2],
+				[GOT_MISSION, 49],
+				[SPY_OFF],
+				[NOT_MISSION_STARTED, 50]
+			],
+			conditions: [[MANUAL_COMPLETE]],
 			startItem: [],
 			endItem: []
 		},

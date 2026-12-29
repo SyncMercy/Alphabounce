@@ -610,6 +610,11 @@ class TextEs /*implements mt.Protect*/ {//}
 
 	public static var ITEM_GIVER_EMAP_0 = "Bienvenu terrien. Je pense que cette artefact ancien issu de ta civilisation pourrait t'aider a retrouver ta route. Je peux te l'échanger contre ::price:: minerais qu'en penses-tu ?  ";
 
+	public static var SPY_SIGNAL_TITLE = "AVISO ENCUBIERTO";
+	public static var SPY_SIGNAL_DESC = "¿Dar la señal ahora y comenzar tu misión encubierta?";
+	public static var SPY_SIGNAL_CONFIRM = "AVISAR";
+	public static var SPY_SIGNAL_CANCEL = "CANCELAR";
+
 	public static var BUTTON_PEOPLE = [
 		"ACCEPTER",
 		"REFUSER",
@@ -1094,6 +1099,14 @@ class TextEs /*implements mt.Protect*/ {//}
 		"mission_name_49" => "Una prueba de valentía",
 		"mission_desc_49" => "<p>Hola camarada ::name::. Hasta ahora has sido un elemento esencial de la causa del FURI, pero tu próximo encargo es muy peligroso. Para asegurarnos de que eres el indicado, te pediremos que alcances un total de 150 liberaciones de prisioneros, para demostrar tu valentía interminable al impulsar nuestra lucha. Nos pondremos en contacto si lo consigues.</p>",
 		"mission_end_49" => "<p>¡Bien hecho, camarada! Nuestro líder desea hablar contigo directamente sobre tu nuevo encargo.</p>",
+
+		"mission_name_50" => "El hombre adecuado en el lugar equivocado",
+		"mission_desc_50" => "<p>Hola prisionero ::name::. Habla el general Durand, del departamento de operaciones especiales del ESCorp. Seré breve: tu próximo encargo es infiltrarte en profundidad, unirte a las filas del FURI para nosotros y ganarte su confianza. Te proporcionaremos una coartada para tu expulsión del ESCorp, tan creíble de hecho que solo yo sabré la verdad. Si aceptas esta misión, dirígete a <em>[62][146]</em> y da la señal una vez allí. Entonces escenificaré públicamente tu «traición».</p>",
+		"mission_end_50" => "<p>Tu misión encubierta comienza ahora. Pude dejarte conservar tu software de extensión, pero es todo el apoyo que recibirás. Volveré a ponerme en contacto cuando considere que te has ganado la confianza de los líderes del FURI.</p>",
+
+		"mission_name_51" => "Tras las líneas enemigas",
+		"mission_desc_51" => "<p>¡Camarada ::name::! Habla <strong>Kefrid Shelfis</strong>. Me alegra volver a hablar contigo, pues hoy es verdaderamente un día glorioso. Te enviamos de nuevo en misión encubierta al ESCorp. Te abrirás camino allí hasta obtener acceso a su tecnología más avanzada y a sus secretos más profundos. Uno de nuestros agentes encubiertos allí manipulará el sistema con una identidad falsa para ti, de modo que el ESCorp piense que eres un prisionero común. Dirígete a <em>[2][2]</em> y da la señal una vez allí. Entonces activaremos un reinicio del ordenador de tu envoltorio para volver a introducirte en los archivos del ESCorp.</p>",
+		"mission_end_51" => "<p>Tu misión más peligrosa comienza ahora. Recuerda que hasta que recibas luz verde del ESCorp, NO debes cruzar el cinturón de Karbonis, ¡o toda esta misión se arruinará! Volveremos a ponernos en contacto cuando sea el momento de sacarte de allí. ¡Buena suerte!</p>",
 
 		"mission_name_X" => "La carrera del mineral",
 		"mission_desc_X" =>

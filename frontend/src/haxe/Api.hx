@@ -321,6 +321,17 @@ class Api { // }
 		#end
 	}
 
+	static public function spySignal() {
+		trace('API: SpySignal');
+		#if prod
+		serverRequest(_SpySignal);
+		#else
+		haxe.Timer.delay(function() {
+			setInfos();
+		}, Std.random(LATENCE));
+		#end
+	}
+
 	static function serverRequest(sr:_ServerRequest, ?refreshInventory:Bool, ?attempts:Int) {
 		if (attempts == null)
 			attempts = 10;

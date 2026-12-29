@@ -516,6 +516,79 @@ class Api implements IJSAsync {
 				}
 
 				_ServerResponse._SetInfos(getEncodedUserInfos(player).jsawait(), null, 0);
+			case _SpySignal:
+				var m50 = player.missions[50];
+				var m51 = player.missions[51];
+				var m50Active = m50 != null && m50.status == 0;
+				var m51Active = m51 != null && m51.status == 0;
+				var m50Done = m50 != null && m50.status == 1;
+				var m51Done = m51 != null && m51.status == 1;
+				var didSwitch = false;
+
+				if (!player.flSpy && m50Active && !m51Active && !m51Done && player.x == 62 && player.y == 146) {
+					trace('Spy signal: ESCorp -> FURI for user ' + player.pid);
+					player.tasks = [];
+					var now = Date.now().getTime();
+					player.missions[50].status = 1;
+					player.missions[50].timestamp = -1;
+					var t:_LogData = {
+						_id: 50,
+						_status: 1,
+						_timestamp: now,
+					};
+					player.tasks.push(t);
+					player.missionLog.push(t);
+
+					player.spyRank = player.rank;
+					player.flSpy = true;
+					player.items[MissionInfo.BELT_PASS] = MissionInfo.INVISIBLE;
+					player.items[MissionInfo.EVASION] = MissionInfo.COLLECTED;
+					player.faction = 0;
+					player.rank = 0;
+					player.levelMission = null;
+					if (player.missions[35] != null) {
+						player.missions[35].status = -1;
+						player.missions[35].timestamp = -1;
+					}
+					player.checkMission();
+					ensureLevelMission(player).jsawait();
+					didSwitch = true;
+				} else if (!player.flSpy && m51Active && !m50Active && !m50Done && player.x == 2 && player.y == 2) {
+					trace('Spy signal: FURI -> ESCorp for user ' + player.pid);
+					player.tasks = [];
+					var now = Date.now().getTime();
+					player.missions[51].status = 1;
+					player.missions[51].timestamp = -1;
+					var t:_LogData = {
+						_id: 51,
+						_status: 1,
+						_timestamp: now,
+					};
+					player.tasks.push(t);
+					player.missionLog.push(t);
+
+					player.spyRank = player.rank;
+					player.flSpy = true;
+					player.items[MissionInfo.EVASION] = MissionInfo.INVISIBLE;
+					player.faction = 1;
+					player.rank = 0;
+					player.levelMission = null;
+					if (player.missions[28] != null) {
+						player.missions[28].status = -1;
+						player.missions[28].timestamp = -1;
+					}
+					player.checkMission();
+					ensureLevelMission(player).jsawait();
+					didSwitch = true;
+				}
+
+				if (didSwitch) {
+					writeUserInfos(player).jsawait();
+					player = getUserInfos(uid).jsawait();
+					_ServerResponse._SetInfos(getEncodedUserInfos(player).jsawait(), null, 0);
+				} else {
+					_ServerResponse._Error("Cannot give signal here");
+				}
 			case _EndStory(choice, itemId):
 				trace('End story: choice=$choice itemId=$itemId');
 				if (choice == 0) {

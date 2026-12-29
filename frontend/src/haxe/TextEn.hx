@@ -611,6 +611,11 @@ class TextEn /*implements mt.Protect*/ {//}
 
 	public static var ITEM_GIVER_EMAP_0 = "Welcome human. I think this old artefact belongs to your civilization. It may have the power to guide you... You can have it for ::price:: minerals. What do you think ?";
 
+	public static var SPY_SIGNAL_TITLE = "UNDERCOVER SIGNAL";
+	public static var SPY_SIGNAL_DESC = "Give the signal now and begin your undercover mission?";
+	public static var SPY_SIGNAL_CONFIRM = "SIGNAL";
+	public static var SPY_SIGNAL_CANCEL = "CANCEL";
+
 	public static var BUTTON_PEOPLE = [
 		"ACCEPT",
 		"REFUSE",
@@ -1143,6 +1148,14 @@ Congratulations, prisoner ::name::, we have transferred the new FORA 7R-Z mine's
 	 "mission_name_49" => "A proof of bravery",
 	 "mission_desc_49" => "<p>Hello comrade ::name::. You have been so far an essential element to the FURI cause, but your next assignment is a very high-danger one. In order to make sure you are the right fit for it, we'll ask you to total 150 Prisoner liberations, to prove your unending bravery in furthering our fight. We'll be in touch if you manage to do so.</p>",
 	 "mission_end_49" => "<p>Well done comrade! Our leader wishes to speak with you directly about your new assignment.</p>",
+
+	 "mission_name_50" => "The right man in the wrong place",
+	 "mission_desc_50" => "<p>Hello prisoner ::name::. This is General Durand, from ESCorp's Special Operations department. I'll be brief: your next assignment is to go deep undercover, join the FURI ranks for us and earn their trust. We'll provide you with a cover story for your expulsion from the ESCorp, so credible in fact that only I will know the truth. If you accept this mission, head to <em>[62][146]</em> and give the signal once you're there. I'll then publicly stage your \"betrayal\".</p>",
+	 "mission_end_50" => "<p>Your undercover mission starts now. I was able to let you keep your extension software, but that's all the support you'll get. I'll be reaching out again when I deem that you have earned the FURI leadership's trust.</p>",
+
+	 "mission_name_51" => "Behind enemy lines",
+	 "mission_desc_51" => "<p>Comrade ::name::! This is <strong>Kefrid Shelfis</strong>. I am glad to speak with you again, as today is a glorious day indeed. We're sending you deep undercover back to the ESCorp. You'll work your way there, until you're given access to their most cutting-edge tech and deepest secrets. One of our undercover agents there will spoof the system with a fake identity for you, so that the ESCorp thinks you're a regular prisoner. Head to <em>[2][2]</em> and give the signal once you're there. We will then trigger a reset of your envelope's computer to get you back in the ESCorp's files.</p>",
+	 "mission_end_51" => "<p>Your most dangerous mission starts now. Remember that until you get the go-ahead from the ESCorp, you should NOT cross the Karbonis belt, or this whole mission will be ruined! We'll get back to you when it's time to pull you out. Godspeed!</p>",
 
 	 "mission_name_X" => "The mineral race",
 	 "mission_desc_X" => "Our Beridim-7VX project seems to demand more resources than we thought, the ESCorp is being asked for on many sides and needs to increase its mineral production. The first prisoner who will reach 200 mineral units will get a 24 SHCs bonus.",

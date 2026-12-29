@@ -612,6 +612,11 @@ class TextDe /*implements mt.Protect*/ {//}
 
 	public static var ITEM_GIVER_EMAP_0 = "Herzlich willkommen Erdling. Ich glaube, dass dieses alte Artefakt aus deiner Zivilisation dir helfen wird, deinen Weg wiederzufinden. Ich verkaufe es dir für ::price:: Mineralien. Was hälst du davon?  ";
 
+	public static var SPY_SIGNAL_TITLE = "UNDERCOVER-SIGNAL";
+	public static var SPY_SIGNAL_DESC = "Jetzt das Signal geben und deine Undercover-Mission beginnen?";
+	public static var SPY_SIGNAL_CONFIRM = "SIGNAL";
+	public static var SPY_SIGNAL_CANCEL = "ABBRECHEN";
+
 	public static var BUTTON_PEOPLE = [
 		"AKZEPTIEREN",
 		"ABLEHNEN",
@@ -1060,6 +1065,14 @@ class TextDe /*implements mt.Protect*/ {//}
 	 "mission_name_49" => "Ein Beweis des Mutes",
 	 "mission_desc_49" => "<p>Guten Tag Kamerad ::name::. Du warst bisher ein wesentliches Element der Sache der FURI, aber dein nächster Auftrag ist ein sehr gefährlicher. Um sicherzugehen, dass du der Richtige dafür bist, bitten wir dich, insgesamt 150 Gefangenenbefreiungen zu erreichen, um deinen unendlichen Mut bei der Förderung unseres Kampfes zu beweisen. Wir melden uns, wenn dir das gelingt.</p>",
 	 "mission_end_49" => "<p>Gut gemacht, Kamerad! Unser Anführer möchte direkt mit dir über deinen neuen Auftrag sprechen.</p>",
+
+	 "mission_name_50" => "Der richtige Mann am falschen Ort",
+	 "mission_desc_50" => "<p>Guten Tag Gefangener ::name::. Hier spricht General Durand von der Abteilung für Spezialoperationen der ESCorp. Ich fasse mich kurz: Dein nächster Auftrag ist es, tief verdeckt zu ermitteln, für uns den Reihen der FURI beizutreten und ihr Vertrauen zu gewinnen. Wir liefern dir eine Tarnlegende für deinen Ausschluss aus der ESCorp, die so glaubwürdig ist, dass tatsächlich nur ich die Wahrheit kenne. Wenn du diesen Auftrag annimmst, begib dich nach <em>[62][146]</em> und gib das Signal, sobald du dort bist. Ich werde dann deinen „Verrat“ öffentlich inszenieren.</p>",
+	 "mission_end_50" => "<p>Deine Undercover-Mission beginnt jetzt. Ich konnte dafür sorgen, dass du deine Erweiterungssoftware behalten darfst, aber das ist die einzige Unterstützung, die du bekommst. Ich melde mich wieder, wenn ich der Ansicht bin, dass du das Vertrauen der FURI-Führung gewonnen hast.</p>",
+
+	 "mission_name_51" => "Hinter feindlichen Linien",
+	 "mission_desc_51" => "<p>Kamerad ::name::! Hier spricht <strong>Kefrid Shelfis</strong>. Ich freue mich, wieder mit dir zu sprechen, denn heute ist wahrlich ein glorreicher Tag. Wir schicken dich tief verdeckt zurück zur ESCorp. Du wirst dich dort hocharbeiten, bis du Zugang zu ihrer modernsten Technologie und ihren tiefsten Geheimnissen erhältst. Einer unserer verdeckten Agenten dort wird das System mit einer falschen Identität für dich täuschen, sodass die ESCorp dich für einen normalen Gefangenen hält. Begib dich nach <em>[2][2]</em> und gib das Signal, sobald du dort bist. Wir lösen dann einen Neustart des Computers deines Raumschiffs aus, um dich wieder in die Dateien der ESCorp einzuschleusen.</p>",
+	 "mission_end_51" => "<p>Deine gefährlichste Mission beginnt jetzt. Denk daran: Solange du nicht grünes Licht von der ESCorp bekommst, darfst du NICHT den Karbonisgürtel überqueren, sonst ist diese ganze Mission ruiniert! Wir melden uns bei dir, wenn es Zeit ist, dich herauszuholen. Viel Glück!</p>",
 
 	 "mission_name_X" => "Der Mineralienwettlauf",
 	 "mission_desc_X" => "Die Umsetzung unseres Projekts Beridim-7VX erfordert weitaus mehr Ressourcen als ursprünglich veranschlagt wurde. Die ESCorp wird von Anfragen überhäuft und muss dementsprechend seine Mineralienproduktion erhöhen. Wir verschenken 24 Kapseln soliden Wasserstoffs an den ersten Gefangenen, der es schafft, 200 Mineralieneinheiten einzusammeln.",
