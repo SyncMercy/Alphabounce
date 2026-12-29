@@ -1020,7 +1020,7 @@ class TextFr { // }
 		"mission_desc_49" => "<p>Bonjour compagnon ::name::. Vous avez été jusqu'à présent un élément essentiel de la cause du FURI, mais votre prochaine mission est très dangereuse. Afin de nous assurer que vous êtes la bonne personne pour celle-ci, nous vous demanderons d'atteindre un total de 150 libérations de détenus, pour prouver votre bravoure sans fin dans la poursuite de notre combat. Nous reprendrons contact si vous y parvenez.</p>",
 		"mission_end_49" => "<p>Bien joué, compagnon ! Notre chef souhaite vous parler directement de votre nouvelle mission.</p>",
 
-		"mission_name_50" => "L'homme qu'il faut au mauvais endroit",
+		"mission_name_50" => "L'homme qu'il faut, là où il ne faut pas",
 		"mission_desc_50" => "<p>Bonjour détenu ::name::. Ici le général Durand, du département des opérations spéciales de l'ESCorp. Je serai bref : votre prochaine mission consiste à vous infiltrer en profondeur, à rejoindre les rangs du FURI pour nous et à gagner leur confiance. Nous vous fournirons une couverture pour votre expulsion de l'ESCorp, si crédible qu'en fait, moi seul connaîtrai la vérité. Si vous acceptez cette mission, rendez-vous en <em>[62][146]</em> et donnez le signal une fois sur place. Je mettrai alors publiquement en scène votre « trahison ».</p>",
 		"mission_end_50" => "<p>Votre mission d'infiltration commence maintenant. J'ai pu vous laisser garder votre logiciel d'extension, mais c'est tout le soutien que vous aurez. Je reprendrai contact lorsque j'estimerai que vous avez gagné la confiance des dirigeants du FURI.</p>",
 
