@@ -977,7 +977,7 @@ class TextDe /*implements mt.Protect*/ {//}
 
 	 "mission_name_31" => "Der Weltraumanzug",
 	 "mission_desc_31" => "Gefangener ::name::, wir haben eine nicht autorisierte Modifikation an deinem Raumschiff entdeckt. Die ESCorp wird jedoch keine Sanktionen gegen dich verhängen, denn unsere Direktoren haben beschlossen eine <strong>Abteilung für oberirdische Minenarbeiten</strong> aufzubauen. Im Moment kannst du dein Raumschiff außer auf Soupaline, dessen Atmossphäre erdähnlich ist, nicht verlassen. Die ESCorp bietet dir jedoch exklusiv die Möglichkeit ihren brandneuen Weltraumanzug DCC-EXT zu testen. Du kannst dich mit ihm auf jedem Planeten frei bewegen. Um deinen Anzug zu erhalten, musst du nur unseren Agenten in <em>[76][-20]</em> aufsuchen.",
-	 "mission_end_31" => "Herzlichen Glückwunsch Gefangener ::name::, du hast die richtige Entscheidung getroffen. Ab sofort bist du Mitglied der 'Abteilung für oberirdische Minenarbeiten'. Damit du deine Ausbildung möglichst schnell beginnen kannst, schenken wir dir zusätzlich <strong>400 Mineralien</strong>. Mit ihnen kannst du die Oberfläche des nächstgelegenen Planeten aufsuchen.",
+	 "mission_end_31" => "Herzlichen Glückwunsch Gefangener ::name::, du hast die richtige Entscheidung getroffen. Ab sofort bist du Mitglied der 'Abteilung für oberirdische Minenarbeiten'. Hier sind <strong>400 Mineralien</strong> als Willkommensbonus, um die Kosten deiner Ausrüstung auszugleichen.",
 	 "vig31" => "combi",
 
 	 "mission_name_32" => "Gregunes Raumanzug",

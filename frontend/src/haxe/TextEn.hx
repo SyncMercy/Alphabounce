@@ -1023,7 +1023,7 @@ After a long trip, the OX-Delta is finally in your possession. You can bore the 
 		Prisoner ::name::, we have detected an unauthorized modification of your envelope. However, the ESCorp will not punish you, for our leaders have decided to create a <strong>surface mining unit</strong>. At the moment, you can only leave your envelope on Soupaline, where the atmosphere is fine for you to go in. The ESCorp will let you test its new DCC-EXT space suit, which will allow you to go around freely outside your envelope on any planet. Reach our agent located in <em>[76][-20]</em> to get your suit.
 	",
 	 "mission_end_31" => "
-		Well done, prisoner ::name::, you have made the right choice. You are now a member of the ESCorp surface miners. Here are <strong>400 Minerals</strong> which will help you reach a close planet's surface to start your training.
+		Well done, prisoner ::name::, you have made the right choice. You are now a member of the ESCorp surface miners. Here are <strong>400 minerals</strong> as a joining bonus to offset your equipment's costs.
 	",
 
 	 "vig31" => "combi",
