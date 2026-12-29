@@ -1067,7 +1067,7 @@ class TextDe /*implements mt.Protect*/ {//}
 	 "mission_end_49" => "<p>Gut gemacht, Kamerad! Unser Anführer möchte direkt mit dir über deinen neuen Auftrag sprechen.</p>",
 
 	 "mission_name_50" => "Der richtige Mann am falschen Ort",
-	 "mission_desc_50" => "<p>Guten Tag Gefangener ::name::. Hier spricht General Durand von der Abteilung für Spezialoperationen der ESCorp. Ich fasse mich kurz: Dein nächster Auftrag ist es, tief verdeckt zu ermitteln, für uns den Reihen der FURI beizutreten und ihr Vertrauen zu gewinnen. Wir liefern dir eine Tarnlegende für deinen Ausschluss aus der ESCorp, die so glaubwürdig ist, dass tatsächlich nur ich die Wahrheit kenne. Wenn du diesen Auftrag annimmst, begib dich nach <em>[62][146]</em> und gib das Signal, sobald du dort bist. Ich werde dann deinen „Verrat“ öffentlich inszenieren.</p>",
+	 "mission_desc_50" => "<p>Guten Tag Gefangener ::name::. Hier spricht General Durand von der Abteilung für Spezialoperationen der ESCorp. Ich fasse mich kurz: Dein nächster Auftrag ist es, tief verdeckt zu ermitteln, für uns den Reihen der FURI beizutreten und ihr Vertrauen zu gewinnen. Wir liefern dir eine Tarnlegende für deinen Ausschluss aus der ESCorp, und nur ich werde die Wahrheit kennen. Wenn du diesen Auftrag annimmst, begib dich nach <em>[62][146]</em> und gib das Signal, sobald du dort bist. Ich werde dann deinen „Verrat“ öffentlich inszenieren.</p>",
 	 "mission_end_50" => "<p>Deine Undercover-Mission beginnt jetzt. Ich konnte dafür sorgen, dass du deine Erweiterungssoftware behalten darfst, aber das ist die einzige Unterstützung, die du bekommst. Ich melde mich wieder, wenn ich der Ansicht bin, dass du das Vertrauen der FURI-Führung gewonnen hast.</p>",
 
 	 "mission_name_51" => "Hinter feindlichen Linien",

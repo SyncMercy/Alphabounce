@@ -1101,7 +1101,7 @@ class TextEs /*implements mt.Protect*/ {//}
 		"mission_end_49" => "<p>¡Bien hecho, camarada! Nuestro líder desea hablar contigo directamente sobre tu nuevo encargo.</p>",
 
 		"mission_name_50" => "El hombre adecuado en el lugar equivocado",
-		"mission_desc_50" => "<p>Hola prisionero ::name::. Habla el general Durand, del departamento de operaciones especiales del ESCorp. Seré breve: tu próximo encargo es infiltrarte en profundidad, unirte a las filas del FURI para nosotros y ganarte su confianza. Te proporcionaremos una coartada para tu expulsión del ESCorp, tan creíble de hecho que solo yo sabré la verdad. Si aceptas esta misión, dirígete a <em>[62][146]</em> y da la señal una vez allí. Entonces escenificaré públicamente tu «traición».</p>",
+		"mission_desc_50" => "<p>Hola prisionero ::name::. Habla el general Durand, del departamento de operaciones especiales del ESCorp. Seré breve: tu próximo encargo es infiltrarte en profundidad, unirte a las filas del FURI para nosotros y ganarte su confianza. Te proporcionaremos una coartada para tu expulsión del ESCorp, y solo yo sabré la verdad. Si aceptas esta misión, dirígete a <em>[62][146]</em> y da la señal una vez allí. Entonces escenificaré públicamente tu «traición».</p>",
 		"mission_end_50" => "<p>Tu misión encubierta comienza ahora. Pude dejarte conservar tu software de extensión, pero es todo el apoyo que recibirás. Volveré a ponerme en contacto cuando considere que te has ganado la confianza de los líderes del FURI.</p>",
 
 		"mission_name_51" => "Tras las líneas enemigas",

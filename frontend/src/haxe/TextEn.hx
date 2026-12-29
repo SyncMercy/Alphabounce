@@ -1150,7 +1150,7 @@ Congratulations, prisoner ::name::, we have transferred the new FORA 7R-Z mine's
 	 "mission_end_49" => "<p>Well done comrade! Our leader wishes to speak with you directly about your new assignment.</p>",
 
 	 "mission_name_50" => "The right man in the wrong place",
-	 "mission_desc_50" => "<p>Hello prisoner ::name::. This is General Durand, from ESCorp's Special Operations department. I'll be brief: your next assignment is to go deep undercover, join the FURI ranks for us and earn their trust. We'll provide you with a cover story for your expulsion from the ESCorp, so credible in fact that only I will know the truth. If you accept this mission, head to <em>[62][146]</em> and give the signal once you're there. I'll then publicly stage your \"betrayal\".</p>",
+	 "mission_desc_50" => "<p>Hello prisoner ::name::. This is General Durand, from ESCorp's Special Operations department. I'll be brief: your next assignment is to go deep undercover, join the FURI ranks for us and earn their trust. We'll provide you with a cover story for your expulsion from the ESCorp, and only I will know the truth. If you accept this mission, head to <em>[62][146]</em> and give the signal once you're there. I'll then publicly stage your \"betrayal\".</p>",
 	 "mission_end_50" => "<p>Your undercover mission starts now. I was able to let you keep your extension software, but that's all the support you'll get. I'll be reaching out again when I deem that you have earned the FURI leadership's trust.</p>",
 
 	 "mission_name_51" => "Behind enemy lines",
