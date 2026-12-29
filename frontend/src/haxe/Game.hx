@@ -725,6 +725,9 @@ class Game extends Module { // }
 			return;
 		}
 
+		if (flVictory && step != Ending && Cs.pi.gotItem(MissionInfo.SYNTROGEN))
+			incMinerai(5);
+
 		/*
 			if(step==Ending(true) ){
 				trace("error ending++");
