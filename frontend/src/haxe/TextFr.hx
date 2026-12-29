@@ -929,7 +929,7 @@ class TextFr { // }
 		"mission_desc_31" =>
 		"Détenu ::name::, nous avons reperé une modification non-autorisée de votre enveloppe. Cependant, L'ESCorp ne prendra pas de sanctions contre vous, car nos dirigeants ont décidé de monter une <strong>cellule de mineurs de surface</strong>. Pour l'instant vous ne pouvez quitter votre enveloppe que sur Soupaline dont l'atmosphere est respirable. L'ESCorp vous propose de tester en exclusivité sa nouvelle combinaison spatiale DCC-EXT qui vous permettra d'evoluer librement hors de votre enveloppe sur n'importe quelle planète. Rendez-vous chez notre agent en <em>[76][-20]</em> pour récupérer votre combinaison",
 		"mission_end_31" =>
-		"Félicitations détenu ::name::, vous avez fait le bon choix. Vous êtes desormais membre des mineurs de surfaces de l'ESCorp. Voici <strong>400 Minerais</strong> qui vous permettront de rejoindre facilement la surface d'une planète proche pour entamer votre formation.",
+		"Félicitations détenu ::name::, vous avez fait le bon choix. Vous êtes desormais membre des mineurs de surfaces de l'ESCorp. Voici <strong>400 Minerais</strong> en prime de bienvenue pour compenser le coût de votre équipement.",
 		"vig31" => "combi",
 		"mission_name_32" => "La Combinaison de Gregune",
 		"mission_desc_32" =>
