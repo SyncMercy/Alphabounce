@@ -160,6 +160,17 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 		chs = info._chs;
 		minerai = info._minerai;
 		missions = info._missions;
+		// Saves written before new missions were appended are shorter than the
+		// mission list. Pad the missing entries as not started so later checks
+		// can index every mission.
+		if (missions == null)
+			missions = [];
+		while (missions.length < MissionInfo.LIST.length)
+			missions.push({status: -1, timestamp: -1});
+		for (i in 0...missions.length) {
+			if (missions[i] == null)
+				missions[i] = {status: -1, timestamp: -1};
+		}
 		missionLog = info._missionLog;
 		missile = info._missile;
 		missileMax = info._missileMax;
@@ -575,6 +586,12 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 
 			case MissionInfo.IS_LEVEL:
 				return rank >= a[1];
+
+			case MissionInfo.IS_FACTION:
+				return faction == a[1];
+
+			case MissionInfo.SPY_OFF:
+				return !flSpy;
 		}
 		return true;
 	}

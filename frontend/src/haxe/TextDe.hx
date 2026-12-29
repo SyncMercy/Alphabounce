@@ -1052,6 +1052,15 @@ class TextDe /*implements mt.Protect*/ {//}
 	 "mission_end_45" => "Herzlichen Glückwunsch Gefangener ::name::, wir haben dir das Synthetisierungsprogramm für unser neues Minenmodell FORA 7R-Z auf deinen Raumschiffcomputer geladen. Die Mine wird automatisch an eine Gesteinsansammlung angebracht, sobald du eine neue Bohrungszone betrittst. ",
 	 "vig45" => "mines",
 
+
+	 "mission_name_48" => "Eine Loyalitätsprüfung",
+	 "mission_desc_48" => "<p>Guten Tag Gefangener ::name::. Du warst bisher ein sehr wertvolles Mitglied der ESCorp, aber dein nächster Auftrag ist ein sehr gefährlicher. Um sicherzugehen, dass du der Richtige dafür bist, bitten wir dich, insgesamt 150 Zonensäuberungen zu erreichen, um deine unendliche Loyalität gegenüber der ESCorp zu beweisen. Wir melden uns, wenn dir das gelingt.</p>",
+	 "mission_end_48" => "<p>Glückwunsch, Gefangener. Halte dich bereit für eine Prioritätsnachricht von unserem Leiter der Spezialoperationen, General Durand</p>",
+
+	 "mission_name_49" => "Ein Beweis des Mutes",
+	 "mission_desc_49" => "<p>Guten Tag Kamerad ::name::. Du warst bisher ein wesentliches Element der Sache der FURI, aber dein nächster Auftrag ist ein sehr gefährlicher. Um sicherzugehen, dass du der Richtige dafür bist, bitten wir dich, insgesamt 150 Gefangenenbefreiungen zu erreichen, um deinen unendlichen Mut bei der Förderung unseres Kampfes zu beweisen. Wir melden uns, wenn dir das gelingt.</p>",
+	 "mission_end_49" => "<p>Gut gemacht, Kamerad! Unser Anführer möchte direkt mit dir über deinen neuen Auftrag sprechen.</p>",
+
 	 "mission_name_X" => "Der Mineralienwettlauf",
 	 "mission_desc_X" => "Die Umsetzung unseres Projekts Beridim-7VX erfordert weitaus mehr Ressourcen als ursprünglich veranschlagt wurde. Die ESCorp wird von Anfragen überhäuft und muss dementsprechend seine Mineralienproduktion erhöhen. Wir verschenken 24 Kapseln soliden Wasserstoffs an den ersten Gefangenen, der es schafft, 200 Mineralieneinheiten einzusammeln.",
 	 "mission_end_X" => "Herzlichen Glückwunsch, die von dir eingesammelten 200 Mineralieneinheiten wurden soeben auf das ESCorp-Konto übertragen. Im Gegenzug haben wir dir die versprochenen 24 CHS gesendet.",

@@ -1086,6 +1086,15 @@ class TextEs /*implements mt.Protect*/ {//}
 		"mission_end_45" =>
 		"Bien hecho prisionero ::name::, hemos transferido a tu envoltorio el programa de síntesis de nuestro nuevo modelo de mina FORA 7R-Z. Será automáticamente sintetizada en un conglomerado cuando alcances una zona de perforación.",
 		"vig45" => "mines",
+
+		"mission_name_48" => "Una prueba de lealtad",
+		"mission_desc_48" => "<p>Hola prisionero ::name::. Hasta ahora has sido un recurso muy valioso para el ESCorp, pero tu próximo encargo es muy peligroso. Para asegurarnos de que eres el indicado, te pediremos que alcances un total de 150 zonas completadas, para demostrar tu lealtad interminable al ESCorp. Nos pondremos en contacto si lo consigues.</p>",
+		"mission_end_48" => "<p>Enhorabuena, prisionero. Mantente a la espera de un mensaje prioritario de nuestro jefe de operaciones especiales, el general Durand</p>",
+
+		"mission_name_49" => "Una prueba de valentía",
+		"mission_desc_49" => "<p>Hola camarada ::name::. Hasta ahora has sido un elemento esencial de la causa del FURI, pero tu próximo encargo es muy peligroso. Para asegurarnos de que eres el indicado, te pediremos que alcances un total de 150 liberaciones de prisioneros, para demostrar tu valentía interminable al impulsar nuestra lucha. Nos pondremos en contacto si lo consigues.</p>",
+		"mission_end_49" => "<p>¡Bien hecho, camarada! Nuestro líder desea hablar contigo directamente sobre tu nuevo encargo.</p>",
+
 		"mission_name_X" => "La carrera del mineral",
 		"mission_desc_X" =>
 		"La realización del proyecto Beridim-7VX reclama muchos más recursos de lo previsto. El ESCorp está siendo muy solicitado y debe acelerar su producción de minerales. Prometemos al primer detenido que consiga 200 unidades de mineral una prima excepcional de 24 cápsulas de hidrógeno sólidas.",

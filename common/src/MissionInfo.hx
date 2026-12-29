@@ -22,6 +22,8 @@ class MissionInfo { // }
 	public inline static var GOT_MINERAI = 7;
 	public inline static var NOT_ITEM = 8;
 	public inline static var IS_LEVEL = 9;
+	public inline static var IS_FACTION = 10; // player.faction equals a[1] (1 ESCorp, 2 FURI)
+	public inline static var SPY_OFF = 11; // the spy flag is off
 
 	// ITEM STATUS
 	public inline static var INVISIBLE = 0; // NON-VISIBLE	/ NON-COLLECTABLE
@@ -712,6 +714,39 @@ class MissionInfo { // }
 			conditions: [[ENTER_ZONE, 180, -191, 6]],
 			startItem: [],
 			endItem: [[NEW_LIFE], [MINERAI, 1000], [SALMEEN, INVISIBLE]]
+		},
+		{ // 48 ESCORP - SPY INTRODUCTION: A TEST OF LOYALTY
+			name: "mission_name_48",
+			desc: "mission_desc_48",
+			end: "mission_end_48",
+			startConditions: [
+				[IS_FACTION, 1],
+				[GOT_MISSION, 36],
+				[GOT_MISSION, 45],
+				[GOT_MISSION, 42],
+				[GOT_MISSION, 38],
+				[GOT_MISSION, 37],
+				[SPY_OFF]
+			],
+			conditions: [[IS_LEVEL, 150]],
+			startItem: [],
+			endItem: []
+		},
+		{ // 49 FURI - SPY INTRODUCTION: A PROOF OF BRAVERY
+			name: "mission_name_49",
+			desc: "mission_desc_49",
+			end: "mission_end_49",
+			startConditions: [
+				[IS_FACTION, 2],
+				[GOT_MISSION, 34],
+				[GOT_MISSION, 40],
+				[GOT_MISSION, 39],
+				[GOT_MISSION, 23],
+				[SPY_OFF]
+			],
+			conditions: [[IS_LEVEL, 150]],
+			startItem: [],
+			endItem: []
 		},
 	];
 

@@ -1006,6 +1006,15 @@ class TextFr { // }
 		"mission_end_45" =>
 		"Félicitation détenu ::name::, nous avons transféré dans votre enveloppe le programme de synthèse de notre nouveau modèle de mine FORA 7R-Z. Elle sera automatiquement synthetisé sur un conglomérat à chacune de vos arrivée dans une zone de forage. ",
 		"vig45" => "mines",
+
+		"mission_name_48" => "Un test de loyauté",
+		"mission_desc_48" => "<p>Bonjour détenu ::name::. Vous avez été jusqu'à présent un atout très précieux pour l'ESCorp, mais votre prochaine mission est très dangereuse. Afin de nous assurer que vous êtes la bonne personne pour celle-ci, nous vous demanderons d'atteindre un total de 150 nettoyages de zone, pour prouver votre loyauté sans fin envers l'ESCorp. Nous reprendrons contact si vous y parvenez.</p>",
+		"mission_end_48" => "<p>Félicitations, détenu. Tenez-vous prêt pour un message prioritaire de notre chef des opérations spéciales, le général Durand</p>",
+
+		"mission_name_49" => "Une preuve de bravoure",
+		"mission_desc_49" => "<p>Bonjour compagnon ::name::. Vous avez été jusqu'à présent un élément essentiel de la cause du FURI, mais votre prochaine mission est très dangereuse. Afin de nous assurer que vous êtes la bonne personne pour celle-ci, nous vous demanderons d'atteindre un total de 150 libérations de détenus, pour prouver votre bravoure sans fin dans la poursuite de notre combat. Nous reprendrons contact si vous y parvenez.</p>",
+		"mission_end_49" => "<p>Bien joué, compagnon ! Notre chef souhaite vous parler directement de votre nouvelle mission.</p>",
+
 		"mission_name_X" => "La course au minerai",
 		"mission_desc_X" =>
 		"La réalisation du projet Beridim-7VX réclame beaucoup plus de ressources que prévu, L'ESCorp est sollicitée de toute part et doit accélérer sa production de minerai. Nous promettons donc au premier détenu ayant atteint les 200 unités de minerai une prime exceptionnelle de 24 capsules d'hydrogène solide.",

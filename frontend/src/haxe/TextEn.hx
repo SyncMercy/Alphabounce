@@ -1135,6 +1135,15 @@ Congratulations, prisoner ::name::, we have transferred the new FORA 7R-Z mine's
 
 
 
+
+	 "mission_name_48" => "A test of loyalty",
+	 "mission_desc_48" => "<p>Hello prisoner ::name::. You have been so far a very valuable asset to the ESCorp, but your next assignment is a very high-danger one. In order to make sure you are the right fit for it, we'll ask you to total 150 Zone cleanups, to prove your unending loyalty to ESCorp. We'll be in touch if you manage to do so.</p>",
+	 "mission_end_48" => "<p>Congratulations prisoner. Stand-by for a priority message from our Head of Special Operations, General Durand</p>",
+
+	 "mission_name_49" => "A proof of bravery",
+	 "mission_desc_49" => "<p>Hello comrade ::name::. You have been so far an essential element to the FURI cause, but your next assignment is a very high-danger one. In order to make sure you are the right fit for it, we'll ask you to total 150 Prisoner liberations, to prove your unending bravery in furthering our fight. We'll be in touch if you manage to do so.</p>",
+	 "mission_end_49" => "<p>Well done comrade! Our leader wishes to speak with you directly about your new assignment.</p>",
+
 	 "mission_name_X" => "The mineral race",
 	 "mission_desc_X" => "Our Beridim-7VX project seems to demand more resources than we thought, the ESCorp is being asked for on many sides and needs to increase its mineral production. The first prisoner who will reach 200 mineral units will get a 24 SHCs bonus.",
 	 "mission_end_X" => "Congratulations, the 200 mineral units have been transferred to the ESCorp's account. We have sent the 24 SHCs to your envelope.",
