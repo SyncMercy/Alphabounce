@@ -971,7 +971,7 @@ class TextFr { // }
 		"vig38" => "rose",
 		"mission_name_39" => "L'accelerateur syntrogènique",
 		"mission_desc_39" =>
-		"<p>Bonjour compagnon ::name::. Certains membres de la diaspora Karbonite de Nalikors nous ont expliqués que leur peuple maitrisait depuis longtemps <strong>la synthèse d'hydrogène</strong>. Peut etre pourrons-nous trouver un moyen de produire d'avantage d'hydrogène liquide si nous pouvons retrouver des informations sur cette technologie ?</p><p>Nous avons transféré vers votre enveloppe les positions de 8 asteroides de la ceinture de Karbonis, essayez de trouver des informations en les visitant tous.</p>",
+		"<p>Bonjour compagnon ::name::. Certains membres de la diaspora Karbonite de Nalikors nous ont expliqués que leur peuple maitrisait depuis longtemps <strong>la synthèse de minerais</strong>. Peut etre pourrons-nous trouver un moyen de générer des minerais si nous pouvons retrouver des informations sur cette technologie ?</p><p>Nous avons transféré vers votre enveloppe les positions de 8 asteroides de la ceinture de Karbonis, essayez de trouver des informations en les visitant tous.</p>",
 		"mission_end_39" => "Nous avons enfin tous les documents ! Revenez le plus rapidement possible vers <em>Nalikors</em> pour recevoir votre récompense !",
 		"vig39" => "syntro",
 		"mission_name_40" => "Holovan terre de Paix",

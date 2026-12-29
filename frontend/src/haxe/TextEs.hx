@@ -1042,7 +1042,7 @@ class TextEs /*implements mt.Protect*/ {//}
 		"vig38" => "rose",
 		"mission_name_39" => "El acelerador de Sintrógeno",
 		"mission_desc_39" => "
-		<p>Hola compañero ::name::. Algunos miembros de la diáspora Karbonite de Nalikors nos explicaron que su nación lleva controlando la <strong>síntesis de hidrógeno</strong> desde hace mucho tiempo. Quizás seamos capaces de encontrar los medios para producir más hidrógeno líquido si encontramos información sobre esta tecnología.</p>
+		<p>Hola compañero ::name::. Algunos miembros de la diáspora Karbonite de Nalikors nos explicaron que su nación lleva controlando la <strong>síntesis de minerales</strong> desde hace mucho tiempo. Quizás seamos capaces de encontrar los medios para generar algunos minerales si encontramos información sobre esta tecnología.</p>
 		<p>Hemos transferido a tu envoltorio la posición de 8 asteroides del cinturón de Karboni. Visítalos para encontrar información.</p>
 	",
 		"mission_end_39" => "¡Al fin obtuvimos todos los documentos! ¡Vuelve lo más pronto posible a Nalikor para recoger tu recompensa!",
