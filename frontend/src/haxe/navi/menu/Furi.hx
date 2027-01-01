@@ -47,7 +47,7 @@ class Furi extends navi.menu.People { // }
 		setText(str);
 
 		addBut(2, quit);
-		if (Cs.pi.missions[35] != null && Cs.pi.missions[35].status == 0)
+		if (Cs.pi.isMissionActive(MissionInfo.MISSION_FIGHT_FURI))
 			addBut(3, betray);
 	}
 

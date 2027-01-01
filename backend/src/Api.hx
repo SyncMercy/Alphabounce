@@ -300,15 +300,85 @@ class Api implements IJSAsync {
 		return changed;
 	}
 
-	@:jsasync static function ensureLevelMission(player:PlayerInfo):Promise<Bool> {
-		if (player.levelMission != null || player.faction <= 0)
+	static function isHouseDone(player:PlayerInfo, x:Int, y:Int):Bool {
+		if (player.houseDone == null)
 			return false;
-		if (player.faction == 1 && player.missions[1].status != 1)
+		for (pos in player.houseDone)
+			if (pos[0] == x && pos[1] == y)
+				return true;
+		return false;
+	}
+
+	static function markHouseDone(player:PlayerInfo, x:Int, y:Int) {
+		if (player.houseDone == null)
+			player.houseDone = [];
+		if (!isHouseDone(player, x, y))
+			player.houseDone.push([x, y]);
+	}
+
+	@:jsasync static function finishWarp(player:PlayerInfo, uid:String):Promise<PlayerInfo> {
+		player.tasks = [];
+		var wrapChanged = checkTravels(player);
+		wrapChanged = player.checkMission() || wrapChanged;
+		wrapChanged = ensureLevelMission(player).jsawait() || wrapChanged;
+		if (wrapChanged)
+			writeUserInfos(player).jsawait();
+		return getUserInfos(uid).jsawait();
+	}
+
+	@:jsasync static function applyNightmareReset(player:PlayerInfo, uid:String, itemId:Int):Promise<PlayerInfo> {
+		var savedPid = player.pid;
+		var savedNick = player.nick;
+		var savedAdmin = player.flAdmin;
+		var savedEditor = player.flEditor;
+		var savedCreatedAt = player.createdAt;
+		var savedChs = player.chs;
+		player.setToDefault();
+		player.pid = savedPid;
+		player.nick = savedNick;
+		player.flAdmin = savedAdmin;
+		player.flEditor = savedEditor;
+		player.createdAt = savedCreatedAt;
+		player.addItem(MissionInfo.MODE_DIF);
+		if (itemId != null && itemId != MissionInfo.MODE_DIF)
+			player.addItem(itemId);
+		player.chs = savedChs;
+		player.minerai = 2000;
+		player.checkMission();
+		RedisClient.set('alphabounce:level:user:$uid', Serializer.run(new StringMap<Int>())).jsawait();
+		writeUserInfos(player).jsawait();
+		return getUserInfos(uid).jsawait();
+	}
+
+	@:jsasync static function applyEarthReturn(player:PlayerInfo, uid:String, itemId:Int):Promise<PlayerInfo> {
+		setPlayerPosition(player, PlayerInfo.DEFAULT_X, PlayerInfo.DEFAULT_Y).jsawait();
+		if (itemId != null) {
+			if (itemId == MissionInfo.EARTH_PASS && !player.gotItem(MissionInfo.EARTH_PASS)) {
+				player.engine++;
+				player.radar++;
+			}
+			player.addItem(itemId);
+		}
+		var earthSquares = ZoneInfo.getSquares(ZoneInfo.EARTH).length;
+		if (player.comp[ZoneInfo.EARTH] == null || player.comp[ZoneInfo.EARTH] < earthSquares)
+			player.comp[ZoneInfo.EARTH] = earthSquares;
+		player.tasks = [];
+		checkTravels(player);
+		player.checkMission();
+		ensureLevelMission(player).jsawait();
+		writeUserInfos(player).jsawait();
+		return getUserInfos(uid).jsawait();
+	}
+
+	@:jsasync static function ensureLevelMission(player:PlayerInfo):Promise<Bool> {
+		if (player.levelMission != null || player.faction <= MissionInfo.FACTION_FUGITIVE)
+			return false;
+		if (player.faction == MissionInfo.FACTION_ESCORP && !player.isMissionDone(1))
 			return false;
 		player.levelMission = createLevelMission(player.faction, player.rank).jsawait();
 		var m = player.levelMission;
-		var t:_LogData = { // for the log
-			_id: player.faction == 1 ? 1000 : 1001,
+		var t:_LogData = {
+			_id: player.faction == MissionInfo.FACTION_ESCORP ? 1000 : 1001,
 			_status: 0,
 			_timestamp: m.timestamp,
 			_data: [
@@ -350,11 +420,7 @@ class Api implements IJSAsync {
 			case _PlayLander(x, y):
 				trace('Start lander: $x $y');
 				var hasMineral = !isLanderDepleted(player, x, y).jsawait();
-				var visited = false;
-				for (p in (player.houseDone != null ? player.houseDone : []))
-					if (p[0] == x && p[1] == y)
-						visited = true;
-				_ServerResponse._ConfirmLander(hasMineral, 0, visited);
+				_ServerResponse._ConfirmLander(hasMineral, 0, isHouseDone(player, x, y));
 			case _EndLander(victory, mineral, missiles, caps, itemId, travel, flMarkHouse):
 				trace('End lander ${player.x} ${player.y}: victory=$victory minerals=$mineral');
 				if (mineral > 0) {
@@ -367,7 +433,7 @@ class Api implements IJSAsync {
 				}
 				player.missile = missiles;
 				if (caps > 0)
-					player.minerai += caps * 20;
+					player.minerai += caps * MissionInfo.CHS_MINERAL_VALUE;
 				if (itemId != null)
 					player.addItem(itemId);
 				if (travel != null) {
@@ -383,16 +449,8 @@ class Api implements IJSAsync {
 						],
 					});
 				}
-				if (flMarkHouse) {
-					if (player.houseDone == null)
-						player.houseDone = [];
-					var done = false;
-					for (p in player.houseDone)
-						if (p[0] == player.x && p[1] == player.y)
-							done = true;
-					if (!done)
-						player.houseDone.push([player.x, player.y]);
-				}
+				if (flMarkHouse)
+					markHouseDone(player, player.x, player.y);
 				player.tasks = [];
 				checkTravels(player);
 				player.checkMission();
@@ -484,13 +542,7 @@ class Api implements IJSAsync {
 								var np = a[(id + 1) % 2];
 								trace('Warp to ${np[0]} ${np[1]}');
 								setPlayerPosition(player, np[0], np[1]).jsawait();
-								player.tasks = [];
-								var wrapChanged = checkTravels(player);
-								wrapChanged = player.checkMission() || wrapChanged;
-								wrapChanged = ensureLevelMission(player).jsawait() || wrapChanged;
-								if (wrapChanged)
-									writeUserInfos(player).jsawait();
-								player = getUserInfos(uid).jsawait();
+								player = finishWarp(player, uid).jsawait();
 								var levelInfos:StringMap<Int> = getLevelMap(uid).jsawait();
 								if (levelInfos.get('${np[0]},${np[1]}') == null) {
 									levelInfos.set('${np[0]},${np[1]}', 1);
@@ -505,59 +557,16 @@ class Api implements IJSAsync {
 				} else if (player.gotItem(MissionInfo.RETROFUSER)) {
 					trace('Retrofuser warp to ${PlayerInfo.DEFAULT_X} ${PlayerInfo.DEFAULT_Y}');
 					setPlayerPosition(player, PlayerInfo.DEFAULT_X, PlayerInfo.DEFAULT_Y).jsawait();
-					player.tasks = [];
-					var wrapChanged = checkTravels(player);
-					wrapChanged = player.checkMission() || wrapChanged;
-					wrapChanged = ensureLevelMission(player).jsawait() || wrapChanged;
-					if (wrapChanged)
-						writeUserInfos(player).jsawait();
-					player = getUserInfos(uid).jsawait();
+					player = finishWarp(player, uid).jsawait();
 				}
 
 				_ServerResponse._SetInfos(getEncodedUserInfos(player).jsawait(), null, 0);
 			case _EndStory(choice, itemId):
 				trace('End story: choice=$choice itemId=$itemId');
-				if (choice == 0) {
-					var savedPid = player.pid;
-					var savedNick = player.nick;
-					var savedAdmin = player.flAdmin;
-					var savedEditor = player.flEditor;
-					var savedCreatedAt = player.createdAt;
-					var savedChs = player.chs;
-					player.setToDefault();
-					player.pid = savedPid;
-					player.nick = savedNick;
-					player.flAdmin = savedAdmin;
-					player.flEditor = savedEditor;
-					player.createdAt = savedCreatedAt;
-					player.addItem(MissionInfo.MODE_DIF);
-					if (itemId != null && itemId != MissionInfo.MODE_DIF)
-						player.addItem(itemId);
-					player.chs = savedChs;
-					player.minerai = 2000;
-					player.checkMission();
-					RedisClient.set('alphabounce:level:user:$uid', Serializer.run(new StringMap<Int>())).jsawait();
-					writeUserInfos(player).jsawait();
-					player = getUserInfos(uid).jsawait();
-				} else if (choice == 1) {
-					setPlayerPosition(player, PlayerInfo.DEFAULT_X, PlayerInfo.DEFAULT_Y).jsawait();
-					if (itemId != null) {
-						if (itemId == MissionInfo.EARTH_PASS && !player.gotItem(MissionInfo.EARTH_PASS)) {
-							player.engine++;
-							player.radar++;
-						}
-						player.addItem(itemId);
-					}
-					var earthSquares = ZoneInfo.getSquares(ZoneInfo.EARTH).length;
-					if (player.comp[ZoneInfo.EARTH] == null || player.comp[ZoneInfo.EARTH] < earthSquares)
-						player.comp[ZoneInfo.EARTH] = earthSquares;
-					player.tasks = [];
-					checkTravels(player);
-					player.checkMission();
-					ensureLevelMission(player).jsawait();
-					writeUserInfos(player).jsawait();
-					player = getUserInfos(uid).jsawait();
-				}
+				if (choice == 0)
+					player = applyNightmareReset(player, uid, itemId).jsawait();
+				else if (choice == 1)
+					player = applyEarthReturn(player, uid, itemId).jsawait();
 				_ServerResponse._SetInfos(getEncodedUserInfos(player, uid).jsawait(), null, 0);
 			default:
 				"?";
