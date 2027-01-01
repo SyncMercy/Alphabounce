@@ -860,8 +860,8 @@ class MissionInfo { // }
 			{x: -295, y: -142, fam: 8}, // EARTH MAP 40 - VOLCER
 			{x: -345, y: 359, fam: 8}, // EARTH MAP 41 - BALMANCH
 
-			{x: null, y: null, fam: 0}, // EARTH_PASS
-			{x: null, y: null, fam: 0}, // MODE_DIF
+			{x: null, y: null, fam: 0},
+			{x: null, y: null, fam: 0},
 		]);
 
 		ITEMS = a;

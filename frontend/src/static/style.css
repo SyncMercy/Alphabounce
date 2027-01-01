@@ -216,16 +216,11 @@ body #etwinFooter {
     color: #c1cef4;
 }
 
-/*** RESPONSIVE GAME WINDOW (see responsive.js) ***/
-/* Scale the fixed-size window as a whole. CSS zoom keeps layout and pointer
-   coordinates consistent, unlike transform: scale(). */
 #center,
 #pop .layout {
     zoom: var(--ab-scale, 1);
 }
 
-/* When scaled, let the background area grow with the window so the footer is
-   pushed below it, and keep the bottom line at the bottom of that area. */
 html.ab-scaled #site,
 html.ab-scaled #siteBg {
     height: auto;

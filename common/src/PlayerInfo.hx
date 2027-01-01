@@ -239,7 +239,7 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 		houseDone = [];
 		tasks = [];
 		explo = 0;
-		createdAt = Math.floor(Date.now().getTime() / 1000); // seconds: the save codec stores integers as 32-bit
+		createdAt = Math.floor(Date.now().getTime() / 1000);
 
 		checkMission();
 	}
@@ -258,7 +258,7 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 
 		if (version < 3) { // createdAt field created
 			// Real creation date is unknown for pre-existing accounts, best effort: use migration time.
-			createdAt = Math.floor(Date.now().getTime() / 1000); // seconds: the save codec stores integers as 32-bit
+			createdAt = Math.floor(Date.now().getTime() / 1000);
 		}
 
 		version = LATEST_VERSION;

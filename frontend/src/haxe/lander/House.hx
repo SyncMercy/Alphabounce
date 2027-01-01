@@ -196,7 +196,6 @@ class House { // }
 				initAlien();
 		}
 
-		// MASK: erase the house exterior cutout from the foreground texture so interior + hero + alien are visible
 		if (cutTex == null && game.bmpForegroundPx != null && game.bmpForegroundSprite != null) {
 			var mp = getMaskPx();
 			var shellCut = getShellPx();
@@ -211,9 +210,6 @@ class House { // }
 				for (u in 0...MASK_W) {
 					if (mp.getPixelAlpha(u, v) < 20)
 						continue;
-					// Frame 4's mask sticks out past the shell on the entrance side
-					// (a diagonal wedge over the grass). Erasing those foreground pixels
-					// cuts the grass, and the foreground glow draws that diagonal edge black.
 					if (shellCut.getPixelAlpha(u, v) < 20)
 						continue;
 					var fx = x + sx * (u - ANCHOR_X);
@@ -226,8 +222,6 @@ class House { // }
 					cutPixels[idx + 3] = 0;
 				}
 			}
-			// Ground is composited over the house shell, so the buried back-wall ends disappear.
-			// When inside, paint the shell (down to the interior floor) back on top of the ground.
 			var sp = getShellPx();
 			var shellPixels = sp.getPixels();
 			for (v in 0...MASK_H) {
@@ -237,8 +231,6 @@ class House { // }
 				if (fy < 0 || fy >= fh)
 					continue;
 				for (u in 0...MASK_W) {
-					// Only the buried back wall (sprite left). The entrance sill is on the right
-					// and painting the shell there leaves a cream rectangle under the doorway.
 					if (u >= ANCHOR_X)
 						continue;
 					var si = (v * MASK_W + u) * 4;
@@ -265,10 +257,6 @@ class House { // }
 
 
 	function fillEntranceNotch() {
-		// The interior art has a rectangular notch at the bottom of the entrance wall
-		// (rows 84-87, columns 156-163). The cutout mask does not cover it, so the ground
-		// stored in the decor bitmap shows through as a step. Paint the notch on the decor,
-		// behind the erased foreground, so the foreground glow does not outline a patch.
 		if (game.bmpDecor == null)
 			return;
 		var decor = BmpTextureHelper.getASprite("mcHouse");
@@ -302,8 +290,6 @@ class House { // }
 	var entranceCover:display.ASprite;
 
 	function coverEntranceGlow() {
-		// The foreground glow darkens the vertical cut edge at the bottom of the right entrance.
-		// Cover that 1px glow line with interior brown on a layer above the foreground.
 		if (entranceCover != null)
 			return;
 		var gfx2 = new pixi.core.graphics.Graphics();
@@ -315,7 +301,6 @@ class House { // }
 		var spr = new pixi.core.sprites.Sprite(rt);
 		entranceCover = game.bdm.empty(lander.Game.DP_DRONES);
 		entranceCover.addChild(spr);
-		// Black glow line sits at the inner corner of the entrance step.
 		var u = 155;
 		var v = 85;
 		entranceCover._x = x + sx * (u - ANCHOR_X);
@@ -426,14 +411,12 @@ class House { // }
 	}
 
 	public function initAlien() {
-		// Never stack a second NPC or a second dialog button if the house is activated again.
 		if (mcAlien != null)
 			return;
 		mcAlien = game.bdm.attach("landerAlien", lander.Game.DP_HERO);
 		mcAlien.anchor.set(0.5, 1);
 		navi.menu.Shop.initAlien(mcAlien, seed.clone());
 		mcAlien._x = x + (eventSeed.rand() * 2 - 1) * 30;
-		// Stand on the dug interior floor (same level as the hero's feet), not the pre-dig ground line.
 		mcAlien._y = game.getGround(Std.int(mcAlien._x));
 		mcAlien._xscale = sx * 100;
 		navi.Map.me.removeMenu(0);

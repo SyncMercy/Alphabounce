@@ -86,7 +86,6 @@ class People extends navi.Menu { // }
 			mc._x = x;
 			x += mc._width + 10;
 		}
-		// Empty containers keep the default _width (17), so measure the buttons themselves.
 		var total = x - 10;
 		if (total < 0)
 			total = 0;
