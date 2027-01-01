@@ -1,5 +1,7 @@
 # AlphaBounce
 
+See [CHANGELOG.md](CHANGELOG.md) for everything that changed in this version of the game.
+
 ## Requirements
 
 - Haxe 4.3.7
