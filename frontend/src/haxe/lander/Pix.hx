@@ -31,27 +31,31 @@ class Pix { // }
 	}
 
 	// STATIC TOOLS
-	static public function movePoint(p:Pix, sens) {
-		var fwd = Cs.getDir(p.gid - sens);
-		var d = Cs.DIR[fwd];
-		var gd = Cs.DIR[p.gid];
-		var nx = p.x + d[0];
-		var ny = p.y + d[1];
-		if (!isFree(nx, ny)) {
-			p.gid = fwd;
-			movePoint(p, sens);
-		} else {
-			var gx = nx + gd[0];
-			var gy = ny + gd[1];
-			if (isFree(gx, gy)) {
-				p.x = gx;
-				p.y = gy;
-				p.gid = Cs.getDir(p.gid + sens);
-			} else {
-				p.x = nx;
-				p.y = ny;
+	static public function movePoint(p:Pix, sens):Bool {
+		var initialGid = p.gid;
+		for (attempt in 0...4) {
+			var fwd = Cs.getDir(p.gid - sens);
+			var d = Cs.DIR[fwd];
+			var gd = Cs.DIR[p.gid];
+			var nx = p.x + d[0];
+			var ny = p.y + d[1];
+			if (isFree(nx, ny)) {
+				var gx = nx + gd[0];
+				var gy = ny + gd[1];
+				if (isFree(gx, gy)) {
+					p.x = gx;
+					p.y = gy;
+					p.gid = Cs.getDir(p.gid + sens);
+				} else {
+					p.x = nx;
+					p.y = ny;
+				}
+				return true;
 			}
+			p.gid = fwd;
 		}
+		p.gid = initialGid;
+		return false;
 	}
 
 	public function getNormal(?p:Pix, ?range) {
