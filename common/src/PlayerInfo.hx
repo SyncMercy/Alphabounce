@@ -318,6 +318,14 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 		return n == MissionInfo.COLLECTED || n == MissionInfo.COLLECTED_INV;
 	}
 
+	public function isMissionActive(id:Int):Bool {
+		return missions != null && missions[id] != null && missions[id].status == MissionInfo.STATUS_ACTIVE;
+	}
+
+	public function isMissionDone(id:Int):Bool {
+		return missions != null && missions[id] != null && missions[id].status == MissionInfo.STATUS_DONE;
+	}
+
 	public function getPlayerRank() {
 		var requiredCompletedMissionPerRank = [0, 1, 3, 6, 10, 20, 40, 70, 100, 200, 500, 1000, 1500];
 		var foundRank = 0;
@@ -562,16 +570,16 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 				missions[a[1]].timestamp = -1;
 			case MissionInfo.ENABLE_LEVEL_MISSIONS:
 				if (!gotItem(MissionInfo.EVASION)) {
-					faction = 1;
+					faction = MissionInfo.FACTION_ESCORP;
 					levelMission = null;
 				}
 			case MissionInfo.ENABLE_REBEL_MISSIONS:
-				if (faction != 2)
+				if (faction != MissionInfo.FACTION_FURI)
 					rank = 0;
-				faction = 2;
+				faction = MissionInfo.FACTION_FURI;
 				levelMission = null;
 			case MissionInfo.DISABLE_LEVEL_MISSIONS:
-				faction = 0;
+				faction = MissionInfo.FACTION_FUGITIVE;
 				rank = 0;
 				levelMission = null;
 			default:

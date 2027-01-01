@@ -29,6 +29,18 @@ class MissionInfo { // }
 	public inline static var COLLECTED = 2; // COLLECTED
 	public inline static var COLLECTED_INV = 3; // COLLECTED BUT NOT VISIBLE
 	public inline static var TRIGGER = 4; // NON-VISIBLE	/ AUTO-COLLECTABLE / NO INV
+
+	public inline static var STATUS_CANCELED = -2;
+	public inline static var STATUS_LOCKED = -1;
+	public inline static var STATUS_ACTIVE = 0;
+	public inline static var STATUS_DONE = 1;
+	public inline static var FACTION_FUGITIVE = 0;
+	public inline static var FACTION_ESCORP = 1;
+	public inline static var FACTION_FURI = 2;
+	public inline static var MISSION_STAR_DUST = 16;
+	public inline static var MISSION_FUGITIVE = 28;
+	public inline static var MISSION_SALMEEN_2 = 30;
+	public inline static var MISSION_FIGHT_FURI = 35;
 	public inline static var SURPRISE = 5; // NON-VISIBLE	/ COLLECTABLE / INV
 	public inline static var GROUND = 6;
 
