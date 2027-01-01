@@ -1138,7 +1138,6 @@ Congratulations, prisoner ::name::, we have transferred the new FORA 7R-Z mine's
 	 "mission_name_X" => "The mineral race",
 	 "mission_desc_X" => "Our Beridim-7VX project seems to demand more resources than we thought, the ESCorp is being asked for on many sides and needs to increase its mineral production. The first prisoner who will reach 200 mineral units will get a 24 SHCs bonus.",
 	 "mission_end_X" => "Congratulations, the 200 mineral units have been transferred to the ESCorp's account. We have sent the 24 SHCs to your envelope.",
-// inventory tooltips (player page, from merge request !35)
 		"inv_extra_life" => " extra life",
 		"inv_extra_lifes" => " extra lives",
 		"inv_missile_head_0_title" => "Standard missile",
@@ -1237,7 +1236,6 @@ Congratulations, prisoner ::name::, we have transferred the new FORA 7R-Z mine's
 		"inv_gadget_crystal_title" => "Pink crystals",
 		"inv_gadget_crystal_desc" => "The inside of the crystal seems to throb; you have ::n::/5",
 
-		// planets tooltips
 		"inv_exploring" => "Planet being explored.",
 		"inv_planet_lore_0" => "Rocky planet with strong parasite molecular activity. A former Zonkerian colony, it holds a multitude of ruins, mostly located in the planet's southern hemisphere.",
 		"inv_planet_lore_1" => "Planet with characteristics close to Earth's. A standard terraforming process was recently launched on Soupaline by the ESCorp in order to establish a drilling colony there in the near future.",
@@ -1262,7 +1260,6 @@ Congratulations, prisoner ::name::, we have transferred the new FORA 7R-Z mine's
 		"inv_planet_lore_21" => "Spiny-limestone planet of the vocerone type. The high starch saturation of the atmosphere led to the proliferation of orbital hazelnuts. Today only the most experienced pilots can fly over Balmanch without risking an immediate crash.",
 		"inv_planet_lore_22" => "Gaseous planet. The implosion of Folket's core more than twenty thousand years ago caused a perpetual vaporization of the chlorinated clays of its soil. The very high acidity of the surface layers prevents envelopes without sufficient armor from reaching its center.",
 
-		// player page card
 		"user_prisoner_since" => "Prisoner for:",
 		"user_day" => "day",
 		"user_days" => "days",

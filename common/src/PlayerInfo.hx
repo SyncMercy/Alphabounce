@@ -239,7 +239,7 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 		houseDone = [];
 		tasks = [];
 		explo = 0;
-		createdAt = Math.floor(Date.now().getTime() / 1000); // seconds: the save codec stores integers as 32-bit
+		createdAt = Math.floor(Date.now().getTime() / 1000);
 
 		checkMission();
 	}
@@ -258,7 +258,7 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 
 		if (version < 3) { // createdAt field created
 			// Real creation date is unknown for pre-existing accounts, best effort: use migration time.
-			createdAt = Math.floor(Date.now().getTime() / 1000); // seconds: the save codec stores integers as 32-bit
+			createdAt = Math.floor(Date.now().getTime() / 1000);
 		}
 
 		version = LATEST_VERSION;
@@ -434,9 +434,6 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 		return p;
 	}
 
-	// Players who completed Salmeen Step 2 before it stopped sacrificing an envelope
-	// lost one spare envelope. If Mission 30 is done and the Interstellar Bank
-	// spare-envelope flag (LIFE_TODO) is unset, restore that envelope once.
 	public function compensateSalmeenEnvelope():Bool {
 		if (missions == null || missions[30] == null || missions[30].status != 1)
 			return false;
@@ -447,10 +444,6 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 		return true;
 	}
 
-	// Players who completed Star Dust (mission 16) before it granted the third
-	// envelope extension received the editor icon (item 70) instead. If mission 16
-	// is done and either the editor icon is still owned or the third extension
-	// (item 111) is missing, swap the editor icon for the extension once.
 	public function migrateStarDustExtension():Bool {
 		if (missions == null || missions[16] == null || missions[16].status != 1)
 			return false;

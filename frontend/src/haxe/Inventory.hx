@@ -23,10 +23,6 @@ class Inventory {
 
 		viewEl = js.Browser.document.getElementById("inventory");
 		var view = cast viewEl;
-		// The page zooms the 460x320 canvas (up to 1.5x) and the screen may use a
-		// device pixel ratio above 1. Render at the physical pixel density so the
-		// browser does not upscale a 1x bitmap, which blurred every icon.
-		// autoDensity keeps the canvas laid out at 460x320 CSS px.
 		appliedResolution = targetResolution();
 		app = new pixi.core.Application({
 			width: 460,
@@ -68,8 +64,6 @@ class Inventory {
 		var padCenterX = 53.5;
 		var padTopY = 2.0;
 
-		// Inventory-only pad scale: each owned envelope extension fills one notch of mcShade.
-		// Gameplay pad width stays on Cs.pi.getRay().
 		var extensions = 0;
 		if (Cs.pi.gotItem(MissionInfo.EXTENSION))
 			extensions++;
@@ -378,8 +372,6 @@ class Inventory {
 		// Same formula/seed as the real Earth placement in navi/Map.hx's
 		// setInfos()
 		// TODO factor this code into a common function
-		// The original inventory SWF never shifts the seed in Nightmare mode, so the
-		// completed PID map keeps showing the same coordinates as in Normal mode.
 		var coordSeed = new mt.Rand(Std.parseInt(Cs.pi.pid));
 		var ray = 1500 + coordSeed.random(500);
 		var ex = coordSeed.random(ray) * (coordSeed.random(2) * 2 - 1);
@@ -758,7 +750,6 @@ class Inventory {
 	static var appliedResolution:Float = 1;
 	static var watchingScale = false;
 
-	/** Physical pixels per inventory pixel: page zoom times device pixel ratio. */
 	static function targetResolution():Float {
 		var px = js.Browser.window.devicePixelRatio;
 		if (px == null || !(px >= 1))
@@ -770,39 +761,28 @@ class Inventory {
 			if (!Math.isNaN(parsed) && parsed > 0)
 				scale = parsed;
 		}
-		// Below 1x the canvas is shrunk by the browser, so native resolution is enough.
 		return Math.max(1, scale * px);
 	}
 
-	/** Re-render the inventory when the zoom or pixel density changes. */
 	static function watchScale() {
 		if (watchingScale)
 			return;
 		watchingScale = true;
 		var refresh = function() {
-			// responsive.js updates data-ab-scale on the next animation frame.
 			js.Browser.window.requestAnimationFrame(function(_) {
 				js.Browser.window.requestAnimationFrame(function(_) {
 					if (app == null || viewEl == null)
 						return;
-					// The section was rebuilt and replaced the canvas.
 					if (app.view != viewEl || !js.Browser.document.body.contains(cast viewEl))
 						return;
 					var res = targetResolution();
 					if (Math.abs(res - appliedResolution) > 0.01) {
-						// Resize the existing renderer instead of rebuilding it, so the
-						// canvas, sprites and pointer handlers stay in place.
 						appliedResolution = res;
 						var renderer:Dynamic = app.renderer;
 						renderer.resolution = res;
 						renderer.resize(460, 320);
-						// The interaction manager keeps the resolution it was created with,
-						// so sync it or hover hit-testing drifts after a resolution change.
 						if (renderer.plugins != null && renderer.plugins.interaction != null)
 							renderer.plugins.interaction.resolution = res;
-						// Pixi rounds the backing store to whole pixels and derives the CSS
-						// size from it, which can drift by a fraction of a pixel. Pin the
-						// layout size so pointer mapping stays exact.
 						app.view.style.width = "460px";
 						app.view.style.height = "320px";
 						sharpenDetails(root, res);
@@ -816,10 +796,6 @@ class Inventory {
 			vv.addEventListener("resize", function(_) refresh());
 	}
 
-	/**
-	 * Text glyphs and glow filters are rasterized into their own textures at
-	 * resolution 1 by default, so match them to the renderer resolution.
-	 */
 	static function sharpenDetails(node:pixi.core.display.DisplayObject, res:Float) {
 		if (Std.isOfType(node, pixi.core.text.Text)) {
 			var t:pixi.core.text.Text = cast node;
@@ -848,8 +824,6 @@ class Inventory {
 		a._y = y;
 		root.addChild(a);
 
-		// Inventory PNGs are rasterized from the original Flash vectors at 3x so
-		// they stay crisp under 1.5x page zoom and HiDPI displays.
 		(untyped Texture).fromURL('images_inv/$folder/$frame.png?v=${SpriteData.spriteVersion}', {resolution: 3}).then((texture:Texture) -> {
 			a.load(texture);
 		});

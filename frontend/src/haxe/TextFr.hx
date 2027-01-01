@@ -1011,7 +1011,6 @@ class TextFr { // }
 		"La réalisation du projet Beridim-7VX réclame beaucoup plus de ressources que prévu, L'ESCorp est sollicitée de toute part et doit accélérer sa production de minerai. Nous promettons donc au premier détenu ayant atteint les 200 unités de minerai une prime exceptionnelle de 24 capsules d'hydrogène solide.",
 		"mission_end_X" =>
 		"Félicitations,  Les 200 unités de minerai viennent d'être transférées vers le compte de l'ESCorp. Nous avons envoyé les 24 CHS vers votre enveloppe.",
-		// inventory tooltips
 		"inv_extra_life" => " vie supplémentaire",
 		"inv_extra_lifes" => " vies supplémentaires",
 		"inv_missile_head_0_title" => "Missile standard",
@@ -1113,7 +1112,6 @@ class TextFr { // }
 		"inv_gadget_crystal_title" => "Crystaux roses",
 		"inv_gadget_crystal_desc" => "L'interieur du crystal semble palpiter, vous en possédez ::n::/5",
 
-		// planets tooltips
 		"inv_exploring" => "Planète en cours d'exploration.",
 		"inv_planet_lore_0" => "Planète rocheuse a forte activité moléculaire parasite. Ancienne colonie des Zonkerien elle abrite une multitude de ruines essentiellement localisées dans l'hémisphère sud de la planète.",
 		"inv_planet_lore_1" => "Planète aux caractéristiques proches de la terre. Un processus de terra-formation standard a récemment été lancée sur Soupaline par l'ESCorp afin d'y établir dans un futur proche une colonie de forage.",
@@ -1138,7 +1136,6 @@ class TextFr { // }
 		"inv_planet_lore_21" => "Planète épino-calcaire de type vocerone. La forte saturation en amidon de l'atmosphere a entrainé la prolifération de noisette-orbitales. Aujourd'hui seuls les pilotes les plus experimentés peuvent survoler Balmanch sans risquer un crash immédiat.",
 		"inv_planet_lore_22" => "Planète gazeuse. L'implosion du coeur de Folket il y a plus de vingt-mille ans a entrainé une vaporisation perpetuelle des argiles chlorés de son sol. Une tres forte acidité des nappes de surfaces empeche les enveloppes non équipés d'un blindage suffisant d'atteindre son centre.",
 
-		// player page card
 		"user_prisoner_since" => "Détenu depuis :",
 		"user_day" => "jour",
 		"user_days" => "jours",

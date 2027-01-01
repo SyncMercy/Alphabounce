@@ -185,7 +185,6 @@ class Pad extends PadSkin { // }
 
 		incFuel(-fuelConsume * mt.Timer.tmod);
 
-		// PARTS (rate-limited to original 40 fps)
 		sparkAcc += f;
 		var count = Math.floor(sparkAcc);
 		if (count > 2) {

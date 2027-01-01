@@ -1055,7 +1055,6 @@ class TextDe /*implements mt.Protect*/ {//}
 	 "mission_name_X" => "Der Mineralienwettlauf",
 	 "mission_desc_X" => "Die Umsetzung unseres Projekts Beridim-7VX erfordert weitaus mehr Ressourcen als ursprünglich veranschlagt wurde. Die ESCorp wird von Anfragen überhäuft und muss dementsprechend seine Mineralienproduktion erhöhen. Wir verschenken 24 Kapseln soliden Wasserstoffs an den ersten Gefangenen, der es schafft, 200 Mineralieneinheiten einzusammeln.",
 	 "mission_end_X" => "Herzlichen Glückwunsch, die von dir eingesammelten 200 Mineralieneinheiten wurden soeben auf das ESCorp-Konto übertragen. Im Gegenzug haben wir dir die versprochenen 24 CHS gesendet.",
-// inventory tooltips (player page, from merge request !35)
 		"inv_extra_life" => " zusätzliches Leben",
 		"inv_extra_lifes" => " zusätzliche Leben",
 		"inv_missile_head_0_title" => "Standardrakete",
@@ -1154,7 +1153,6 @@ class TextDe /*implements mt.Protect*/ {//}
 		"inv_gadget_crystal_title" => "Rosa Kristalle",
 		"inv_gadget_crystal_desc" => "Das Innere des Kristalls scheint zu pulsieren; du besitzt ::n::/5",
 
-		// planets tooltips
 		"inv_exploring" => "Planet wird gerade erkundet.",
 		"inv_planet_lore_0" => "Felsiger Planet mit starker parasitärer Molekülaktivität. Als ehemalige zonkerianische Kolonie birgt er eine Vielzahl von Ruinen, die sich hauptsächlich auf der Südhalbkugel des Planeten befinden.",
 		"inv_planet_lore_1" => "Planet mit erdähnlichen Eigenschaften. Die ESCorp hat kürzlich ein standardmäßiges Terraforming auf Soupaline gestartet, um dort in naher Zukunft eine Bohrkolonie zu errichten.",
@@ -1179,7 +1177,6 @@ class TextDe /*implements mt.Protect*/ {//}
 		"inv_planet_lore_21" => "Dornig-kalkiger Planet vom Typ Vocerone. Die starke Stärkesättigung der Atmosphäre führte zur Vermehrung orbitaler Haselnüsse. Heute können nur die erfahrensten Piloten Balmanch überfliegen, ohne einen sofortigen Absturz zu riskieren.",
 		"inv_planet_lore_22" => "Gasplanet. Die Implosion des Kerns von Folket vor mehr als zwanzigtausend Jahren führte zu einer ständigen Verdampfung der chlorierten Tone seines Bodens. Die sehr hohe Säure der Oberflächenschichten hindert Raumschiffe ohne ausreichende Panzerung daran, sein Zentrum zu erreichen.",
 
-		// player page card
 		"user_prisoner_since" => "Gefangener seit:",
 		"user_day" => "Tag",
 		"user_days" => "Tagen",
