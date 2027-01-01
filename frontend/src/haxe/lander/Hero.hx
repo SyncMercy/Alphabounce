@@ -177,7 +177,13 @@ class Hero extends lander.pix.Phys { // }
 			p.y = (y - sa * ec) - Math.sin(a) * d;
 			p.vx = vx - ca * sp;
 			p.vy = vy - sa * sp;
-			// p.root.smc._x = d;
+			// The original particle clip had a child named smc, offset by d along its
+			// local x. That cancels the random scatter and puts every spark on the
+			// jetpack nozzle, which is what reads as the flame. The port draws the
+			// spark itself, so recreate that child and hide the parent's own square.
+			p.root.smc = p.root.attachMovie("partReactorSpark", "smc", 0);
+			p.root.smc._x = d;
+			p.root.texture = pixi.core.textures.Texture.EMPTY;
 			p.root._rotation = a / 0.0174;
 			p.vr = (Math.random() * 2 - 1) * 10;
 			p.fr = 0.95;
