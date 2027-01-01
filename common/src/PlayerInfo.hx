@@ -576,10 +576,10 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 			case MissionInfo.ENABLE_REBEL_MISSIONS:
 				if (faction != MissionInfo.FACTION_FURI)
 					rank = 0;
-				faction = MissionInfo.FACTION_FURI;
+				faction = 2;
 				levelMission = null;
 			case MissionInfo.DISABLE_LEVEL_MISSIONS:
-				faction = MissionInfo.FACTION_FUGITIVE;
+				faction = 0;
 				rank = 0;
 				levelMission = null;
 			default:
