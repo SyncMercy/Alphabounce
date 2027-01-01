@@ -66,6 +66,10 @@ class People extends navi.Menu { // }
 		var field:pixi.core.text.Text = (cast mc).field;
 		field.anchor.set(0.5, 0.5);
 		field.text = Text.get.BUTTON_PEOPLE[id];
+		if (Text.get.BUTTON_PEOPLE == TextEs.BUTTON_PEOPLE && field.width > 90) {
+			var scale = 90.0 / field.width;
+			field.scale.set(scale, scale);
+		}
 		// mc.smc._xscale = field.width;
 
 		mc.onPress = f;
