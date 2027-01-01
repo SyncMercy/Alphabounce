@@ -367,7 +367,7 @@ class Api implements IJSAsync {
 			return false;
 		player.levelMission = createLevelMission(player.faction, player.rank).jsawait();
 		var m = player.levelMission;
-		var t:_LogData = {
+		var t:_LogData = { // for the log
 			_id: player.faction == MissionInfo.FACTION_ESCORP ? 1000 : 1001,
 			_status: 0,
 			_timestamp: m.timestamp,
