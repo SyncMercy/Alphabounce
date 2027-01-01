@@ -177,10 +177,6 @@ class Hero extends lander.pix.Phys { // }
 			p.y = (y - sa * ec) - Math.sin(a) * d;
 			p.vx = vx - ca * sp;
 			p.vy = vy - sa * sp;
-			// The original particle clip had a child named smc, offset by d along its
-			// local x. That cancels the random scatter and puts every spark on the
-			// jetpack nozzle, which is what reads as the flame. The port draws the
-			// spark itself, so recreate that child and hide the parent's own square.
 			p.root.smc = p.root.attachMovie("partReactorSpark", "smc", 0);
 			p.root.smc._x = d;
 			p.root.texture = pixi.core.textures.Texture.EMPTY;
@@ -211,9 +207,6 @@ class Hero extends lander.pix.Phys { // }
 				var ry = (y + lander.Game.me.base._y).int();
 
 				// trace('Hit test $x $y (-lim=${y - 580}) : ' + lander.Game.me.isFree(x, y));
-				// Flash's hitTest(x, y, flag) takes Stage (global) coordinates, but the
-				// ported ASprite.hitTest compares against the local position and ignores
-				// the anchor, so test against the pad's global bounds instead.
 				var pb = lander.Game.me.pad.root.getBounds();
 				if (rx >= pb.x && rx <= pb.x + pb.width && ry >= pb.y && ry <= pb.y + pb.height) {
 					lander.Game.me.pad.receiveHero();

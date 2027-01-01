@@ -506,7 +506,6 @@ class MissionInfo { // }
 			startConditions: [[GOT_MISSION, 29], [GOT_MISSION, 5]],
 			conditions: [[GOT_SHOPITEM, ShopInfo.PODS]],
 			startItem: [],
-			// Mark the Interstellar Bank spare-envelope flag (item 17) without granting a life.
 			endItem: [[LIFE_TODO, COLLECTED_INV]]
 		},
 		{ // 31 ESCORP - COMBINAISON GRATUITE
@@ -861,8 +860,8 @@ class MissionInfo { // }
 			{x: -295, y: -142, fam: 8}, // EARTH MAP 40 - VOLCER
 			{x: -345, y: 359, fam: 8}, // EARTH MAP 41 - BALMANCH
 
-			{x: null, y: null, fam: 0}, // EARTH_PASS
-			{x: null, y: null, fam: 0}, // MODE_DIF
+			{x: null, y: null, fam: 0},
+			{x: null, y: null, fam: 0},
 		]);
 
 		ITEMS = a;

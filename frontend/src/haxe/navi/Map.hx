@@ -1026,7 +1026,6 @@ class Map { // }
 						brush.rotation = seed.rand() * 360;
 						var sc = 0.3 + 0.5 * (1 - coef) + seed.rand() * 0.4;
 						brush.scale.set(sc, sc);
-						// Advance seed twice (frame + tint) as in the original Flash client so Asterobelt shop placement in initIcons() stays aligned.
 						seed.random(1);
 						seed.random(50);
 
@@ -1586,10 +1585,6 @@ class Map { // }
 		var ray = 1500 + seed.random(500);
 		earth.pos[0] = seed.random(ray) * (seed.random(2) * 2 - 1);
 		earth.pos[1] = Std.int((ray - Math.abs(earth.pos[0])) * (seed.random(2) * 2 - 1));
-		// Nightmare mode: Terre is gone. The original client advanced the seed here
-		// (seed.random(100)), which only moved Terre elsewhere; the wiki and the
-		// intended behaviour are that Terre is no longer present anywhere, while the
-		// PID map keeps pointing at the original coordinates. Park it off the map.
 		if (Cs.pi.gotItem(MissionInfo.MODE_DIF)) {
 			earth.pos[0] = 8000;
 			earth.pos[1] = 8100;
