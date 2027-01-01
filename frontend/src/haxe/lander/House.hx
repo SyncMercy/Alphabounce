@@ -43,31 +43,27 @@ class House { // }
 	public var mcAlien:display.ASprite;
 	var cutTex:pixi.core.textures.Texture;
 
+	static function extractHouseFrame(frame:Int):PixelHelper {
+		var rt = pixi.core.textures.RenderTexture.create(MASK_W, MASK_H);
+		var mc = BmpTextureHelper.getASprite("mcHouse");
+		mc.anchor.set(0, 0);
+		mc.gotoAndStop(frame);
+		rt.draw(mc, new Matrix());
+		var extracted = rt.extract();
+		rt.destroy(true);
+		mc.removeMovieClip();
+		return extracted;
+	}
+
 	static function getShellPx():PixelHelper {
-		if (shellPx == null) {
-			var rt = pixi.core.textures.RenderTexture.create(MASK_W, MASK_H);
-			var mc = BmpTextureHelper.getASprite("mcHouse");
-			mc.anchor.set(0, 0);
-			mc.gotoAndStop(1);
-			rt.draw(mc, new Matrix());
-			shellPx = rt.extract();
-			rt.destroy(true);
-			mc.removeMovieClip();
-		}
+		if (shellPx == null)
+			shellPx = extractHouseFrame(1);
 		return shellPx;
 	}
 
 	static function getMaskPx():PixelHelper {
-		if (maskPx == null) {
-			var rt = pixi.core.textures.RenderTexture.create(MASK_W, MASK_H);
-			var mc = BmpTextureHelper.getASprite("mcHouse");
-			mc.anchor.set(0, 0);
-			mc.gotoAndStop(4);
-			rt.draw(mc, new Matrix());
-			maskPx = rt.extract();
-			rt.destroy(true);
-			mc.removeMovieClip();
-		}
+		if (maskPx == null)
+			maskPx = extractHouseFrame(4);
 		return maskPx;
 	}
 
@@ -198,76 +194,55 @@ class House { // }
 		}
 
 		if (cutTex == null && game.bmpForegroundPx != null && game.bmpForegroundSprite != null) {
-			var mp = getMaskPx();
-			var shellCut = getShellPx();
-			var fw = game.bmpForegroundPx.width;
-			var fh = game.bmpForegroundPx.height;
-			var cutPixels = new js.lib.Uint8Array(game.bmpForegroundPx.getPixels());
-			var fyBase = y - (lander.Game.HEIGHT - game.currentPlanet.dMax);
-			for (v in 0...MASK_H) {
-				var fy = fyBase + (v - ANCHOR_Y);
-				if (fy < 0 || fy >= fh)
-					continue;
-				for (u in 0...MASK_W) {
-					if (mp.getPixelAlpha(u, v) < 20)
-						continue;
-					if (shellCut.getPixelAlpha(u, v) < 20)
-						continue;
-					var fx = x + sx * (u - ANCHOR_X);
-					if (fx < 0 || fx >= fw)
-						continue;
-					var idx = (fy * fw + fx) * 4;
-					cutPixels[idx] = 0;
-					cutPixels[idx + 1] = 0;
-					cutPixels[idx + 2] = 0;
-					cutPixels[idx + 3] = 0;
-				}
-			}
-			var sp = getShellPx();
-			var shellPixels = sp.getPixels();
-			for (v in 0...MASK_H) {
-				if (v > ANCHOR_Y + 4)
-					continue;
-				var fy = fyBase + (v - ANCHOR_Y);
-				if (fy < 0 || fy >= fh)
-					continue;
-				for (u in 0...MASK_W) {
-					if (u >= ANCHOR_X)
-						continue;
-					var si = (v * MASK_W + u) * 4;
-					if (shellPixels[si + 3] < 20)
-						continue;
-					if (mp.getPixelAlpha(u, v) >= 20)
-						continue;
-					var fx = x + sx * (u - ANCHOR_X);
-					if (fx < 0 || fx >= fw)
-						continue;
-					var idx = (fy * fw + fx) * 4;
-					var sa = shellPixels[si + 3] / 255;
-					cutPixels[idx] = Std.int(shellPixels[si] * sa + cutPixels[idx] * (1 - sa));
-					cutPixels[idx + 1] = Std.int(shellPixels[si + 1] * sa + cutPixels[idx + 1] * (1 - sa));
-					cutPixels[idx + 2] = Std.int(shellPixels[si + 2] * sa + cutPixels[idx + 2] * (1 - sa));
-					cutPixels[idx + 3] = Std.int(Math.max(cutPixels[idx + 3], shellPixels[si + 3]));
-				}
-			}
-			cutTex = new PixelHelper(cutPixels, fw, fh).getTexture();
+			cutTex = buildInteriorCutout();
 			game.bmpForegroundSprite.texture = cutTex;
 			fillEntranceNotch();
 		}
 	}
 
+	function buildInteriorCutout():pixi.core.textures.Texture {
+		var maskPixels = getMaskPx();
+		var shell = getShellPx();
+		var shellPixels = shell.getPixels();
+		var fgWidth = game.bmpForegroundPx.width;
+		var fgHeight = game.bmpForegroundPx.height;
+		var cutPixels = new js.lib.Uint8Array(game.bmpForegroundPx.getPixels());
+		var fyBase = y - (lander.Game.HEIGHT - game.currentPlanet.dMax);
+		for (v in 0...MASK_H) {
+			var fy = fyBase + (v - ANCHOR_Y);
+			if (fy < 0 || fy >= fgHeight)
+				continue;
+			for (u in 0...MASK_W) {
+				var fx = x + sx * (u - ANCHOR_X);
+				if (fx < 0 || fx >= fgWidth)
+					continue;
+				var idx = (fy * fgWidth + fx) * 4;
+				var maskAlpha = maskPixels.getPixelAlpha(u, v);
+				if (maskAlpha >= 20 && shell.getPixelAlpha(u, v) >= 20) {
+					cutPixels[idx] = 0;
+					cutPixels[idx + 1] = 0;
+					cutPixels[idx + 2] = 0;
+					cutPixels[idx + 3] = 0;
+				} else if (v <= ANCHOR_Y + 4 && u < ANCHOR_X && maskAlpha < 20) {
+					var shellIdx = (v * MASK_W + u) * 4;
+					var shellAlpha = shellPixels[shellIdx + 3];
+					if (shellAlpha >= 20) {
+						var blend = shellAlpha / 255;
+						cutPixels[idx] = Std.int(shellPixels[shellIdx] * blend + cutPixels[idx] * (1 - blend));
+						cutPixels[idx + 1] = Std.int(shellPixels[shellIdx + 1] * blend + cutPixels[idx + 1] * (1 - blend));
+						cutPixels[idx + 2] = Std.int(shellPixels[shellIdx + 2] * blend + cutPixels[idx + 2] * (1 - blend));
+						cutPixels[idx + 3] = Std.int(Math.max(cutPixels[idx + 3], shellAlpha));
+					}
+				}
+			}
+		}
+		return new PixelHelper(cutPixels, fgWidth, fgHeight).getTexture();
+	}
 
 	function fillEntranceNotch() {
 		if (game.bmpDecor == null)
 			return;
-		var decor = BmpTextureHelper.getASprite("mcHouse");
-		decor.anchor.set(0, 0);
-		decor.gotoAndStop(3);
-		var drt = pixi.core.textures.RenderTexture.create(MASK_W, MASK_H);
-		drt.draw(decor, new Matrix());
-		var decorPx = drt.extract();
-		drt.destroy(true);
-		decor.removeMovieClip();
+		var decorPx = extractHouseFrame(3);
 
 		var gfx = new pixi.core.graphics.Graphics();
 		gfx.beginFill(0x7A4B1F);
@@ -349,21 +324,20 @@ class House { // }
 
 	static function getSpyReturnMissionId(x:Int, y:Int):Null<Int> {
 		if (x == 75 && y == -26)
-			return 52;
+			return MissionInfo.MISSION_SPY_RETURN_ESCORP;
 		if (x == 67 && y == 151)
-			return 53;
+			return MissionInfo.MISSION_SPY_STAY_FURI;
 		if (x == 64 && y == 151)
-			return 54;
+			return MissionInfo.MISSION_SPY_RETURN_FURI;
 		if (x == 80 && y == -24)
-			return 55;
+			return MissionInfo.MISSION_SPY_STAY_ESCORP;
 		return null;
 	}
 
 	static public function getScenario(zid, seed:mt.OldRandom) {
 		var spyMissionId = getSpyReturnMissionId(Cs.pi.x, Cs.pi.y);
 		if (spyMissionId != null) {
-			var m = Cs.pi.missions[spyMissionId];
-			if (m != null && m.status == 0)
+			if (Cs.pi.isMissionActive(spyMissionId))
 				return SpyReturn(spyMissionId);
 			return Locked;
 		}

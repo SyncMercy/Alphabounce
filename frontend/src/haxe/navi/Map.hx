@@ -870,11 +870,9 @@ class Map { // }
 	function hasActiveSpySignal():Bool {
 		if (Cs.pi.flSpy)
 			return false;
-		var m50 = Cs.pi.missions[50];
-		var m51 = Cs.pi.missions[51];
-		if (m50 != null && m50.status == 0 && Cs.pi.x == 62 && Cs.pi.y == 146)
+		if (Cs.pi.isMissionActive(MissionInfo.MISSION_SPY_SIGNAL_ESCORP) && Cs.pi.x == 62 && Cs.pi.y == 146)
 			return true;
-		if (m51 != null && m51.status == 0 && Cs.pi.x == 2 && Cs.pi.y == 2)
+		if (Cs.pi.isMissionActive(MissionInfo.MISSION_SPY_SIGNAL_FURI) && Cs.pi.x == 2 && Cs.pi.y == 2)
 			return true;
 		return false;
 	}

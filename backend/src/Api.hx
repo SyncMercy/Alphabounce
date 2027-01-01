@@ -300,15 +300,85 @@ class Api implements IJSAsync {
 		return changed;
 	}
 
-	@:jsasync static function ensureLevelMission(player:PlayerInfo):Promise<Bool> {
-		if (player.levelMission != null || player.faction <= 0)
+	static function isHouseDone(player:PlayerInfo, x:Int, y:Int):Bool {
+		if (player.houseDone == null)
 			return false;
-		if (player.faction == 1 && player.missions[1].status != 1)
+		for (pos in player.houseDone)
+			if (pos[0] == x && pos[1] == y)
+				return true;
+		return false;
+	}
+
+	static function markHouseDone(player:PlayerInfo, x:Int, y:Int) {
+		if (player.houseDone == null)
+			player.houseDone = [];
+		if (!isHouseDone(player, x, y))
+			player.houseDone.push([x, y]);
+	}
+
+	@:jsasync static function finishWarp(player:PlayerInfo, uid:String):Promise<PlayerInfo> {
+		player.tasks = [];
+		var wrapChanged = checkTravels(player);
+		wrapChanged = player.checkMission() || wrapChanged;
+		wrapChanged = ensureLevelMission(player).jsawait() || wrapChanged;
+		if (wrapChanged)
+			writeUserInfos(player).jsawait();
+		return getUserInfos(uid).jsawait();
+	}
+
+	@:jsasync static function applyNightmareReset(player:PlayerInfo, uid:String, itemId:Int):Promise<PlayerInfo> {
+		var savedPid = player.pid;
+		var savedNick = player.nick;
+		var savedAdmin = player.flAdmin;
+		var savedEditor = player.flEditor;
+		var savedCreatedAt = player.createdAt;
+		var savedChs = player.chs;
+		player.setToDefault();
+		player.pid = savedPid;
+		player.nick = savedNick;
+		player.flAdmin = savedAdmin;
+		player.flEditor = savedEditor;
+		player.createdAt = savedCreatedAt;
+		player.addItem(MissionInfo.MODE_DIF);
+		if (itemId != null && itemId != MissionInfo.MODE_DIF)
+			player.addItem(itemId);
+		player.chs = savedChs;
+		player.minerai = 2000;
+		player.checkMission();
+		RedisClient.set('alphabounce:level:user:$uid', Serializer.run(new StringMap<Int>())).jsawait();
+		writeUserInfos(player).jsawait();
+		return getUserInfos(uid).jsawait();
+	}
+
+	@:jsasync static function applyEarthReturn(player:PlayerInfo, uid:String, itemId:Int):Promise<PlayerInfo> {
+		setPlayerPosition(player, PlayerInfo.DEFAULT_X, PlayerInfo.DEFAULT_Y).jsawait();
+		if (itemId != null) {
+			if (itemId == MissionInfo.EARTH_PASS && !player.gotItem(MissionInfo.EARTH_PASS)) {
+				player.engine++;
+				player.radar++;
+			}
+			player.addItem(itemId);
+		}
+		var earthSquares = ZoneInfo.getSquares(ZoneInfo.EARTH).length;
+		if (player.comp[ZoneInfo.EARTH] == null || player.comp[ZoneInfo.EARTH] < earthSquares)
+			player.comp[ZoneInfo.EARTH] = earthSquares;
+		player.tasks = [];
+		checkTravels(player);
+		player.checkMission();
+		ensureLevelMission(player).jsawait();
+		writeUserInfos(player).jsawait();
+		return getUserInfos(uid).jsawait();
+	}
+
+	@:jsasync static function ensureLevelMission(player:PlayerInfo):Promise<Bool> {
+		if (player.levelMission != null || player.faction <= MissionInfo.FACTION_FUGITIVE)
+			return false;
+		if (player.faction == MissionInfo.FACTION_ESCORP && !player.isMissionDone(1))
 			return false;
 		player.levelMission = createLevelMission(player.faction, player.rank).jsawait();
 		var m = player.levelMission;
-		var t:_LogData = { // for the log
-			_id: player.faction == 1 ? 1000 : 1001,
+		var t:_LogData = {
+			_id: player.faction == MissionInfo.FACTION_ESCORP ? 1000 : 1001,
 			_status: 0,
 			_timestamp: m.timestamp,
 			_data: [
@@ -350,11 +420,7 @@ class Api implements IJSAsync {
 			case _PlayLander(x, y):
 				trace('Start lander: $x $y');
 				var hasMineral = !isLanderDepleted(player, x, y).jsawait();
-				var visited = false;
-				for (p in (player.houseDone != null ? player.houseDone : []))
-					if (p[0] == x && p[1] == y)
-						visited = true;
-				_ServerResponse._ConfirmLander(hasMineral, 0, visited);
+				_ServerResponse._ConfirmLander(hasMineral, 0, isHouseDone(player, x, y));
 			case _EndLander(victory, mineral, missiles, caps, itemId, travel, flMarkHouse, spyReturnMission):
 				trace('End lander ${player.x} ${player.y}: victory=$victory minerals=$mineral');
 				if (mineral > 0) {
@@ -367,7 +433,7 @@ class Api implements IJSAsync {
 				}
 				player.missile = missiles;
 				if (caps > 0)
-					player.minerai += caps * 20;
+					player.minerai += caps * MissionInfo.CHS_MINERAL_VALUE;
 				if (itemId != null)
 					player.addItem(itemId);
 				if (travel != null) {
@@ -383,16 +449,8 @@ class Api implements IJSAsync {
 						],
 					});
 				}
-				if (flMarkHouse) {
-					if (player.houseDone == null)
-						player.houseDone = [];
-					var done = false;
-					for (p in player.houseDone)
-						if (p[0] == player.x && p[1] == player.y)
-							done = true;
-					if (!done)
-						player.houseDone.push([player.x, player.y]);
-				}
+				if (flMarkHouse)
+					markHouseDone(player, player.x, player.y);
 				player.tasks = [];
 				if (spyReturnMission != null)
 					applySpyReturnMission(player, spyReturnMission);
@@ -443,7 +501,7 @@ class Api implements IJSAsync {
 						player.shopItems[id] = 0;
 					changed = true;
 				}
-				if (victory && ((player.missions[52] != null && player.missions[52].status == 0) || (player.missions[54] != null && player.missions[54].status == 0))) {
+				if (victory && (player.isMissionActive(MissionInfo.MISSION_SPY_RETURN_ESCORP) || player.isMissionActive(MissionInfo.MISSION_SPY_RETURN_FURI))) {
 					player.spyReturnWins++;
 					changed = true;
 				}
@@ -490,13 +548,7 @@ class Api implements IJSAsync {
 								var np = a[(id + 1) % 2];
 								trace('Warp to ${np[0]} ${np[1]}');
 								setPlayerPosition(player, np[0], np[1]).jsawait();
-								player.tasks = [];
-								var wrapChanged = checkTravels(player);
-								wrapChanged = player.checkMission() || wrapChanged;
-								wrapChanged = ensureLevelMission(player).jsawait() || wrapChanged;
-								if (wrapChanged)
-									writeUserInfos(player).jsawait();
-								player = getUserInfos(uid).jsawait();
+								player = finishWarp(player, uid).jsawait();
 								var levelInfos:StringMap<Int> = getLevelMap(uid).jsawait();
 								if (levelInfos.get('${np[0]},${np[1]}') == null) {
 									levelInfos.set('${np[0]},${np[1]}', 1);
@@ -511,83 +563,12 @@ class Api implements IJSAsync {
 				} else if (player.gotItem(MissionInfo.RETROFUSER)) {
 					trace('Retrofuser warp to ${PlayerInfo.DEFAULT_X} ${PlayerInfo.DEFAULT_Y}');
 					setPlayerPosition(player, PlayerInfo.DEFAULT_X, PlayerInfo.DEFAULT_Y).jsawait();
-					player.tasks = [];
-					var wrapChanged = checkTravels(player);
-					wrapChanged = player.checkMission() || wrapChanged;
-					wrapChanged = ensureLevelMission(player).jsawait() || wrapChanged;
-					if (wrapChanged)
-						writeUserInfos(player).jsawait();
-					player = getUserInfos(uid).jsawait();
+					player = finishWarp(player, uid).jsawait();
 				}
 
 				_ServerResponse._SetInfos(getEncodedUserInfos(player).jsawait(), null, 0);
 			case _SpySignal:
-				var m50 = player.missions[50];
-				var m51 = player.missions[51];
-				var m50Active = m50 != null && m50.status == 0;
-				var m51Active = m51 != null && m51.status == 0;
-				var m50Done = m50 != null && m50.status == 1;
-				var m51Done = m51 != null && m51.status == 1;
-				var didSwitch = false;
-
-				if (!player.flSpy && m50Active && !m51Active && !m51Done && player.x == 62 && player.y == 146) {
-					trace('Spy signal: ESCorp -> FURI for user ' + player.pid);
-					player.tasks = [];
-					var now = Date.now().getTime();
-					player.missions[50].status = 1;
-					player.missions[50].timestamp = -1;
-					var t:_LogData = {
-						_id: 50,
-						_status: 1,
-						_timestamp: now,
-					};
-					player.tasks.push(t);
-					player.missionLog.push(t);
-
-					player.spyRank = player.rank;
-					player.flSpy = true;
-					player.items[MissionInfo.BELT_PASS] = MissionInfo.INVISIBLE;
-					player.items[MissionInfo.EVASION] = MissionInfo.COLLECTED;
-					player.faction = 0;
-					player.rank = 0;
-					player.levelMission = null;
-					if (player.missions[35] != null) {
-						player.missions[35].status = -1;
-						player.missions[35].timestamp = -1;
-					}
-					player.checkMission();
-					ensureLevelMission(player).jsawait();
-					didSwitch = true;
-				} else if (!player.flSpy && m51Active && !m50Active && !m50Done && player.x == 2 && player.y == 2) {
-					trace('Spy signal: FURI -> ESCorp for user ' + player.pid);
-					player.tasks = [];
-					var now = Date.now().getTime();
-					player.missions[51].status = 1;
-					player.missions[51].timestamp = -1;
-					var t:_LogData = {
-						_id: 51,
-						_status: 1,
-						_timestamp: now,
-					};
-					player.tasks.push(t);
-					player.missionLog.push(t);
-
-					player.spyRank = player.rank;
-					player.flSpy = true;
-					player.items[MissionInfo.EVASION] = MissionInfo.INVISIBLE;
-					player.faction = 1;
-					player.rank = 0;
-					player.levelMission = null;
-					if (player.missions[28] != null) {
-						player.missions[28].status = -1;
-						player.missions[28].timestamp = -1;
-					}
-					player.checkMission();
-					ensureLevelMission(player).jsawait();
-					didSwitch = true;
-				}
-
-				if (didSwitch) {
+				if (applySpySignal(player).jsawait()) {
 					writeUserInfos(player).jsawait();
 					player = getUserInfos(uid).jsawait();
 					_ServerResponse._SetInfos(getEncodedUserInfos(player).jsawait(), null, 0);
@@ -596,47 +577,10 @@ class Api implements IJSAsync {
 				}
 			case _EndStory(choice, itemId):
 				trace('End story: choice=$choice itemId=$itemId');
-				if (choice == 0) {
-					var savedPid = player.pid;
-					var savedNick = player.nick;
-					var savedAdmin = player.flAdmin;
-					var savedEditor = player.flEditor;
-					var savedCreatedAt = player.createdAt;
-					var savedChs = player.chs;
-					player.setToDefault();
-					player.pid = savedPid;
-					player.nick = savedNick;
-					player.flAdmin = savedAdmin;
-					player.flEditor = savedEditor;
-					player.createdAt = savedCreatedAt;
-					player.addItem(MissionInfo.MODE_DIF);
-					if (itemId != null && itemId != MissionInfo.MODE_DIF)
-						player.addItem(itemId);
-					player.chs = savedChs;
-					player.minerai = 2000;
-					player.checkMission();
-					RedisClient.set('alphabounce:level:user:$uid', Serializer.run(new StringMap<Int>())).jsawait();
-					writeUserInfos(player).jsawait();
-					player = getUserInfos(uid).jsawait();
-				} else if (choice == 1) {
-					setPlayerPosition(player, PlayerInfo.DEFAULT_X, PlayerInfo.DEFAULT_Y).jsawait();
-					if (itemId != null) {
-						if (itemId == MissionInfo.EARTH_PASS && !player.gotItem(MissionInfo.EARTH_PASS)) {
-							player.engine++;
-							player.radar++;
-						}
-						player.addItem(itemId);
-					}
-					var earthSquares = ZoneInfo.getSquares(ZoneInfo.EARTH).length;
-					if (player.comp[ZoneInfo.EARTH] == null || player.comp[ZoneInfo.EARTH] < earthSquares)
-						player.comp[ZoneInfo.EARTH] = earthSquares;
-					player.tasks = [];
-					checkTravels(player);
-					player.checkMission();
-					ensureLevelMission(player).jsawait();
-					writeUserInfos(player).jsawait();
-					player = getUserInfos(uid).jsawait();
-				}
+				if (choice == 0)
+					player = applyNightmareReset(player, uid, itemId).jsawait();
+				else if (choice == 1)
+					player = applyEarthReturn(player, uid, itemId).jsawait();
 				_ServerResponse._SetInfos(getEncodedUserInfos(player, uid).jsawait(), null, 0);
 			default:
 				"?";
@@ -644,62 +588,110 @@ class Api implements IJSAsync {
 		res.end('<r>${Serializer.run(response)}</r>');
 	}
 
-	static function applySpyReturnMission(player:PlayerInfo, missionId:Int) {
-		if (!player.flSpy)
-			return;
-		var m = player.missions[missionId];
-		if (m == null || m.status != 0)
-			return;
-		var expectedPos = switch (missionId) {
-			case 52: [75, -26];
-			case 53: [67, 151];
-			case 54: [64, 151];
-			case 55: [80, -24];
-			default: null;
-		};
-		if (expectedPos == null || player.x != expectedPos[0] || player.y != expectedPos[1])
-			return;
-		if ((missionId == 52 || missionId == 54) && player.shopItems[ShopInfo.ANTENNA] != 1)
-			return;
+	static function setMissionState(player:PlayerInfo, missionId:Int, status:Int, timestamp:Float) {
+		if (player.missions != null && player.missions[missionId] != null) {
+			player.missions[missionId].status = status;
+			player.missions[missionId].timestamp = timestamp;
+		}
+	}
 
-		var now = Date.now().getTime();
-		m.status = 1;
-		m.timestamp = -1;
+	static function completeManualMission(player:PlayerInfo, missionId:Int, now:Float) {
+		setMissionState(player, missionId, MissionInfo.STATUS_DONE, -1);
 		var log:_LogData = {
 			_id: missionId,
-			_status: 1,
+			_status: MissionInfo.STATUS_DONE,
 			_timestamp: now,
 		};
 		player.tasks.push(log);
 		player.missionLog.push(log);
+	}
 
-		var otherId = switch (missionId) {
-			case 52: 53;
-			case 53: 52;
-			case 54: 55;
-			case 55: 54;
-			default: -1;
-		};
-		if (otherId >= 0 && player.missions[otherId] != null) {
-			player.missions[otherId].status = -2;
-			player.missions[otherId].timestamp = -1;
+	@:jsasync static function applySpySignal(player:PlayerInfo):Promise<Bool> {
+		if (player.flSpy)
+			return false;
+		var escorpActive = player.isMissionActive(MissionInfo.MISSION_SPY_SIGNAL_ESCORP);
+		var furiActive = player.isMissionActive(MissionInfo.MISSION_SPY_SIGNAL_FURI);
+		var escorpDone = player.isMissionDone(MissionInfo.MISSION_SPY_SIGNAL_ESCORP);
+		var furiDone = player.isMissionDone(MissionInfo.MISSION_SPY_SIGNAL_FURI);
+		var now = Date.now().getTime();
+
+		if (escorpActive && !furiActive && !furiDone && player.x == 62 && player.y == 146) {
+			trace('Spy signal: ESCorp -> FURI for user ' + player.pid);
+			player.tasks = [];
+			completeManualMission(player, MissionInfo.MISSION_SPY_SIGNAL_ESCORP, now);
+			player.spyRank = player.rank;
+			player.flSpy = true;
+			player.items[MissionInfo.BELT_PASS] = MissionInfo.INVISIBLE;
+			player.items[MissionInfo.EVASION] = MissionInfo.COLLECTED;
+			player.faction = MissionInfo.FACTION_FUGITIVE;
+			player.rank = 0;
+			player.levelMission = null;
+			setMissionState(player, MissionInfo.MISSION_FIGHT_FURI, MissionInfo.STATUS_LOCKED, -1);
+			player.checkMission();
+			ensureLevelMission(player).jsawait();
+			return true;
 		}
 
+		if (furiActive && !escorpActive && !escorpDone && player.x == 2 && player.y == 2) {
+			trace('Spy signal: FURI -> ESCorp for user ' + player.pid);
+			player.tasks = [];
+			completeManualMission(player, MissionInfo.MISSION_SPY_SIGNAL_FURI, now);
+			player.spyRank = player.rank;
+			player.flSpy = true;
+			player.items[MissionInfo.EVASION] = MissionInfo.INVISIBLE;
+			player.faction = MissionInfo.FACTION_ESCORP;
+			player.rank = 0;
+			player.levelMission = null;
+			setMissionState(player, MissionInfo.MISSION_FUGITIVE, MissionInfo.STATUS_LOCKED, -1);
+			player.checkMission();
+			ensureLevelMission(player).jsawait();
+			return true;
+		}
+
+		return false;
+	}
+
+	static function applySpyReturnMission(player:PlayerInfo, missionId:Int) {
+		if (!player.flSpy || !player.isMissionActive(missionId))
+			return;
+		var expectedPos = switch (missionId) {
+			case MissionInfo.MISSION_SPY_RETURN_ESCORP: [75, -26];
+			case MissionInfo.MISSION_SPY_STAY_FURI: [67, 151];
+			case MissionInfo.MISSION_SPY_RETURN_FURI: [64, 151];
+			case MissionInfo.MISSION_SPY_STAY_ESCORP: [80, -24];
+			default: null;
+		};
+		if (expectedPos == null || player.x != expectedPos[0] || player.y != expectedPos[1])
+			return;
+		var isReturn = missionId == MissionInfo.MISSION_SPY_RETURN_ESCORP || missionId == MissionInfo.MISSION_SPY_RETURN_FURI;
+		if (isReturn && player.shopItems[ShopInfo.ANTENNA] != 1)
+			return;
+
+		var now = Date.now().getTime();
+		completeManualMission(player, missionId, now);
+
+		var otherId = switch (missionId) {
+			case MissionInfo.MISSION_SPY_RETURN_ESCORP: MissionInfo.MISSION_SPY_STAY_FURI;
+			case MissionInfo.MISSION_SPY_STAY_FURI: MissionInfo.MISSION_SPY_RETURN_ESCORP;
+			case MissionInfo.MISSION_SPY_RETURN_FURI: MissionInfo.MISSION_SPY_STAY_ESCORP;
+			case MissionInfo.MISSION_SPY_STAY_ESCORP: MissionInfo.MISSION_SPY_RETURN_FURI;
+			default: -1;
+		};
+		if (otherId >= 0)
+			setMissionState(player, otherId, MissionInfo.STATUS_CANCELED, -1);
+
 		player.spyReturnWins = 0;
-		player.minerai += 15000;
+		player.minerai += MissionInfo.SPY_RETURN_REWARD;
 
 		switch (missionId) {
-			case 52:
-				player.faction = 1;
+			case MissionInfo.MISSION_SPY_RETURN_ESCORP:
+				player.faction = MissionInfo.FACTION_ESCORP;
 				player.rank = player.spyRank;
 				player.items[MissionInfo.BELT_PASS] = MissionInfo.COLLECTED;
-				if (player.missions[35] != null) {
-					player.missions[35].status = 0;
-					player.missions[35].timestamp = now;
-				}
+				setMissionState(player, MissionInfo.MISSION_FIGHT_FURI, MissionInfo.STATUS_ACTIVE, now);
 				player.levelMission = null;
-			case 54:
-				player.faction = 2;
+			case MissionInfo.MISSION_SPY_RETURN_FURI:
+				player.faction = MissionInfo.FACTION_FURI;
 				player.rank = player.spyRank;
 				player.items[MissionInfo.EVASION] = MissionInfo.COLLECTED;
 				player.levelMission = null;

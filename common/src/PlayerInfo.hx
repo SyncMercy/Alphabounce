@@ -338,6 +338,14 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 		return n == MissionInfo.COLLECTED || n == MissionInfo.COLLECTED_INV;
 	}
 
+	public function isMissionActive(id:Int):Bool {
+		return missions != null && missions[id] != null && missions[id].status == MissionInfo.STATUS_ACTIVE;
+	}
+
+	public function isMissionDone(id:Int):Bool {
+		return missions != null && missions[id] != null && missions[id].status == MissionInfo.STATUS_DONE;
+	}
+
 	public function getPlayerRank() {
 		var requiredCompletedMissionPerRank = [0, 1, 3, 6, 10, 20, 40, 70, 100, 200, 500, 1000, 1500];
 		var foundRank = 0;
@@ -385,7 +393,6 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 		if (id == ShopInfo.PODS && shopItems[id] == 1)
 			return false;
 		var price = getPrice(id);
-		// APPLY PRICE
 		if (minerai < price)
 			return false;
 		minerai -= price;
@@ -455,7 +462,7 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 	}
 
 	public function compensateSalmeenEnvelope():Bool {
-		if (missions == null || missions[30] == null || missions[30].status != 1)
+		if (!isMissionDone(MissionInfo.MISSION_SALMEEN_2))
 			return false;
 		if (gotItem(MissionInfo.LIFE_TODO))
 			return false;
@@ -465,7 +472,7 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 	}
 
 	public function migrateStarDustExtension():Bool {
-		if (missions == null || missions[16] == null || missions[16].status != 1)
+		if (!isMissionDone(MissionInfo.MISSION_STAR_DUST))
 			return false;
 		if (!gotItem(MissionInfo.EDITOR) && gotItem(MissionInfo.EXTENSION_3))
 			return false;
@@ -507,7 +514,7 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 				if (missions[n].status == -1 && isAllConditionsOk(mi.startConditions)) {
 					missions[n].status = 0;
 					missions[n].timestamp = Date.now().getTime();
-					if (n == 52 || n == 54)
+					if (n == MissionInfo.MISSION_SPY_RETURN_ESCORP || n == MissionInfo.MISSION_SPY_RETURN_FURI)
 						spyReturnWins = 0;
 					stepChanged = true;
 					trace("new[" + n + "]");
@@ -592,7 +599,7 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 
 			case MissionInfo.NOT_MISSION_STARTED:
 				var m = missions[a[1]];
-				return m == null || m.status == -1;
+				return m == null || m.status == MissionInfo.STATUS_LOCKED;
 
 			case MissionInfo.MANUAL_COMPLETE:
 				return false;
@@ -601,8 +608,7 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 				return flSpy;
 
 			case MissionInfo.MISSION_ACTIVE:
-				var m = missions[a[1]];
-				return m != null && m.status == 0;
+				return isMissionActive(a[1]);
 
 			case MissionInfo.SPY_STAY_TRIGGER:
 				if (spyReturnWins >= a[4])
@@ -620,7 +626,7 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 			case MissionInfo.MINERAI:
 				minerai += a[1];
 			case MissionInfo.CHS:
-				minerai += a[1] * 20;
+				minerai += a[1] * MissionInfo.CHS_MINERAL_VALUE;
 			case MissionInfo.NEW_LIFE:
 				life++;
 			case MissionInfo.LOSS_LIFE:
@@ -636,16 +642,16 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 				missions[a[1]].timestamp = -1;
 			case MissionInfo.ENABLE_LEVEL_MISSIONS:
 				if (!gotItem(MissionInfo.EVASION)) {
-					faction = 1;
+					faction = MissionInfo.FACTION_ESCORP;
 					levelMission = null;
 				}
 			case MissionInfo.ENABLE_REBEL_MISSIONS:
-				if (faction != 2)
+				if (faction != MissionInfo.FACTION_FURI)
 					rank = 0;
-				faction = 2;
+				faction = MissionInfo.FACTION_FURI;
 				levelMission = null;
 			case MissionInfo.DISABLE_LEVEL_MISSIONS:
-				faction = 0;
+				faction = MissionInfo.FACTION_FUGITIVE;
 				rank = 0;
 				levelMission = null;
 			default:

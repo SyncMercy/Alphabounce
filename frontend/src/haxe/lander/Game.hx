@@ -610,58 +610,61 @@ class Game extends Module { // }
 	public function genColBmp() {
 		if (bmpDecorPx == null)
 			return;
-		var w = bmpDecorPx.width;
-		var h = bmpDecorPx.height;
-		var src = bmpDecorPx.getPixels();
-		var rad = 4;
-		var horiz = new js.lib.Uint8Array(w * h);
-		for (y in 0...h) {
-			var rowOff = y * w;
+		var width = bmpDecorPx.width;
+		var height = bmpDecorPx.height;
+		var dilated = dilateAlphaMask(bmpDecorPx.getPixels(), width, height, 4);
+		bmpCol = new PixelHelper(dilated, width, height);
+	}
+
+	static function dilateAlphaMask(src:js.lib.Uint8Array, width:Int, height:Int, radius:Int):js.lib.Uint8Array {
+		var horiz = new js.lib.Uint8Array(width * height);
+		for (y in 0...height) {
+			var rowOffset = y * width;
 			var run = 0;
-			for (x in 0...w) {
-				if (src[(rowOff + x) * 4 + 3] >= 100)
-					run = rad + 1;
+			for (x in 0...width) {
+				if (src[(rowOffset + x) * 4 + 3] >= 100)
+					run = radius + 1;
 				if (run > 0) {
-					horiz[rowOff + x] = 1;
+					horiz[rowOffset + x] = 1;
 					run--;
 				}
 			}
 			run = 0;
-			var x = w - 1;
+			var x = width - 1;
 			while (x >= 0) {
-				if (src[(rowOff + x) * 4 + 3] >= 100)
-					run = rad + 1;
+				if (src[(rowOffset + x) * 4 + 3] >= 100)
+					run = radius + 1;
 				if (run > 0) {
-					horiz[rowOff + x] = 1;
+					horiz[rowOffset + x] = 1;
 					run--;
 				}
 				x--;
 			}
 		}
-		var out = new js.lib.Uint8Array(w * h * 4);
-		for (x in 0...w) {
+		var out = new js.lib.Uint8Array(width * height * 4);
+		for (x in 0...width) {
 			var run = 0;
-			for (y in 0...h) {
-				if (horiz[y * w + x] != 0)
-					run = rad + 1;
+			for (y in 0...height) {
+				if (horiz[y * width + x] != 0)
+					run = radius + 1;
 				if (run > 0) {
-					out[(y * w + x) * 4 + 3] = 255;
+					out[(y * width + x) * 4 + 3] = 255;
 					run--;
 				}
 			}
 			run = 0;
-			var y = h - 1;
+			var y = height - 1;
 			while (y >= 0) {
-				if (horiz[y * w + x] != 0)
-					run = rad + 1;
+				if (horiz[y * width + x] != 0)
+					run = radius + 1;
 				if (run > 0) {
-					out[(y * w + x) * 4 + 3] = 255;
+					out[(y * width + x) * 4 + 3] = 255;
 					run--;
 				}
 				y--;
 			}
 		}
-		bmpCol = new PixelHelper(out, w, h);
+		return out;
 	}
 
 	// PAD

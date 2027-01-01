@@ -13,27 +13,27 @@ class SpySignal extends navi.Menu {
 		super.init();
 		sent = false;
 
-		var pw = 340;
-		var ph = 190;
-		var px = Std.int((Cs.mcw - pw) * 0.5);
-		var py = Std.int((Cs.mch - ph) * 0.5);
+		var panelWidth = 340;
+		var panelHeight = 190;
+		var panelX = Std.int((Cs.mcw - panelWidth) * 0.5);
+		var panelY = Std.int((Cs.mch - panelHeight) * 0.5);
 
 		panel = dm.empty(1);
-		panel._x = px;
-		panel._y = py;
+		panel._x = panelX;
+		panel._y = panelY;
 
 		var bg = new Graphics();
 		bg.lineStyle(2, 0x00CC00, 1.0);
 		bg.beginFill(0x143318, 0.95);
-		bg.drawRect(0, 0, pw, ph);
+		bg.drawRect(0, 0, panelWidth, panelHeight);
 		bg.endFill();
 		bg.lineStyle(1, 0x00AA00, 0.6);
 		bg.moveTo(14, 42);
-		bg.lineTo(pw - 14, 42);
+		bg.lineTo(panelWidth - 14, 42);
 		panel.addChild(bg);
 
 		panel.initTextField("title", {
-			x: Std.int(pw * 0.5),
+			x: Std.int(panelWidth * 0.5),
 			y: 22,
 			align: "center",
 			font: "GAU_font_cube_B",
@@ -45,11 +45,11 @@ class SpySignal extends navi.Menu {
 		titleField.text = Text.get.SPY_SIGNAL_TITLE;
 
 		panel.initTextField("desc", {
-			x: Std.int(pw * 0.5),
+			x: Std.int(panelWidth * 0.5),
 			y: 88,
 			align: "center",
 			font: "Verdana",
-			wordWrap: pw - 36,
+			wordWrap: panelWidth - 36,
 			size: 12,
 			color: 0x00FF00,
 		});
@@ -58,17 +58,17 @@ class SpySignal extends navi.Menu {
 		descField.text = Text.get.SPY_SIGNAL_DESC;
 
 		mcButs = dm.empty(2);
-		mcButs._y = py + ph - 46;
+		mcButs._y = panelY + panelHeight - 46;
 		buts = [];
-		var bdm = new mt.DepthManager(mcButs);
+		var buttonDm = new mt.DepthManager(mcButs);
 
-		addBut(bdm, Text.get.SPY_SIGNAL_CONFIRM, onConfirm);
-		addBut(bdm, Text.get.SPY_SIGNAL_CANCEL, quit);
+		addBut(buttonDm, Text.get.SPY_SIGNAL_CONFIRM, onConfirm);
+		addBut(buttonDm, Text.get.SPY_SIGNAL_CANCEL, quit);
 		layoutButs();
 	}
 
-	function addBut(bdm:mt.DepthManager, label:String, f:Void->Void) {
-		var mc = bdm.attach("mcButPeople", 0);
+	function addBut(buttonDm:mt.DepthManager, label:String, onPress:Void->Void) {
+		var mc = buttonDm.attach("mcButPeople", 0);
 		mc.anchor.set(0, 0);
 		mc.initTextField("field", {
 			x: 50,
@@ -85,7 +85,7 @@ class SpySignal extends navi.Menu {
 			var scale = 90.0 / field.width;
 			field.scale.set(scale, scale);
 		}
-		mc.onPress = f;
+		mc.onPress = onPress;
 		mc.onRollOver = function() {
 			mc.blendMode = BlendModes.ADD;
 		};

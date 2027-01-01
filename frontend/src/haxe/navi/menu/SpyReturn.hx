@@ -11,18 +11,21 @@ class SpyReturn extends navi.menu.People {
 	override function init() {
 		super.init();
 
-		var needsAntenna = missionId == 52 || missionId == 54;
+		var needsAntenna = missionId == MissionInfo.MISSION_SPY_RETURN_ESCORP || missionId == MissionInfo.MISSION_SPY_RETURN_FURI;
 		if (needsAntenna && Cs.pi.shopItems[ShopInfo.ANTENNA] != 1) {
-			setText(missionId == 52 ? Text.get.SPY_RETURN_NO_ANTENNA_52 : Text.get.SPY_RETURN_NO_ANTENNA_54);
+			var warning = missionId == MissionInfo.MISSION_SPY_RETURN_ESCORP
+				? Text.get.SPY_RETURN_NO_ANTENNA_52
+				: Text.get.SPY_RETURN_NO_ANTENNA_54;
+			setText(warning);
 			addBut(2, quit);
 			return;
 		}
 
 		var dialog = switch (missionId) {
-			case 52: Text.get.SPY_RETURN_NPC_52;
-			case 53: Text.get.SPY_RETURN_NPC_53;
-			case 54: Text.get.SPY_RETURN_NPC_54;
-			case 55: Text.get.SPY_RETURN_NPC_55;
+			case MissionInfo.MISSION_SPY_RETURN_ESCORP: Text.get.SPY_RETURN_NPC_52;
+			case MissionInfo.MISSION_SPY_STAY_FURI: Text.get.SPY_RETURN_NPC_53;
+			case MissionInfo.MISSION_SPY_RETURN_FURI: Text.get.SPY_RETURN_NPC_54;
+			case MissionInfo.MISSION_SPY_STAY_ESCORP: Text.get.SPY_RETURN_NPC_55;
 			default: "";
 		};
 		setText(dialog);
@@ -32,9 +35,9 @@ class SpyReturn extends navi.menu.People {
 
 	function accept() {
 		lander.Game.me.spyReturnMission = missionId;
-		var h = lander.Game.me.hero.currentHouse;
-		if (h != null)
-			h.scn = Empty;
+		var house = lander.Game.me.hero.currentHouse;
+		if (house != null)
+			house.scn = Empty;
 		navi.Map.me.removeMenu(0);
 		quit();
 	}
