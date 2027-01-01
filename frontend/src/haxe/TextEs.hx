@@ -1112,7 +1112,6 @@ class TextEs /*implements mt.Protect*/ {//}
 		"mission_desc_X" =>
 		"La realización del proyecto Beridim-7VX reclama muchos más recursos de lo previsto. El ESCorp está siendo muy solicitado y debe acelerar su producción de minerales. Prometemos al primer detenido que consiga 200 unidades de mineral una prima excepcional de 24 cápsulas de hidrógeno sólidas.",
 		"mission_end_X" => "Enhorabuena, las 200 unidades de mineral acaban de ser transferidas hacia la cuenta del ESCorp. Te hemos enviado las 24 CSH.",
-// inventory tooltips (player page, from merge request !35)
 		"inv_extra_life" => " vida extra",
 		"inv_extra_lifes" => " vidas extra",
 		"inv_missile_head_0_title" => "Misil estándar",
@@ -1211,7 +1210,6 @@ class TextEs /*implements mt.Protect*/ {//}
 		"inv_gadget_crystal_title" => "Cristales rosas",
 		"inv_gadget_crystal_desc" => "El interior del cristal parece palpitar; posees ::n::/5",
 
-		// planets tooltips
 		"inv_exploring" => "Planeta en exploración.",
 		"inv_planet_lore_0" => "Planeta rocoso con fuerte actividad molecular parásita. Antigua colonia zonkeriana, alberga multitud de ruinas situadas principalmente en el hemisferio sur del planeta.",
 		"inv_planet_lore_1" => "Planeta de características parecidas a las de la Tierra. El ESCorp lanzó recientemente un proceso de terraformación estándar en Soupaline para establecer allí en un futuro próximo una colonia de perforación.",
@@ -1236,7 +1234,6 @@ class TextEs /*implements mt.Protect*/ {//}
 		"inv_planet_lore_21" => "Planeta espino-calcáreo de tipo vocerone. La fuerte saturación de almidón de la atmósfera provocó la proliferación de avellanas orbitales. Hoy solo los pilotos más experimentados pueden sobrevolar Balmanch sin arriesgarse a un choque inmediato.",
 		"inv_planet_lore_22" => "Planeta gaseoso. La implosión del núcleo de Folket hace más de veinte mil años provocó una vaporización perpetua de las arcillas cloradas de su suelo. La altísima acidez de las capas superficiales impide que los envoltorios sin blindaje suficiente lleguen a su centro.",
 
-		// player page card
 		"user_prisoner_since" => "Prisionero desde hace:",
 		"user_day" => "día",
 		"user_days" => "días",

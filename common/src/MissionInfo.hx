@@ -22,10 +22,10 @@ class MissionInfo { // }
 	public inline static var GOT_MINERAI = 7;
 	public inline static var NOT_ITEM = 8;
 	public inline static var IS_LEVEL = 9;
-	public inline static var IS_FACTION = 10; // player.faction equals a[1] (1 ESCorp, 2 FURI)
-	public inline static var SPY_OFF = 11; // the spy flag is off
-	public inline static var NOT_MISSION_STARTED = 12; // mission a[1] is neither active nor completed
-	public inline static var MANUAL_COMPLETE = 13; // completed only by a dedicated server action
+	public inline static var IS_FACTION = 10;
+	public inline static var SPY_OFF = 11;
+	public inline static var NOT_MISSION_STARTED = 12;
+	public inline static var MANUAL_COMPLETE = 13;
 
 	// ITEM STATUS
 	public inline static var INVISIBLE = 0; // NON-VISIBLE	/ NON-COLLECTABLE
@@ -510,7 +510,6 @@ class MissionInfo { // }
 			startConditions: [[GOT_MISSION, 29], [GOT_MISSION, 5]],
 			conditions: [[GOT_SHOPITEM, ShopInfo.PODS]],
 			startItem: [],
-			// Mark the Interstellar Bank spare-envelope flag (item 17) without granting a life.
 			endItem: [[LIFE_TODO, COLLECTED_INV]]
 		},
 		{ // 31 ESCORP - COMBINAISON GRATUITE
@@ -717,7 +716,7 @@ class MissionInfo { // }
 			startItem: [],
 			endItem: [[NEW_LIFE], [MINERAI, 1000], [SALMEEN, INVISIBLE]]
 		},
-		{ // 48 ESCORP - SPY INTRODUCTION: A TEST OF LOYALTY
+		{
 			name: "mission_name_48",
 			desc: "mission_desc_48",
 			end: "mission_end_48",
@@ -734,7 +733,7 @@ class MissionInfo { // }
 			startItem: [],
 			endItem: []
 		},
-		{ // 49 FURI - SPY INTRODUCTION: A PROOF OF BRAVERY
+		{
 			name: "mission_name_49",
 			desc: "mission_desc_49",
 			end: "mission_end_49",
@@ -750,7 +749,7 @@ class MissionInfo { // }
 			startItem: [],
 			endItem: []
 		},
-		{ // 50 ESCORP -> FURI - SPY INFILTRATION: THE RIGHT MAN IN THE WRONG PLACE
+		{
 			name: "mission_name_50",
 			desc: "mission_desc_50",
 			end: "mission_end_50",
@@ -764,7 +763,7 @@ class MissionInfo { // }
 			startItem: [],
 			endItem: []
 		},
-		{ // 51 FURI -> ESCORP - SPY INFILTRATION: BEHIND ENEMY LINES
+		{
 			name: "mission_name_51",
 			desc: "mission_desc_51",
 			end: "mission_end_51",
@@ -926,8 +925,8 @@ class MissionInfo { // }
 			{x: -295, y: -142, fam: 8}, // EARTH MAP 40 - VOLCER
 			{x: -345, y: 359, fam: 8}, // EARTH MAP 41 - BALMANCH
 
-			{x: null, y: null, fam: 0}, // EARTH_PASS
-			{x: null, y: null, fam: 0}, // MODE_DIF
+			{x: null, y: null, fam: 0},
+			{x: null, y: null, fam: 0},
 		]);
 
 		ITEMS = a;

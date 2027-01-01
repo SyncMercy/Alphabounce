@@ -116,10 +116,6 @@ class Ball extends Element { // }
 		}
 
 		super.update();
-		// A collision can destroy this ball (a shade ball hitting a block or the
-		// ceiling, or any ball hitting a DEATH block). If it was the last ball,
-		// destroy() -> killPad() sets Game.me.pad to null, and checkPad() below
-		// would then crash reading pad.y. Stop updating a ball that is gone.
 		if (Game.me.pad == null || Game.me.balls.indexOf(this) < 0)
 			return;
 
@@ -153,7 +149,6 @@ class Ball extends Element { // }
 
 			case Cs.BALL_VOLT:
 				//
-				// One 1-in-5 roll per original 40 fps frame (this update runs once per display frame).
 				if (mt.Timer.tmod < 1.5 && Math.random() < 1 - Math.pow(0.8, FlashAnim.frames())) {
 					var mc = Game.me.dm.attach("mcBolt", Game.DP_PARTS);
 					mc.anchor.set(0.5, 0.6);
@@ -186,13 +181,6 @@ class Ball extends Element { // }
 					ca = 0.01;
 				}
 				if (trg != null) {
-					// Original Flash ran at 40 fps, where mt.Timer.tmod is 32/40 = 0.8.
-					// The heading impulse and "a += va" were applied once per frame and
-					// were not scaled by tmod (see the commented *mt.Timer.tmod).
-					// The port updates once per display frame, so at 60/144 Hz the ball
-					// turns more times per second, its turning circle shrinks, and it can
-					// loop inside a gap beside a block without touching it.
-					// Run the original steering step on a 40 fps clock instead.
 					if (kamikazeSteer == null)
 						kamikazeSteer = 0;
 					kamikazeSteer += mt.Timer.tmod;
@@ -349,7 +337,6 @@ class Ball extends Element { // }
 					root.smc.anchor.set(0.5, 6/13);
 					root.smc.loop = true;
 					root.smc.play();
-					// Played by the SWF timeline at 40 fps; advance it on real time instead.
 					FlashAnim.controlVolt(root.smc);
 			}
 		}

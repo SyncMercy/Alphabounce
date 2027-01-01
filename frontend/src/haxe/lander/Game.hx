@@ -167,7 +167,6 @@ class Game extends Module { // }
 
 		seed = new mt.OldRandom(x * 10000 + y);
 		currentPlanet = PLANETES[zid];
-		// Keep these non-null on planets without minerals / without ground so the hero update never iterates null.
 		if (minerals == null)
 			minerals = [];
 		if (houses == null)
@@ -327,36 +326,33 @@ class Game extends Module { // }
 	}
 
 	// PLANS
-	// Exact Flash game.swf landerPlan frame counts & nested smc.smc / smc.smc.smc RNG structure (zid 0..23)
 	static var PLAN_MAX:Array<Int> = [76, 131, 81, 53, 63, 63, 0, 46, 32, 52, 60, 45, 78, 70, 69, 56, 41, 76, 45, 45, 131, 48, 52, 41];
-	// Each entry per zid is RLE segments [count, n, s2Start, s2End] (n=0 => no smc.smc; s2Start=-1 => no smc.smc.smc)
 	static var PLAN_SUB_RLE:Array<Array<Array<Int>>> = [
-		[[75, 48, -1, -1]], // 0 Moltear
-		[[54, 0, -1, -1], [1, 1, -1, -1], [15, 0, -1, -1], [1, 1, -1, -1], [18, 0, -1, -1], [41, 1, -1, -1]], // 1 Soupaline
-		[[80, 0, -1, -1]], // 2 Lycans
-		[[52, 42, -1, -1]], // 3 Samosa
-		[[62, 119, -1, -1]], // 4 Tiboon
-		[[62, 91, 72, 91]], // 5 Balixt
-		[], // 6 Karbonis
-		[[12, 36, -1, -1], [12, 0, -1, -1], [21, 77, -1, -1]], // 7 Spignysos
-		[[17, 21, -1, -1], [3, 0, -1, -1], [1, 1, -1, -1], [2, 0, -1, -1], [1, 1, -1, -1], [2, 0, -1, -1], [1, 1, -1, -1], [2, 0, -1, -1], [1, 1, -1, -1], [1, 0, -1, -1]], // 8 Pofiak
-		[[51, 57, -1, -1]], // 9 Senegarde
-		[[54, 57, -1, -1], [5, 0, -1, -1]], // 10 Douriv
-		[[44, 39, -1, -1]], // 11 Grimorn
-		[[77, 36, -1, -1]], // 12 D-Tritus
-		[[69, 29, -1, -1]], // 13 Asteroide
-		[[59, 28, -1, -1], [9, 0, -1, -1]], // 14 Nalikors
-		[[55, 29, -1, -1]], // 15 Holovan
-		[[33, 24, -1, -1], [7, 1, -1, -1]], // 16 Khorlan
-		[[19, 0, -1, -1], [1, 5, -1, -1], [17, 0, -1, -1], [1, 5, -1, -1], [18, 0, -1, -1], [19, 5, -1, -1]], // 17 Cilorile
-		[[44, 39, -1, -1]], // 18 Tarciturne
-		[[44, 39, -1, -1]], // 19 Chagarina
-		[[54, 0, -1, -1], [1, 6, -1, -1], [15, 0, -1, -1], [1, 6, -1, -1], [18, 0, -1, -1], [41, 6, -1, -1]], // 20 Volcer
-		[[47, 21, 0, 21]], // 21 Balmanch
-		[[51, 57, -1, -1]], // 22 Folket
-		[[22, 1, -1, -1], [18, 6, -1, -1]], // 23 Terre
+		[[75, 48, -1, -1]],
+		[[54, 0, -1, -1], [1, 1, -1, -1], [15, 0, -1, -1], [1, 1, -1, -1], [18, 0, -1, -1], [41, 1, -1, -1]],
+		[[80, 0, -1, -1]],
+		[[52, 42, -1, -1]],
+		[[62, 119, -1, -1]],
+		[[62, 91, 72, 91]],
+		[],
+		[[12, 36, -1, -1], [12, 0, -1, -1], [21, 77, -1, -1]],
+		[[17, 21, -1, -1], [3, 0, -1, -1], [1, 1, -1, -1], [2, 0, -1, -1], [1, 1, -1, -1], [2, 0, -1, -1], [1, 1, -1, -1], [2, 0, -1, -1], [1, 1, -1, -1], [1, 0, -1, -1]],
+		[[51, 57, -1, -1]],
+		[[54, 57, -1, -1], [5, 0, -1, -1]],
+		[[44, 39, -1, -1]],
+		[[77, 36, -1, -1]],
+		[[69, 29, -1, -1]],
+		[[59, 28, -1, -1], [9, 0, -1, -1]],
+		[[55, 29, -1, -1]],
+		[[33, 24, -1, -1], [7, 1, -1, -1]],
+		[[19, 0, -1, -1], [1, 5, -1, -1], [17, 0, -1, -1], [1, 5, -1, -1], [18, 0, -1, -1], [19, 5, -1, -1]],
+		[[44, 39, -1, -1]],
+		[[44, 39, -1, -1]],
+		[[54, 0, -1, -1], [1, 6, -1, -1], [15, 0, -1, -1], [1, 6, -1, -1], [18, 0, -1, -1], [41, 6, -1, -1]],
+		[[47, 21, 0, 21]],
+		[[51, 57, -1, -1]],
+		[[22, 1, -1, -1], [18, 6, -1, -1]],
 	];
-	// Exact Flash game.swf landerDecor [n, s2Start, s2End] per zid 0..23
 	static var DECOR_RNG:Array<Array<Int>> = [
 		[0, -1, -1], [73, -1, -1], [95, -1, -1], [70, -1, -1], [1, -1, -1], [72, -1, -1],
 		[0, -1, -1], [80, 0, 76], [42, -1, -1], [0, -1, -1], [41, -1, -1], [18, -1, -1],
@@ -571,12 +567,6 @@ class Game extends Module { // }
 
 		var finalRenderTexture = RenderTexture.create(WIDTH, currentPlanet.gMax);
 		finalRenderTexture.draw(s, new Matrix());
-		// The original applies the planet's GlowFilters in place on bmpGround, so the
-		// ground used for collision / getGround() is the glowed one that is displayed
-		// (its crust extends several pixels above the raw terrain shape). Keep the
-		// collision pixels in sync with the displayed ground, otherwise surface
-		// minerals (and anything placed with getGround) sit on the raw shape and end
-		// up buried under the glowed crust drawn in the foreground.
 		var finalPx = finalRenderTexture.extract();
 		bmpGroundPx = finalPx;
 		bmpGround = cast finalPx.getTexture();
@@ -623,7 +613,6 @@ class Game extends Module { // }
 		var h = bmpDecorPx.height;
 		var src = bmpDecorPx.getPixels();
 		var rad = 4;
-		// Separable 1D dilation of alpha >= 100 (approximates Flash's 8px GlowFilter collision margin)
 		var horiz = new js.lib.Uint8Array(w * h);
 		for (y in 0...h) {
 			var rowOff = y * w;
@@ -733,12 +722,6 @@ class Game extends Module { // }
 		mcInter = cast dm.empty(DP_INTER);
 		mcInter._x = Cs.mcw;
 		var dm = new mt.DepthManager(mcInter);
-		// Side fuel capsule (original mcInterFuel). Its registration point sits just
-		// right of the artwork, so the flattened sprite anchored at (0, 0) on
-		// mcInter (x = Cs.mcw) was drawn entirely past the right edge of the screen.
-		// Rebuild it from the original layers: the red fill "smc" (sprite 495, placed
-		// at (-16.5, 35.1), scaled vertically from its bottom by Pad.incFuel) behind
-		// the capsule shell, both offset so the registration point is the origin.
 		var gauge = dm.empty(0);
 		var fill = HiResSprite.attach(gauge, "mcInterFuelFill", "smc", 0);
 		fill.anchor.set(24.6 / 51, 66 / 69);
@@ -787,8 +770,6 @@ class Game extends Module { // }
 		step = Outro;
 		fadeCoef = 0;
 		bmpScreen = RenderTexture.create(Cs.mcw, Cs.mch);
-		// Snapshot the landed scene (original: bmpScreen.draw(root)) so the photo on
-		// the outro table shows the Earth surface.
 		try {
 			(untyped Manager.app.renderer).render(root, bmpScreen, true);
 		} catch (e:Dynamic) {
@@ -807,21 +788,16 @@ class Game extends Module { // }
 			if (fadeCoef == 1) {
 				// bmpScreen.draw(root._parent);
 				mcScreen.removeMovieClip();
-				// The landing screenshot is not captured in this port, so hide the space
-				// map behind the outro with a black backdrop.
 				var backdrop = dm.empty(0);
 				backdrop.beginFill(0x000000);
 				backdrop.drawRect(0, 0, Cs.mcw, Cs.mch);
 				table = cast dm.attach("mcTable", 1);
 				table.play();
-				// The exported mcTable sheet is flattened, so rebuild the nested "smc" clips
-				// (the photo holder) that the original game.swf clip exposed.
 				if (table.smc == null)
 					table.smc = table.createEmptyMovieClip("smc", 94);
 				if (table.smc.smc == null)
 					table.smc.smc = table.smc.createEmptyMovieClip("smc", 2);
 				table.smc.smc.attachBitmap(bmpScreen, 0);
-				// Original text field sits at (1.2, 400.5), 20px white, centered, ~398px wide.
 				var tf:Table = cast table;
 				tf.field = table.initTextField("field", {
 					align: "center",
@@ -862,8 +838,6 @@ class Game extends Module { // }
 						if (mc.smc == null)
 							mc.smc = mc.createEmptyMovieClip("smc", 0);
 						mc._y = 65 + 150 * i;
-						// Flattened mcChoice sheet: recreate the title and body text fields
-						// (original positions (7, 4.75) and (7, 62), centered, ~389px wide).
 						if (mc.fieldTitle == null) {
 							mc.fieldTitle = mc.initTextField("fieldTitle", {
 								align: "center",

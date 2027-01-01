@@ -249,18 +249,10 @@ class Game extends Module { // }
 		mc.gotoAndStop(zid + 1);
 		mc.filters = [];
 
-		// The high-res mcZone frames are pre-scaled by each planet's radius, so a
-		// fixed 20x zoom matches the original radius-dependent scale
-		// (radius * 2 * mcw * 0.01 on a ~100px planet sprite).
 		var m = new Matrix();
 		m.scale(20, 20);
 		m.translate((ZoneInfo.list[zid].pos[0] - wx) * Cs.mcw + Module.Margin, (ZoneInfo.list[zid].pos[1] - wy) * Cs.mch + Module.Margin);
 
-		// Original Flash pipeline (Game.drawPlanet): draw the zoomed planet into
-		// its own bitmap, blur it by 8, add grayscale perlin noise at 40%, then
-		// draw it onto the background darkened by 30. The port used to draw the
-		// raw sprite straight onto the background, which left bright planets such
-		// as Lycans and Samosa washed out.
 		var w = Std.int(bmpBg.width);
 		var h = Std.int(bmpBg.height);
 		var bmp = RenderTexture.create(w, h);
@@ -275,7 +267,6 @@ class Game extends Module { // }
 			var a = data[o + 3];
 			if (a == 0)
 				continue;
-			// Pixels are premultiplied, so offsets scale with alpha.
 			var add = noise[i] * 0.4 * a / 255;
 			var sub = 30 * a / 255;
 			for (c in 0...3)
@@ -287,8 +278,6 @@ class Game extends Module { // }
 		shadeBrightBackground();
 	}
 
-	// Soft cloudy grayscale noise, standing in for BitmapData.perlinNoise
-	// (4 octaves, gray scale) which has no Pixi equivalent.
 	function planetNoise(w:Int, h:Int, seed:Int):Array<Float> {
 		var rnd = new mt.OldRandom(seed);
 		var out = [for (i in 0...w * h) 0.0];
@@ -326,13 +315,6 @@ class Game extends Module { // }
 		return out;
 	}
 
-	// Contrast protection for every planet: even after the original -30
-	// darkening, bright planet surfaces (Samosa, Tiboon, Khorlan, Spignysos,
-	// Folket, Lycans, Moltear...) stay close in luminance to the white ball, its
-	// trail and the pale bottom HUD icons. If the brighter part of the finished
-	// background does not reach BG_MIN_CONTRAST against white, darken the whole
-	// background in linear light while keeping its hue. Space levels never go
-	// through here.
 	static var BG_MIN_CONTRAST = 7.0;
 
 	function shadeBrightBackground() {
@@ -340,15 +322,10 @@ class Game extends Module { // }
 		var data = px.getPixels();
 		var w = px.width;
 		var h = px.height;
-		// Work in linear light so the decision follows real contrast against the
-		// white ball / pale HUD icons (saturated reds such as Moltear are bright
-		// to the eye but have a modest weighted luminance).
 		var lin = [for (i in 0...256) {
 			var c = i / 255;
 			c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
 		}];
-		// Histogram of linear luminance, so the brighter cloudy patches (not just
-		// the average) decide whether the ball and HUD icons stay readable.
 		var hist = [for (i in 0...1024) 0];
 		var n = 0;
 		for (y in Module.Margin...h - Module.Margin) {
@@ -372,12 +349,10 @@ class Game extends Module { // }
 				break;
 			}
 		}
-		// Contrast of white (L = 1) against the brighter part of the background.
 		var contrast = 1.05 / (brightL + 0.05);
 		if (contrast >= BG_MIN_CONTRAST || brightL <= 0)
 			return;
 		var targetL = 1.05 / BG_MIN_CONTRAST - 0.05;
-		// Scale linear light, then convert back through the sRGB curve.
 		var k = targetL / brightL;
 		var lut = [for (i in 0...256) {
 			var v = lin[i] * k;
@@ -552,7 +527,6 @@ class Game extends Module { // }
 		updateCursor();
 		updateTitle();
 
-		// Volt ball and bolt clips keep the original 40 fps SWF timing, even while paused.
 		FlashAnim.update();
 
 		if (pauseCoef != null)
@@ -1209,10 +1183,6 @@ class Game extends Module { // }
 		var bl = Math.max(2, mt.Timer.tmod * 4 * Cs.PQ);
 		StackBlur.__stackBlurCanvasRGBA(mcPlasma, mcPlasma.width, mcPlasma.height, bl, bl, 1);
 		ImageDataUtils.colorTransform(mcPlasma, new Rectangle(0, 0, mcPlasma.width, mcPlasma.height), cm);
-		// The plasma trail is drawn behind the balls. Upgraded ball skins have soft,
-		// semi-transparent edges, so the bright additive copy of the ball sitting under
-		// it bleeds through and makes the flying ball look blurry. Clear the plasma
-		// directly beneath each flying ball; the trail behind it is left intact.
 		clearPlasmaUnderBalls();
 		mcPlasmaResource.update();
 	}
@@ -1228,10 +1198,6 @@ class Game extends Module { // }
 				continue;
 			var cx = b.x * Cs.PQ;
 			var cy = b.y * Cs.PQ;
-			// Ball sprites are about 16px across; stay inside the silhouette so the trail remains.
-			// Halo (and the shade ball, which uses the same large translucent aura)
-			// is a soft glow reaching about 12px from the centre, so the small core
-			// radius leaves the blurred plasma copy visible through the aura.
 			var rad = (b.type == Cs.BALL_HALO || b.type == Cs.BALL_SHADE ? 12 : 6.5) * Cs.PQ;
 			var x0 = Std.int(Math.max(0, Math.floor(cx - rad - 1)));
 			var x1 = Std.int(Math.min(w - 1, Math.ceil(cx + rad + 1)));

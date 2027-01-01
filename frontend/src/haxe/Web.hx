@@ -15,8 +15,6 @@ class Web {
 	static var currentSection:String = null;
 
 	static public function initCurrentPage() {
-		// First load: /user opens the player page, everything else the missions.
-		// Later calls (e.g. after finishing a level) keep the currently active tab.
 		if (currentSection == null)
 			currentSection = location.pathname.contains("user") ? "user" : "missions";
 		showSection(currentSection);

@@ -21,10 +21,7 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 
 	public var flAdmin:Bool;
 	public var flEditor:Bool;
-	// Spy flag for the future faction spy questline: off before the spy mission, on afterwards.
-	// While on, the EVASION (86) envelope length penalty is skipped.
 	public var flSpy:Bool;
-	// Saved radiant-mission rank from the player's original faction when going undercover.
 	public var spyRank:Int;
 
 	public var pid:String;
@@ -147,7 +144,6 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 		flAdmin = info._flAdmin;
 
 		flEditor = info._flEditor;
-		// Saves written before the spy flag existed have no _flSpy: load them as off.
 		flSpy = info._flSpy == true;
 		spyRank = info._spyRank != null ? info._spyRank : 0;
 
@@ -164,9 +160,6 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 		chs = info._chs;
 		minerai = info._minerai;
 		missions = info._missions;
-		// Saves written before new missions were appended are shorter than the
-		// mission list. Pad the missing entries as not started so later checks
-		// can index every mission.
 		if (missions == null)
 			missions = [];
 		while (missions.length < MissionInfo.LIST.length)
@@ -262,7 +255,7 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 		houseDone = [];
 		tasks = [];
 		explo = 0;
-		createdAt = Math.floor(Date.now().getTime() / 1000); // seconds: the save codec stores integers as 32-bit
+		createdAt = Math.floor(Date.now().getTime() / 1000);
 
 		checkMission();
 	}
@@ -281,7 +274,7 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 
 		if (version < 3) { // createdAt field created
 			// Real creation date is unknown for pre-existing accounts, best effort: use migration time.
-			createdAt = Math.floor(Date.now().getTime() / 1000); // seconds: the save codec stores integers as 32-bit
+			createdAt = Math.floor(Date.now().getTime() / 1000);
 		}
 
 		version = LATEST_VERSION;
@@ -457,9 +450,6 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 		return p;
 	}
 
-	// Players who completed Salmeen Step 2 before it stopped sacrificing an envelope
-	// lost one spare envelope. If Mission 30 is done and the Interstellar Bank
-	// spare-envelope flag (LIFE_TODO) is unset, restore that envelope once.
 	public function compensateSalmeenEnvelope():Bool {
 		if (missions == null || missions[30] == null || missions[30].status != 1)
 			return false;
@@ -470,10 +460,6 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 		return true;
 	}
 
-	// Players who completed Star Dust (mission 16) before it granted the third
-	// envelope extension received the editor icon (item 70) instead. If mission 16
-	// is done and either the editor icon is still owned or the third extension
-	// (item 111) is missing, swap the editor icon for the extension once.
 	public function migrateStarDustExtension():Bool {
 		if (missions == null || missions[16] == null || missions[16].status != 1)
 			return false;

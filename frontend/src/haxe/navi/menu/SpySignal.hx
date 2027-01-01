@@ -22,7 +22,6 @@ class SpySignal extends navi.Menu {
 		panel._x = px;
 		panel._y = py;
 
-		// Dark green terminal frame matching the planet dialog style, without an alien portrait
 		var bg = new Graphics();
 		bg.lineStyle(2, 0x00CC00, 1.0);
 		bg.beginFill(0x143318, 0.95);
@@ -82,7 +81,6 @@ class SpySignal extends navi.Menu {
 		var field:pixi.core.text.Text = (cast mc).field;
 		field.anchor.set(0.5, 0.5);
 		field.text = label;
-		// Keep label comfortably inside the 101px button in every language
 		if (field.width > 90) {
 			var scale = 90.0 / field.width;
 			field.scale.set(scale, scale);
