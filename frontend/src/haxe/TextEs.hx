@@ -611,10 +611,10 @@ class TextEs /*implements mt.Protect*/ {//}
 	public static var ITEM_GIVER_EMAP_0 = "Bienvenu terrien. Je pense que cette artefact ancien issu de ta civilisation pourrait t'aider a retrouver ta route. Je peux te l'échanger contre ::price:: minerais qu'en penses-tu ?  ";
 
 	public static var BUTTON_PEOPLE = [
-		"ACCEPTER",
-		"REFUSER",
-		"PARTIR",
-		"DENONCER",
+		"ACEPTAR",
+		"RECHAZAR",
+		"SALIR",
+		"DENUNCIAR",
 	];
 
 	  ///////////////////
