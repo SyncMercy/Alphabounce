@@ -312,14 +312,13 @@ class Api implements IJSAsync {
 			player.houseDone.push([x, y]);
 	}
 
-	@:jsasync static function finishWarp(player:PlayerInfo, uid:String):Promise<PlayerInfo> {
+	@:jsasync static function finishWarp(player:PlayerInfo):Promise<jsasync.Nothing> {
 		player.tasks = [];
 		var wrapChanged = checkTravels(player);
 		wrapChanged = player.checkMission() || wrapChanged;
 		wrapChanged = ensureLevelMission(player).jsawait() || wrapChanged;
 		if (wrapChanged)
 			writeUserInfos(player).jsawait();
-		return getUserInfos(uid).jsawait();
 	}
 
 	@:jsasync static function applyNightmareReset(player:PlayerInfo, uid:String, itemId:Int):Promise<PlayerInfo> {
@@ -538,7 +537,8 @@ class Api implements IJSAsync {
 								var np = a[(id + 1) % 2];
 								trace('Warp to ${np[0]} ${np[1]}');
 								setPlayerPosition(player, np[0], np[1]).jsawait();
-								player = finishWarp(player, uid).jsawait();
+								finishWarp(player).jsawait();
+								player = getUserInfos(uid).jsawait();
 								var levelInfos:StringMap<Int> = getLevelMap(uid).jsawait();
 								if (levelInfos.get('${np[0]},${np[1]}') == null) {
 									levelInfos.set('${np[0]},${np[1]}', 1);
@@ -553,7 +553,8 @@ class Api implements IJSAsync {
 				} else if (player.gotItem(MissionInfo.RETROFUSER)) {
 					trace('Retrofuser warp to ${PlayerInfo.DEFAULT_X} ${PlayerInfo.DEFAULT_Y}');
 					setPlayerPosition(player, PlayerInfo.DEFAULT_X, PlayerInfo.DEFAULT_Y).jsawait();
-					player = finishWarp(player, uid).jsawait();
+					finishWarp(player).jsawait();
+					player = getUserInfos(uid).jsawait();
 				}
 
 				_ServerResponse._SetInfos(getEncodedUserInfos(player).jsawait(), null, 0);
