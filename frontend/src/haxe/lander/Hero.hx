@@ -14,7 +14,6 @@ class Hero extends lander.pix.Phys { // }
 	public static var WALK_SPEED = 2;
 
 	public var flWalk:Bool;
-	public var flStopRun:Bool;
 	public var flJump:Bool;
 	public var flLandingReady:Bool;
 	public var flControl:Bool;
@@ -90,14 +89,13 @@ class Hero extends lander.pix.Phys { // }
 			root.smc = null;
 		}
 		while (root.children.length > 0) {
-			var ch = root.children[0];
-			root.removeChild(ch);
+			var child = root.children[0];
+			root.removeChild(child);
 		}
 
 		root.smc = HiResSprite.attach(root, spriteName, "smc", 0, file);
 		root.smc.anchor.set(0.5, 1);
 		root.smc.loop = (label == "Stand" || label == "Fly");
-		flStopRun = false;
 		if (label == "Run") {
 			root.smc.stop();
 		} else {
@@ -207,8 +205,8 @@ class Hero extends lander.pix.Phys { // }
 				var ry = (y + lander.Game.me.base._y).int();
 
 				// trace('Hit test $x $y (-lim=${y - 580}) : ' + lander.Game.me.isFree(x, y));
-				var pb = lander.Game.me.pad.root.getBounds();
-				if (rx >= pb.x && rx <= pb.x + pb.width && ry >= pb.y && ry <= pb.y + pb.height) {
+				var padBounds = lander.Game.me.pad.root.getBounds();
+				if (rx >= padBounds.x && rx <= padBounds.x + padBounds.width && ry >= padBounds.y && ry <= padBounds.y + padBounds.height) {
 					lander.Game.me.pad.receiveHero();
 					return;
 				}
@@ -272,12 +270,10 @@ class Hero extends lander.pix.Phys { // }
 
 	function updateLanding() {
 		if (lander.Game.me.flPress && flControl) {
-			flStopRun = false;
 			updateWalk();
 		} else {
-			if (flWalk || flStopRun || curAnim == "Run") {
+			if (flWalk || curAnim == "Run") {
 				flWalk = false;
-				flStopRun = false;
 				frame = 0;
 				playAnim("Stand");
 			}
