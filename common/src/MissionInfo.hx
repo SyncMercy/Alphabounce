@@ -26,6 +26,9 @@ class MissionInfo { // }
 	public inline static var SPY_OFF = 11;
 	public inline static var NOT_MISSION_STARTED = 12;
 	public inline static var MANUAL_COMPLETE = 13;
+	public inline static var SPY_ON = 14;
+	public inline static var MISSION_ACTIVE = 15;
+	public inline static var SPY_STAY_TRIGGER = 16;
 
 	// ITEM STATUS
 	public inline static var INVISIBLE = 0; // NON-VISIBLE	/ NON-COLLECTABLE
@@ -772,6 +775,66 @@ class MissionInfo { // }
 				[GOT_MISSION, 49],
 				[SPY_OFF],
 				[NOT_MISSION_STARTED, 50]
+			],
+			conditions: [[MANUAL_COMPLETE]],
+			startItem: [],
+			endItem: []
+		},
+		{
+			name: "mission_name_52",
+			desc: "mission_desc_52",
+			end: "mission_end_52",
+			startConditions: [
+				[SPY_ON],
+				[GOT_MISSION, 50],
+				[IS_FACTION, 2],
+				[GOT_MISSION, 33],
+				[GOT_MISSION, 34],
+				[GOT_MISSION, 40],
+				[GOT_MISSION, 39],
+				[GOT_MISSION, 23]
+			],
+			conditions: [[MANUAL_COMPLETE]],
+			startItem: [],
+			endItem: []
+		},
+		{
+			name: "mission_name_53",
+			desc: "mission_desc_53",
+			end: "mission_end_53",
+			startConditions: [
+				[MISSION_ACTIVE, 52],
+				[SPY_STAY_TRIGGER, 75, -26, 10, 3]
+			],
+			conditions: [[MANUAL_COMPLETE]],
+			startItem: [],
+			endItem: []
+		},
+		{
+			name: "mission_name_54",
+			desc: "mission_desc_54",
+			end: "mission_end_54",
+			startConditions: [
+				[SPY_ON],
+				[GOT_MISSION, 51],
+				[IS_FACTION, 1],
+				[GOT_MISSION, 36],
+				[GOT_MISSION, 45],
+				[GOT_MISSION, 42],
+				[GOT_MISSION, 38],
+				[GOT_MISSION, 37]
+			],
+			conditions: [[MANUAL_COMPLETE]],
+			startItem: [],
+			endItem: []
+		},
+		{
+			name: "mission_name_55",
+			desc: "mission_desc_55",
+			end: "mission_end_55",
+			startConditions: [
+				[MISSION_ACTIVE, 54],
+				[SPY_STAY_TRIGGER, 64, 151, 10, 3]
 			],
 			conditions: [[MANUAL_COMPLETE]],
 			startItem: [],

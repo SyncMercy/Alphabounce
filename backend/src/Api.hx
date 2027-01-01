@@ -355,7 +355,7 @@ class Api implements IJSAsync {
 					if (p[0] == x && p[1] == y)
 						visited = true;
 				_ServerResponse._ConfirmLander(hasMineral, 0, visited);
-			case _EndLander(victory, mineral, missiles, caps, itemId, travel, flMarkHouse):
+			case _EndLander(victory, mineral, missiles, caps, itemId, travel, flMarkHouse, spyReturnMission):
 				trace('End lander ${player.x} ${player.y}: victory=$victory minerals=$mineral');
 				if (mineral > 0) {
 					markLanderDepleted(player, player.x, player.y).jsawait();
@@ -394,6 +394,8 @@ class Api implements IJSAsync {
 						player.houseDone.push([player.x, player.y]);
 				}
 				player.tasks = [];
+				if (spyReturnMission != null)
+					applySpyReturnMission(player, spyReturnMission);
 				checkTravels(player);
 				player.checkMission();
 				ensureLevelMission(player).jsawait();
@@ -439,6 +441,10 @@ class Api implements IJSAsync {
 				if (shopItems != null && shopItems.length > 0) {
 					for (id in shopItems)
 						player.shopItems[id] = 0;
+					changed = true;
+				}
+				if (victory && ((player.missions[52] != null && player.missions[52].status == 0) || (player.missions[54] != null && player.missions[54].status == 0))) {
+					player.spyReturnWins++;
 					changed = true;
 				}
 				changed = player.checkMission() || changed;
@@ -636,6 +642,69 @@ class Api implements IJSAsync {
 				"?";
 		}
 		res.end('<r>${Serializer.run(response)}</r>');
+	}
+
+	static function applySpyReturnMission(player:PlayerInfo, missionId:Int) {
+		if (!player.flSpy)
+			return;
+		var m = player.missions[missionId];
+		if (m == null || m.status != 0)
+			return;
+		var expectedPos = switch (missionId) {
+			case 52: [75, -26];
+			case 53: [67, 151];
+			case 54: [64, 151];
+			case 55: [80, -24];
+			default: null;
+		};
+		if (expectedPos == null || player.x != expectedPos[0] || player.y != expectedPos[1])
+			return;
+		if ((missionId == 52 || missionId == 54) && player.shopItems[ShopInfo.ANTENNA] != 1)
+			return;
+
+		var now = Date.now().getTime();
+		m.status = 1;
+		m.timestamp = -1;
+		var log:_LogData = {
+			_id: missionId,
+			_status: 1,
+			_timestamp: now,
+		};
+		player.tasks.push(log);
+		player.missionLog.push(log);
+
+		var otherId = switch (missionId) {
+			case 52: 53;
+			case 53: 52;
+			case 54: 55;
+			case 55: 54;
+			default: -1;
+		};
+		if (otherId >= 0 && player.missions[otherId] != null) {
+			player.missions[otherId].status = -2;
+			player.missions[otherId].timestamp = -1;
+		}
+
+		player.spyReturnWins = 0;
+		player.minerai += 15000;
+
+		switch (missionId) {
+			case 52:
+				player.faction = 1;
+				player.rank = player.spyRank;
+				player.items[MissionInfo.BELT_PASS] = MissionInfo.COLLECTED;
+				if (player.missions[35] != null) {
+					player.missions[35].status = 0;
+					player.missions[35].timestamp = now;
+				}
+				player.levelMission = null;
+			case 54:
+				player.faction = 2;
+				player.rank = player.spyRank;
+				player.items[MissionInfo.EVASION] = MissionInfo.COLLECTED;
+				player.levelMission = null;
+			default:
+		}
 	}
 
 	@:jsasync static function logout(req:ExpressRequest, res:ExpressResponse, next:?Dynamic->Void) {

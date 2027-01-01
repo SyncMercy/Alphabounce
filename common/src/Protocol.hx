@@ -6,7 +6,7 @@ enum _ServerRequest {
 	_SubmitLevel(str:String);
 
 	_PlayLander(x:Int, y:Int);
-	_EndLander(victory:Bool, mineral:Int, missiles:Int, caps:Int, itemId:Int, travel:_Travel, flMarkHouse:Bool);
+	_EndLander(victory:Bool, mineral:Int, missiles:Int, caps:Int, itemId:Int, travel:_Travel, flMarkHouse:Bool, ?spyReturnMission:Int);
 
 	_AskPendingLevels(x:Int, y:Int);
 	_SelectPendingLevel(x:Int, y:Int, id:Int);
@@ -44,6 +44,7 @@ typedef _PlayerData = {
 	public var _flEditor:Bool;
 	@:optional public var _flSpy:Bool;
 	@:optional public var _spyRank:Int;
+	@:optional public var _spyReturnWins:Int;
 	public var _version:Int;
 	public var _nick:String;
 	public var _pid:String;

@@ -615,6 +615,13 @@ class TextEs /*implements mt.Protect*/ {//}
 	public static var SPY_SIGNAL_CONFIRM = "AVISAR";
 	public static var SPY_SIGNAL_CANCEL = "CANCELAR";
 
+	public static var SPY_RETURN_NPC_52 = "Hola. Así que es usted, eh... Hagamos esto rápido. Solo ponga su dedo en este dispositivo para que pueda acceder a su envoltorio mediante su huella, sin código de anulación, y enviaremos estos datos directamente a Durand.";
+	public static var SPY_RETURN_NPC_53 = "Qué historia tan loca, amigo mío. Pero confío en ti y te creo. Deberíamos hablar con Kefrid Shelfis ahora mismo. Vamos juntos: responderé por ti y me aseguraré de que puedas quedarte con nosotros.";
+	public static var SPY_RETURN_NPC_54 = "¡El héroe del FURI! Ven rápido, amigo mío. Solo conecta este cable aquí y ejecutaremos un extractor de datos en la red del ESCorp de forma remota. ¡Ojalá consigamos algo bueno!";
+	public static var SPY_RETURN_NPC_55 = "Sí, ya sabíamos de sus vínculos con el FURI. Pero oficialmente no había hecho nada sospechoso, así que no podíamos actuar. Que usted confiese nos ahorra un dolor de cabeza. Si su información es lo bastante buena, podemos limpiar su expediente y darle una buena prima. ¿Le parece bien?";
+	public static var SPY_RETURN_NO_ANTENNA_52 = "¿Sin Antena KI-WI? No puedo acceder a la red sin ella. Vuelva cuando su envoltorio esté equipado.";
+	public static var SPY_RETURN_NO_ANTENNA_54 = "¿Sin Antena KI-WI? No puedo acceder a la red sin ella. Vuelve cuando tu envoltorio esté equipado.";
+
 	public static var BUTTON_PEOPLE = [
 		"ACCEPTER",
 		"REFUSER",
@@ -1107,6 +1114,22 @@ class TextEs /*implements mt.Protect*/ {//}
 		"mission_name_51" => "Tras las líneas enemigas",
 		"mission_desc_51" => "<p>¡Camarada ::name::! Habla <strong>Kefrid Shelfis</strong>. Me alegra volver a hablar contigo, pues hoy es verdaderamente un día glorioso. Te enviamos de nuevo en misión encubierta al ESCorp. Te abrirás camino allí hasta obtener acceso a su tecnología más avanzada y a sus secretos más profundos. Uno de nuestros agentes encubiertos allí manipulará el sistema con una identidad falsa para ti, de modo que el ESCorp piense que eres un prisionero común. Dirígete a <em>[2][2]</em> y da la señal una vez allí. Entonces activaremos un reinicio del ordenador de tu envoltorio para volver a introducirte en los archivos del ESCorp.</p>",
 		"mission_end_51" => "<p>Tu misión más peligrosa comienza ahora. Recuerda que hasta que recibas luz verde del ESCorp, NO debes cruzar el cinturón de Karbonis, ¡o toda esta misión se arruinará! Volveremos a ponernos en contacto cuando sea el momento de sacarte de allí. ¡Buena suerte!</p>",
+
+		"mission_name_52" => "De vuelta al remitente",
+		"mission_desc_52" => "<p>Hola prisionero ::name::. Habla el general Durand. Has hecho un gran trabajo hasta ahora en tu misión de infiltración, sobre todo al recuperar ese prototipo secreto de bola que nos robaron esos rebeldes. Pero ha llegado el momento de que vuelvas a casa. Asegúrate de que tu envoltorio lleve una Antena KI-WI, dirígete a [75][-26] y aterriza allí. Un técnico de operaciones especiales del ESCorp usará tu alta acreditación en la red del FURI para descargar hasta el último dato que podamos conseguir. Se restablecerán tu rango y tu estatus dentro del ESCorp, se revelará la verdad sobre tu misión y te recompensaremos con 15.000 minerales y una reducción de condena por un trabajo bien hecho.</p>",
+		"mission_end_52" => "<p>¡Bien hecho, prisionero ::name::! Operaciones especiales estará muy ocupada con todos esos datos que nos has traído. Tu rango y tu estatus han sido restablecidos. Te hemos transferido 15.000 minerales y hemos reducido tu condena un 10 %. También puedes quedarte con todo lo que obtuviste durante tu infiltración. Durand fuera.</p>",
+
+		"mission_name_53" => "Familia elegida",
+		"mission_desc_53" => "<p>No dejas de repetir en tu cabeza la transmisión de Durand. Sabes que tu condena es perpetua: por mucho que recorten, nunca te dejarán salir. Así que tal vez, solo tal vez... ¿deberías contarles a tus amigos actuales lo que ocurre? Después de todo, tienes información interna del ESCorp, algo que debería resultarles muy valioso... Un amigo de confianza vive en [67][151]. Si quieres quedarte en el FURI, probablemente deberías hablar con él.</p>",
+		"mission_end_53" => "<p>Fiel a su palabra, fuisteis juntos a ver a Kefrid Shelfis y lo confesaste todo. Tras un largo interrogatorio en el que revelaste todo lo que sabías sobre el ESCorp, aceptó que siguieras siendo miembro de pleno derecho del FURI e incluso te dio 15.000 minerales como agradecimiento por tu honestidad y tu información.</p>",
+
+		"mission_name_54" => "Un lazo inquebrantable",
+		"mission_desc_54" => "<p>¡Hola camarada ::name::! Habla Kefrid Shelfis. Tu misión de espionaje parece ir de maravilla. Ese nuevo misil tuyo en particular es muy impresionante. Pero me temo que tu tapadera está a punto de quedar al descubierto. Debes retirarte ahora mismo. Vuelve a [64][151] con una Antena KI-WI y aterriza allí: un amigo mío intentará extraer todos los archivos a los que llegue tu acceso en la red del ESCorp. Cuando termine, volverás a ser oficialmente uno de los nuestros, ¡y he logrado reunir 15.000 minerales para el regreso de nuestro héroe!</p>",
+		"mission_end_54" => "<p>¡Bienvenido de vuelta, camarada! Hoy es probablemente el mejor día que ha vivido el FURI. Hemos descubierto secretos muy jugosos que el ESCorp habría preferido mantener bien enterrados. Aquí tienes tus 15.000 minerales, ¡y asegúrate de dar buen uso a toda esa tecnología del ESCorp que has robado!</p>",
+
+		"mission_name_55" => "Más vale malo conocido",
+		"mission_desc_55" => "<p>Desde que recibiste noticias de Shelfis, no dejas de preguntarte si el FURI es de verdad tu lugar. Después de todo, el ESCorp no te envía a misiones peligrosas para liberar prisioneros, y te deja probar su tecnología más avanzada, lo que te ha venido de maravilla hasta ahora. Quizás lo que necesitas es una vida tranquila. Sabes que hay una sede local de operaciones especiales del ESCorp en Cilorile, en [80][-24]. ¿Quizás podrías negociar tu permanencia definitiva en el ESCorp, e incluso una recompensa, a cambio de todo lo que sabes sobre el FURI?</p>",
+		"mission_end_55" => "<p>Tu información fue lo bastante útil, prisionero. Gracias a ti podremos aplastar al FURI de una vez por todas. Borramos discretamente de tu expediente todos los rastros molestos que dejaron tus antiguos amigos y, para guardar las apariencias, te enviamos una recompensa de 15.000 minerales como «prima especial» por tu ayuda.</p>",
 
 		"mission_name_X" => "La carrera del mineral",
 		"mission_desc_X" =>

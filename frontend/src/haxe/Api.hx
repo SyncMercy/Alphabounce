@@ -125,10 +125,10 @@ class Api { // }
 	}
 
 	//
-	static public function endLander(flVictory:Bool, min:Int, mis:Int, caps:Int, travel:_Travel, itemId:Int, flMarkHouse:Bool) {
-		trace('API: end lander ($flVictory, $min, $mis, $caps, $itemId, $travel, $flMarkHouse)');
+	static public function endLander(flVictory:Bool, min:Int, mis:Int, caps:Int, travel:_Travel, itemId:Int, flMarkHouse:Bool, ?spyReturnMission:Int) {
+		trace('API: end lander ($flVictory, $min, $mis, $caps, $itemId, $travel, $flMarkHouse, $spyReturnMission)');
 		#if prod
-		serverRequest(_EndLander(flVictory, min, mis, caps, itemId, travel, flMarkHouse), true);
+		serverRequest(_EndLander(flVictory, min, mis, caps, itemId, travel, flMarkHouse, spyReturnMission), true);
 		#else
 		haxe.Timer.delay(function() {
 			Api.setInfos();

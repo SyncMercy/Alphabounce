@@ -616,6 +616,13 @@ class TextEn /*implements mt.Protect*/ {//}
 	public static var SPY_SIGNAL_CONFIRM = "SIGNAL";
 	public static var SPY_SIGNAL_CANCEL = "CANCEL";
 
+	public static var SPY_RETURN_NPC_52 = "Hello. So you're the one, huh... Let's make this quick. Just put your finger on this device so I can access your envelope through your fingerprint, no override code needed, and we'll get this data flowing straight to Durand.";
+	public static var SPY_RETURN_NPC_53 = "That's one crazy story, my friend. But I trust you, and I believe you. We should talk to Kefrid Shelfis right away. Let's go together: I'll vouch for you and make sure you can stay with us.";
+	public static var SPY_RETURN_NPC_54 = "The hero of the FURI! Come quick, my friend. Just plug this cable in here and we'll run a data extractor on the ESCorp network remotely. Hopefully we'll get something good!";
+	public static var SPY_RETURN_NPC_55 = "Yeah, we already knew about your ties to the FURI. But officially, you hadn't done anything suspicious, so we couldn't really act. You coming clean saves us a headache. If your intel is good enough, we can clean up your record and give you a nice bonus. Does that work for you?";
+	public static var SPY_RETURN_NO_ANTENNA_52 = "No KI-WI Antenna? I can't reach the network without one. Come back once your envelope is equipped.";
+	public static var SPY_RETURN_NO_ANTENNA_54 = "No KI-WI Antenna? I can't reach the network without one. Come back once your envelope is equipped.";
+
 	public static var BUTTON_PEOPLE = [
 		"ACCEPT",
 		"REFUSE",
@@ -1156,6 +1163,22 @@ Congratulations, prisoner ::name::, we have transferred the new FORA 7R-Z mine's
 	 "mission_name_51" => "Behind enemy lines",
 	 "mission_desc_51" => "<p>Comrade ::name::! This is <strong>Kefrid Shelfis</strong>. I am glad to speak with you again, as today is a glorious day indeed. We're sending you deep undercover back to the ESCorp. You'll work your way there, until you're given access to their most cutting-edge tech and deepest secrets. One of our undercover agents there will spoof the system with a fake identity for you, so that the ESCorp thinks you're a regular prisoner. Head to <em>[2][2]</em> and give the signal once you're there. We will then trigger a reset of your envelope's computer to get you back in the ESCorp's files.</p>",
 	 "mission_end_51" => "<p>Your most dangerous mission starts now. Remember that until you get the go-ahead from the ESCorp, you should NOT cross the Karbonis belt, or this whole mission will be ruined! We'll get back to you when it's time to pull you out. Godspeed!</p>",
+
+	 "mission_name_52" => "Return to sender",
+	 "mission_desc_52" => "<p>Hello prisoner ::name::. General Durand speaking. You have done very well so far in your infiltration task, especially retrieving that secret ball prototype those rebels took from us. But it is time for you to come home. Ensure that your envelope is equipped with a KI-WI Antenna, make your way to [75][-26] and land there. An ESCorp technician from Special Ops will use your high accreditation to the FURI network to download every last piece of intel we can get. Your rank and status inside the ESCorp will be restored, the truth of your mission revealed, and we will reward you with 15,000 minerals and a shortened sentence, for a job well done.</p>",
+	 "mission_end_52" => "<p>Well done prisoner ::name::! Special Ops will be very busy with all that data you got us. Your rank and status have been restored. We've transferred 15,000 minerals to you, and shortened your sentence by 10%. You can also keep everything that you obtained during your infiltration. Durand out.</p>",
+
+	 "mission_name_53" => "Chosen Family",
+	 "mission_desc_53" => "<p>You keep replaying Durand's transmission. You know that your sentence is forever, no matter how much is shaved off, they'll never let you out. So, maybe, just maybe... You should tell your current friends what's going on instead? You have some insider knowledge of ESCorp after all, this should prove valuable enough to them... A trusted friend lives at [67][151]. If you want to stay with the FURI, you should probably talk to him.</p>",
+	 "mission_end_53" => "<p>True to his word, the two of you went to see Kefrid Shelfis together, and you confessed everything. After a long debrief and spilling all that you knew about the ESCorp, he agreed to let you remain a full member of the FURI, and even gave you 15,000 minerals, as a thanks for your honesty and for your information.</p>",
+
+	 "mission_name_54" => "A bond that never breaks",
+	 "mission_desc_54" => "<p>Hello comrade ::name::! This is Kefrid Shelfis speaking. Your spy mission seems to be going very well. That new missile of yours in particular is very impressive. But I'm afraid that your cover is about to be blown. You need to pull out now. Come back to [64][151] with a KI-WI Antenna and land there, a friend of mine will try to get whatever files your access can reach on the ESCorp network. Once that's done, you'll be one of ours officially again, and I have managed to gather 15,000 minerals for the return of our hero!</p>",
+	 "mission_end_54" => "<p>Welcome back comrade! Today is most likely the best day the FURI ever had. We have found some very juicy secrets the ESCorp would rather have kept buried deep. Here are your 15,000 minerals, and make sure to put to good use all that stolen ESCorp tech you got!</p>",
+
+	 "mission_name_55" => "The devil you know",
+	 "mission_desc_55" => "<p>Ever since you got word from Shelfis, you keep wondering if the FURI is the right home for you. The ESCorp isn't sending you on dangerous missions to free prisoners after all, and they let you test their latest and greatest tech, which has been a boon for you so far. Maybe a quiet life is what you need. You know that there is a local branch of ESCorp's Special Operations on Cilorile, at [80][-24]. Maybe you could negotiate your full stay at the ESCorp, perhaps even a reward, for all that you know about the FURI?</p>",
+	 "mission_end_55" => "<p>Your info was useful enough, prisoner. Thanks to you, we'll be able to crush the FURI once and for all. We quietly scrubbed all the messy traces your former friends left behind in your file, and to keep appearances above board, we're sending you a 15,000-mineral reward as a \"special bonus\" for your help.</p>",
 
 	 "mission_name_X" => "The mineral race",
 	 "mission_desc_X" => "Our Beridim-7VX project seems to demand more resources than we thought, the ESCorp is being asked for on many sides and needs to increase its mineral production. The first prisoner who will reach 200 mineral units will get a 24 SHCs bonus.",

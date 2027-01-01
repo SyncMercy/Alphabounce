@@ -592,6 +592,13 @@ class TextFr { // }
 	public static var SPY_SIGNAL_CONFIRM = "SIGNAL";
 	public static var SPY_SIGNAL_CANCEL = "ANNULER";
 
+	public static var SPY_RETURN_NPC_52 = "Bonjour. Alors c'est vous, hein... Faisons vite. Posez simplement votre doigt sur cet appareil pour que je puisse accéder à votre enveloppe grâce à votre empreinte, sans code de contournement, et les données partiront directement chez Durand.";
+	public static var SPY_RETURN_NPC_53 = "Quelle histoire de fou, mon ami. Mais j'ai confiance en toi, et je te crois. On devrait aller voir Kefrid Shelfis tout de suite. Allons-y ensemble : je me porterai garant de toi et je ferai en sorte que tu puisses rester parmi nous.";
+	public static var SPY_RETURN_NPC_54 = "Le héros du FURI ! Viens vite, mon ami. Branche simplement ce câble ici et on lancera un extracteur de données à distance sur le réseau de l'ESCorp. Espérons qu'on trouve quelque chose d'intéressant !";
+	public static var SPY_RETURN_NPC_55 = "Oui, nous étions déjà au courant de vos liens avec le FURI. Mais officiellement, vous n'aviez rien fait de suspect, donc nous ne pouvions pas vraiment agir. Que vous passiez aux aveux nous évite bien des maux de tête. Si vos informations sont suffisamment bonnes, nous pouvons blanchir votre dossier et vous verser une jolie prime. Ça vous convient ?";
+	public static var SPY_RETURN_NO_ANTENNA_52 = "Pas d'Antenne KI-WI ? Impossible d'accéder au réseau sans elle. Revenez quand votre enveloppe en sera équipée.";
+	public static var SPY_RETURN_NO_ANTENNA_54 = "Pas d'Antenne KI-WI ? Impossible d'accéder au réseau sans elle. Reviens quand ton enveloppe en sera équipée.";
+
 	public static var BUTTON_PEOPLE = ["ACCEPTER", "REFUSER", "PARTIR", "DENONCER",];
 
 	///////////////////
@@ -1027,6 +1034,22 @@ class TextFr { // }
 		"mission_name_51" => "En territoire ennemi",
 		"mission_desc_51" => "<p>Compagnon ::name:: ! Ici <strong>Kefrid Shelfis</strong>. Je suis ravi de vous reparler, car ce jour est glorieux. Nous vous renvoyons chez l'ESCorp, cette fois-ci en tant que taupe pour nous. Vous y ferez votre chemin jusqu'à obtenir l'accès à leurs technologies les plus avancées et à leurs secrets les plus profonds. L'un de nos agents infiltrés sur place falsifiera le système avec une fausse identité pour vous, afin que l'ESCorp pense que vous êtes un détenu ordinaire. Rendez-vous en <em>[2][2]</em> et donnez le signal une fois sur place. Nous déclencherons alors une réinitialisation de l'ordinateur de votre enveloppe pour vous réintégrer dans les fichiers de l'ESCorp.</p>",
 		"mission_end_51" => "<p>Votre mission la plus dangereuse commence maintenant. N'oubliez pas que tant que vous n'avez pas le feu vert de l'ESCorp, vous ne devez PAS traverser la ceinture de Karbonis, sinon toute cette mission sera ruinée ! Nous reprendrons contact lorsqu'il sera temps de vous exfiltrer. Bonne chance !</p>",
+
+		"mission_name_52" => "Retour à l'envoyeur",
+		"mission_desc_52" => "<p>Bonjour détenu ::name::. Ici le général Durand. Vous avez fait du très bon travail jusqu'ici dans votre mission d'infiltration, en particulier en récupérant ce prototype de balle secret que ces rebelles nous avaient dérobé. Mais il est temps pour vous de rentrer. Assurez-vous que votre enveloppe soit équipée d'une Antenne KI-WI, rendez-vous en [75][-26] et posez-vous là-bas. Un technicien des opérations spéciales de l'ESCorp utilisera votre haute accréditation sur le réseau du FURI pour télécharger jusqu'à la moindre information disponible. Votre rang et votre statut au sein de l'ESCorp vous seront rendus, la vérité sur votre mission sera révélée, et nous vous récompenserons avec 15 000 minerais et une réduction de peine, pour ce travail bien fait.</p>",
+		"mission_end_52" => "<p>Bien joué, détenu ::name:: ! Les opérations spéciales vont avoir fort à faire avec toutes les données que vous nous avez rapportées. Votre rang et votre statut vous ont été rendus. Nous vous avons transféré 15 000 minerais, et votre peine a été réduite de 10 %. Vous pouvez également conserver tout ce que vous avez obtenu pendant votre infiltration. Durand, terminé.</p>",
+
+		"mission_name_53" => "La famille qu'on choisit",
+		"mission_desc_53" => "<p>Vous repassez sans cesse la transmission de Durand dans votre tête. Vous savez que votre peine est à perpétuité : peu importe combien on en retranche, ils ne vous laisseront jamais sortir. Alors, peut-être, juste peut-être... Devriez-vous plutôt dire à vos amis actuels ce qui se passe ? Après tout, vous avez une connaissance de l'intérieur de l'ESCorp, ce qui devrait leur être suffisamment précieux... Un ami de confiance vit en [67][151]. Si vous voulez rester au FURI, vous devriez sans doute aller lui parler.</p>",
+		"mission_end_53" => "<p>Fidèle à sa parole, il vous a accompagné jusqu'à Kefrid Shelfis, et vous avez tout avoué. Après un long débriefing où vous avez révélé tout ce que vous saviez sur l'ESCorp, il a accepté que vous restiez un membre à part entière du FURI, et vous a même offert 15 000 minerais, pour vous remercier de votre honnêteté et de vos informations.</p>",
+
+		"mission_name_54" => "Un lien indéfectible",
+		"mission_desc_54" => "<p>Compagnon ::name:: ! Ici Kefrid Shelfis. Votre mission d'espionnage semble se dérouler à merveille. Ce nouveau missile en particulier est très impressionnant. Mais je crains que votre couverture ne soit sur le point d'être grillée. Vous devez vous retirer dès maintenant. Revenez en [64][151] avec une Antenne KI-WI et posez-vous là-bas : un ami à moi tentera de récupérer tous les fichiers du réseau de l'ESCorp auxquels votre accès permet d'accéder. Une fois cela fait, vous serez à nouveau officiellement l'un des nôtres, et j'ai réussi à réunir 15 000 minerais pour le retour de notre héros !</p>",
+		"mission_end_54" => "<p>Bon retour parmi nous, compagnon ! C'est sans doute le plus beau jour de toute l'histoire du FURI. Nous avons découvert des secrets très croustillants que l'ESCorp aurait préféré garder profondément enterrés. Voici vos 15 000 minerais, et faites bon usage de toute la technologie ESCorp que vous avez dérobée !</p>",
+
+		"mission_name_55" => "Mieux vaut un mal connu",
+		"mission_desc_55" => "<p>Depuis le message de Shelfis, vous vous demandez sans cesse si le FURI est vraiment votre place. Après tout, l'ESCorp ne vous envoie pas en missions dangereuses pour libérer des prisonniers, et elle vous laisse tester ses dernières technologies, ce qui vous a été bien utile jusqu'ici. Peut-être qu'une vie tranquille est ce dont vous avez besoin. Vous savez qu'il existe une antenne locale des opérations spéciales de l'ESCorp sur Cilorile, en [80][-24]. Peut-être pourriez-vous y négocier votre maintien définitif au sein de l'ESCorp, voire une récompense, en échange de tout ce que vous savez sur le FURI ?</p>",
+		"mission_end_55" => "<p>Vos informations se sont avérées suffisamment utiles, détenu. Grâce à vous, nous allons pouvoir écraser le FURI une bonne fois pour toutes. Nous avons discrètement effacé de votre dossier toutes les traces gênantes laissées par vos anciens amis et, pour sauver les apparences, nous vous versons une récompense de 15 000 minerais en guise de « prime spéciale » pour votre aide.</p>",
 
 		"mission_name_X" => "La course au minerai",
 		"mission_desc_X" =>

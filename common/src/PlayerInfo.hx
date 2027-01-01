@@ -23,6 +23,7 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 	public var flEditor:Bool;
 	public var flSpy:Bool;
 	public var spyRank:Int;
+	public var spyReturnWins:Int;
 
 	public var pid:String;
 
@@ -99,6 +100,7 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 			_flEditor: flEditor,
 			_flSpy: flSpy,
 			_spyRank: spyRank,
+			_spyReturnWins: spyReturnWins,
 			_version: version,
 			_nick: nick,
 			_pid: pid,
@@ -146,6 +148,7 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 		flEditor = info._flEditor;
 		flSpy = info._flSpy == true;
 		spyRank = info._spyRank != null ? info._spyRank : 0;
+		spyReturnWins = info._spyReturnWins != null ? info._spyReturnWins : 0;
 
 		version = info._version;
 
@@ -219,6 +222,7 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 		flEditor = false;
 		flSpy = false;
 		spyRank = 0;
+		spyReturnWins = 0;
 		version = LATEST_VERSION;
 
 		nick = null;
@@ -503,6 +507,8 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 				if (missions[n].status == -1 && isAllConditionsOk(mi.startConditions)) {
 					missions[n].status = 0;
 					missions[n].timestamp = Date.now().getTime();
+					if (n == 52 || n == 54)
+						spyReturnWins = 0;
 					stepChanged = true;
 					trace("new[" + n + "]");
 					if (MissionInfo.LIST[n].desc != null) {
@@ -590,6 +596,20 @@ class PlayerInfo #if SERVER implements IJSAsync #end {
 
 			case MissionInfo.MANUAL_COMPLETE:
 				return false;
+
+			case MissionInfo.SPY_ON:
+				return flSpy;
+
+			case MissionInfo.MISSION_ACTIVE:
+				var m = missions[a[1]];
+				return m != null && m.status == 0;
+
+			case MissionInfo.SPY_STAY_TRIGGER:
+				if (spyReturnWins >= a[4])
+					return true;
+				var dx = a[1] - x;
+				var dy = a[2] - y;
+				return Math.sqrt(dx * dx + dy * dy) <= a[3];
 		}
 		return true;
 	}

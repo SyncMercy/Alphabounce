@@ -15,6 +15,7 @@ enum Scenario {
 	Furi;
 	Info;
 	ItemGiver(id:Int);
+	SpyReturn(missionId:Int);
 }
 
 class House { // }
@@ -346,7 +347,26 @@ class House { // }
 		{scn: Empty, w: 10}, {scn: Locked, w: 10}, {scn: Locked, w: 10},
 	];
 
+	static function getSpyReturnMissionId(x:Int, y:Int):Null<Int> {
+		if (x == 75 && y == -26)
+			return 52;
+		if (x == 67 && y == 151)
+			return 53;
+		if (x == 64 && y == 151)
+			return 54;
+		if (x == 80 && y == -24)
+			return 55;
+		return null;
+	}
+
 	static public function getScenario(zid, seed:mt.OldRandom) {
+		var spyMissionId = getSpyReturnMissionId(Cs.pi.x, Cs.pi.y);
+		if (spyMissionId != null) {
+			var m = Cs.pi.missions[spyMissionId];
+			if (m != null && m.status == 0)
+				return SpyReturn(spyMissionId);
+			return Locked;
+		}
 		// GIVE ITEM
 		var a = [
 			MissionInfo.SALMEEN_COUSIN,
@@ -442,6 +462,9 @@ class House { // }
 
 			case ItemGiver(id):
 				navi.Map.me.menu = new navi.menu.ItemGiver(x, y, seed.clone(), id);
+
+			case SpyReturn(missionId):
+				navi.Map.me.menu = new navi.menu.SpyReturn(x, y, seed.clone(), missionId);
 
 			case Furi:
 				navi.Map.me.menu = new navi.menu.Furi(x, y, seed.clone());

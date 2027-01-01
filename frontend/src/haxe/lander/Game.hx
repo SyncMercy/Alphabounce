@@ -95,6 +95,7 @@ class Game extends Module { // }
 	public var item:Int;
 	public var debit:Int;
 	public var travel:_Travel;
+	public var spyReturnMission:Null<Int>;
 
 	public var focus:{
 		x:Float,
@@ -759,7 +760,7 @@ class Game extends Module { // }
 		var intCaps = chs;
 		var intItem = item;
 
-		Api.endLander(flVictory, intMin, intMis, intCaps, travel, intItem, flMarkHouse);
+		Api.endLander(flVictory, intMin, intMis, intCaps, travel, intItem, flMarkHouse, spyReturnMission);
 	}
 
 	// OUTRO
