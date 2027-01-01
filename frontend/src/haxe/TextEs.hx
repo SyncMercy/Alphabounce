@@ -623,10 +623,10 @@ class TextEs /*implements mt.Protect*/ {//}
 	public static var SPY_RETURN_NO_ANTENNA_54 = "¿Sin Antena KI-WI? No puedo acceder a la red sin ella. Vuelve cuando tu envoltorio esté equipado.";
 
 	public static var BUTTON_PEOPLE = [
-		"ACCEPTER",
-		"REFUSER",
-		"PARTIR",
-		"DENONCER",
+		"ACEPTAR",
+		"RECHAZAR",
+		"SALIR",
+		"DENUNCIAR",
 	];
 
 	  ///////////////////
